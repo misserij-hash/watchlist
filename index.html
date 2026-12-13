@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Joe &amp; Lauren's Watchlist — Curated Movies &amp; TV</title>
   <meta name="description" content="Interactive movie and TV watchlist for Joe and Lauren with 25 verified free-with-subscription picks across 5 collections, runtime filters, spoiler-free notes, and themed wine, beer, and food pairings." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235F4B32'/%3E%3Cpath d='M16 6l2.4 7.4H26l-6.2 4.5 2.4 7.4L16 20.8 9.8 25.3l2.4-7.4L6 13.4h7.6z' fill='%23FFF8E1'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -152,20 +153,82 @@
       border-color: #BDD3E3;
     }
 
-    /* Subscriptions Callout (matches Google Doc #FFF8E1 parchment box) */
-    .callout-subscriptions {
+    /* Compact Info Icon Button & Collapsible Subscriptions Panel */
+    .btn-info-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 8px;
+      background-color: #FFF8E1;
+      color: #5F4B32;
+      border: 1px solid #E5D29A;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-info-icon:hover {
+      background-color: #FBEFC6;
+      border-color: #D4BA70;
+      color: #3E2F1C;
+    }
+
+    .btn-info-icon:active {
+      transform: scale(0.96);
+    }
+
+    .btn-info-icon[aria-expanded="true"] {
+      background-color: #5F4B32;
+      border-color: #5F4B32;
+      color: #FFF8E1;
+    }
+
+    .subscriptions-info-panel {
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
       background-color: #FFF8E1;
       border: 1px solid #EFE0B4;
       border-radius: 9px;
-      padding: 10px 14px;
+      padding: 10px 12px 10px 14px;
       font-size: 12.5px;
       color: #3E2F1C;
       margin-bottom: 14px;
       line-height: 1.5;
+      animation: fadeSlideUp 150ms ease-out;
     }
 
-    .callout-subscriptions strong {
+    .subscriptions-info-panel.open {
+      display: flex;
+    }
+
+    .subscriptions-info-panel strong {
       color: #5F4B32;
+    }
+
+    .info-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #6E5B3E;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .info-close-btn:hover {
+      background-color: rgba(95, 75, 50, 0.12);
+      color: #3E2F1C;
     }
 
     /* Progress & Quick Toggles */
@@ -232,7 +295,7 @@
       cursor: pointer;
     }
 
-    /* Navigation Tabs & Filters */
+    /* Navigation Categories & Filters */
     .nav-controls {
       display: flex;
       flex-direction: column;
@@ -240,51 +303,145 @@
       margin-bottom: 18px;
     }
 
-    .tabs-strip {
+    .collections-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .collections-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      white-space: nowrap;
-      scrollbar-width: none;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .tabs-strip::-webkit-scrollbar {
-      display: none;
+    .collections-heading {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7D7163;
     }
 
-    .tab-btn {
+    .tab-all-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
       font-family: inherit;
       background-color: #FFFFFF;
       color: #3E2F1C;
       border: 1px solid #DDD4C7;
       cursor: pointer;
-      flex-shrink: 0;
       transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
 
-    .tab-btn:hover {
+    .tab-all-btn:hover {
       background-color: #F4EFE7;
       border-color: #C7BAA7;
     }
 
-    .tab-btn.active {
+    .tab-all-btn.active {
       background-color: #5F4B32;
       color: #FFFFFF;
       border-color: #5F4B32;
     }
 
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .category-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      background-color: #FFFFFF;
+      color: #3E2F1C;
+      border: 1px solid #DDD4C7;
+      box-shadow: 0 1px 2px rgba(62, 47, 28, 0.03);
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+    }
+
+    .category-btn:hover {
+      background-color: #F6F1EA;
+      border-color: #C3B5A0;
+      transform: translateY(-1px);
+    }
+
+    .category-btn:active {
+      transform: scale(0.99);
+    }
+
+    .category-btn.active {
+      background-color: #5F4B32;
+      color: #FFFFFF;
+      border-color: #5F4B32;
+      box-shadow: 0 4px 12px rgba(95, 75, 50, 0.2);
+    }
+
+    .category-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      background-color: #F2ECE2;
+      color: #5F4B32;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .category-btn.active .category-num {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .category-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .category-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: inherit;
+    }
+
+    .category-meta {
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: #6F685F;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .category-btn.active .category-meta {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
     .tab-count {
-      font-size: 12px;
-      opacity: 0.78;
+      font-size: 11.5px;
+      opacity: 0.8;
       font-variant-numeric: tabular-nums;
     }
 
@@ -629,16 +786,30 @@
     /* Footer */
     .site-footer {
       margin-top: 28px;
-      padding-top: 16px;
+      padding-top: 18px;
       border-top: 1px solid #DFD8CC;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 14px;
       font-size: 12px;
       color: #7D766D;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
       font-style: italic;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-style: normal;
+      flex-shrink: 0;
     }
 
     /* Detail Modal */
@@ -864,13 +1035,55 @@
       display: block;
     }
 
-    /* Responsive Mobile */
+    /* Responsive Tablet & Mobile */
+    @media (max-width: 960px) {
+      .collections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .category-btn:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
     @media (max-width: 720px) {
       .container {
-        padding: 18px 14px 32px;
+        padding: 16px 14px 32px;
+      }
+      .site-header {
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+      }
+      .header-top {
+        gap: 10px;
+        margin-bottom: 10px;
       }
       .site-title {
-        font-size: 25px;
+        font-size: 24px;
+      }
+      .site-subtitle {
+        font-size: 12.5px;
+      }
+      .progress-bar-row {
+        gap: 8px;
+      }
+      .progress-left {
+        gap: 8px;
+      }
+      .progress-track {
+        width: 96px;
+      }
+      .collections-grid {
+        gap: 7px;
+      }
+      .category-btn {
+        padding: 9px 10px;
+        gap: 8px;
+      }
+      .category-name {
+        font-size: 12.5px;
+      }
+      .category-meta {
+        font-size: 11px;
       }
       .cards-grid {
         grid-template-columns: 1fr;
@@ -887,6 +1100,10 @@
       }
       .select-control {
         flex: 1 1 140px;
+      }
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
       }
       .modal-overlay {
         align-items: flex-end;
@@ -914,7 +1131,7 @@
         <div>
           <h1 class="font-editorial site-title">Joe &amp; Lauren's Watchlist</h1>
           <p class="site-subtitle">
-            <em>Curated Movies &amp; TV for Free-Time Viewing</em> &middot; 25 Recommendations Across 5 Collections &middot; Updated Dec 11, 2026
+            <em>Curated Movies &amp; TV for Free-Time Viewing</em> &middot; 25&nbsp;Recommendations Across 5&nbsp;Collections &middot; Updated Dec 11, 2026
           </p>
         </div>
 
@@ -926,27 +1143,47 @@
             <span>Pick for Tonight</span>
           </button>
 
-          <a
-            id="link-google-doc"
-            href="https://docs.google.com/document/d/1whFL8uKHER8hUd7erPPow0ICma5K9bYdQ6lfA-Y-QjI/edit"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline"
+          <button
+            id="btn-subscriptions-info"
+            type="button"
+            class="btn-info-icon"
+            aria-expanded="false"
+            aria-controls="subscriptions-info-panel"
+            aria-label="Included subscriptions info"
+            title="Included subscriptions info"
           >
-            <span>Google Doc</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
             </svg>
-          </a>
+          </button>
         </div>
       </div>
 
-      <!-- Subscriptions Callout Box -->
-      <div class="callout-subscriptions">
-        <strong>Included Subscriptions Only (Zero Rentals or Add-Ons):</strong>
-        Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video. Unsubscribed services (Netflix, Max, Paramount+) are excluded.
+      <!-- Collapsible Subscriptions Info Panel -->
+      <div
+        id="subscriptions-info-panel"
+        class="subscriptions-info-panel"
+        role="region"
+        aria-label="Included subscriptions information"
+      >
+        <div>
+          <strong>Included Subscriptions Only (Zero Rentals or Add-Ons):</strong>
+          Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video. Unsubscribed services (Netflix, Max, Paramount+) are excluded.
+        </div>
+        <button
+          id="btn-close-subscriptions-info"
+          type="button"
+          class="info-close-btn"
+          aria-label="Close subscriptions info"
+          title="Close"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
       </div>
 
       <!-- Progress Strip -->
@@ -972,9 +1209,24 @@
       </div>
     </header>
 
-    <!-- Collection Tabs & Filters -->
+    <!-- Collection Categories & Filters -->
     <nav aria-label="Collections" class="nav-controls">
-      <div id="collection-tabs" class="tabs-strip"></div>
+      <div id="collections-panel" class="collections-panel">
+        <div class="collections-bar">
+          <span class="collections-heading">5 Collections</span>
+          <button
+            id="btn-collection-all"
+            type="button"
+            data-collection="all"
+            class="tab-all-btn active"
+            aria-pressed="true"
+          >
+            <span>All Picks</span>
+            <span id="count-all" class="tab-count">25</span>
+          </button>
+        </div>
+        <div id="collection-tabs" class="collections-grid" role="group" aria-label="Watchlist categories"></div>
+      </div>
 
       <div class="filter-row">
         <div class="search-wrap">
@@ -1053,8 +1305,27 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-      <span>Joe &amp; Lauren's Watchlist &middot; 25 Picks Verified Free on Active US Subscriptions as of Dec 11, 2026</span>
-      <span>Watched &amp; saved progress saves locally in your browser</span>
+      <div class="footer-meta">
+        <span>Joe &amp; Lauren's Watchlist &middot; 25 Picks Verified Free on Active US Subscriptions as of Dec 11, 2026</span>
+        <span>Watched &amp; saved progress saves locally in your browser</span>
+      </div>
+
+      <div class="footer-actions">
+        <a
+          id="link-google-doc"
+          href="https://docs.google.com/document/d/1whFL8uKHER8hUd7erPPow0ICma5K9bYdQ6lfA-Y-QjI/edit"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          <span>Google Doc</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </a>
+      </div>
     </footer>
   </div>
 
@@ -1147,30 +1418,50 @@
       },
       {
         id: "c1",
+        num: "1",
+        name: "Shakespeare",
+        unit: "movies",
+        vibe: "Adaptations",
         shortLabel: "1. Shakespeare",
         title: "Collection 1: Shakespeare & Adaptations",
         description: "Inspired by Kenneth Branagh's 1993 Much Ado About Nothing — smart writing, electric ensembles, and worlds you want to step right into."
       },
       {
         id: "c2",
+        num: "2",
+        name: "Witty TV Series",
+        unit: "shows",
+        vibe: "25–50m eps",
         shortLabel: "2. Witty TV Series",
         title: "Collection 2: Smart, Witty TV Series (25–50 Min Episodes)",
         description: "All five are permanent platform originals built for busy weeknights — sharp ensembles you can enjoy one episode at a time."
       },
       {
         id: "c3",
+        num: "3",
+        name: "European Escapism",
+        unit: "movies",
+        vibe: "Wine nights",
         shortLabel: "3. European Escapism",
         title: "Collection 3: Sun-Drenched European Escapism",
         description: "Transportive getaways across Sicily, Spain, Portugal, Rome, the Alps, and England — tailored for dinner-party wine nights."
       },
       {
         id: "c4",
+        num: "4",
+        name: "Limited Series",
+        unit: "shows",
+        vibe: "6–8 eps",
         shortLabel: "4. Limited Series",
         title: "Collection 4: Prestige Limited Series (6–8 Episodes)",
         description: "Self-contained weekend binges with a definite ending — every pick is a permanent platform original requiring zero multi-season commitment."
       },
       {
         id: "c5",
+        num: "5",
+        name: "'90s & 2000s Rewatches",
+        unit: "movies",
+        vibe: "Under 2h",
         shortLabel: "5. '90s & 2000s Rewatches",
         title: "Collection 5: Classic '90s & 2000s Date-Night Rewatches",
         description: "Zero-risk crowd-pleasers, beloved rom-coms, and a slick neo-noir thriller — every single pick clocks in under two hours."
@@ -1874,7 +2165,13 @@
       activeModalId: null
     };
 
+    const elCollectionsPanel = document.getElementById("collections-panel");
+    const elBtnAll = document.getElementById("btn-collection-all");
+    const elCountAll = document.getElementById("count-all");
     const elTabs = document.getElementById("collection-tabs");
+    const elInfoBtn = document.getElementById("btn-subscriptions-info");
+    const elInfoPanel = document.getElementById("subscriptions-info-panel");
+    const elInfoClose = document.getElementById("btn-close-subscriptions-info");
     const elGrid = document.getElementById("cards-grid");
     const elEmpty = document.getElementById("empty-state");
     const elBannerTitle = document.getElementById("banner-title");
@@ -1967,14 +2264,26 @@
     }
 
     function renderTabs() {
-      elTabs.innerHTML = COLLECTIONS.map((col) => {
+      const isAllActive = state.collection === "all";
+      elBtnAll.classList.toggle("active", isAllActive);
+      elBtnAll.setAttribute("aria-pressed", String(isAllActive));
+      elCountAll.textContent = String(WATCHLIST.length);
+
+      elTabs.innerHTML = COLLECTIONS.filter((col) => col.id !== "all").map((col) => {
         const active = state.collection === col.id;
-        const count = col.id === "all"
-          ? WATCHLIST.length
-          : WATCHLIST.filter((i) => i.collection === col.id).length;
+        const count = WATCHLIST.filter((i) => i.collection === col.id).length;
         return `
-          <button type="button" data-collection="${col.id}" class="tab-btn${active ? " active" : ""}">
-            ${escapeHtml(col.shortLabel)} <span class="tab-count">${count}</span>
+          <button
+            type="button"
+            data-collection="${col.id}"
+            aria-pressed="${active}"
+            class="category-btn${active ? " active" : ""}"
+          >
+            <span class="category-num">${escapeHtml(col.num)}</span>
+            <span class="category-text">
+              <span class="category-name">${escapeHtml(col.name)}</span>
+              <span class="category-meta">${count} ${escapeHtml(col.unit)} &middot; ${escapeHtml(col.vibe)}</span>
+            </span>
           </button>
         `;
       }).join("");
@@ -2182,7 +2491,21 @@
       renderGrid();
     }
 
-    elTabs.addEventListener("click", (e) => {
+    function setInfoPanelOpen(isOpen) {
+      elInfoPanel.classList.toggle("open", isOpen);
+      elInfoBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    elInfoBtn.addEventListener("click", () => {
+      const next = !elInfoPanel.classList.contains("open");
+      setInfoPanelOpen(next);
+    });
+
+    elInfoClose.addEventListener("click", () => {
+      setInfoPanelOpen(false);
+    });
+
+    elCollectionsPanel.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-collection]");
       if (!btn) return;
       state.collection = btn.dataset.collection;
@@ -2301,6 +2624,10 @@
         if (e.key === "Escape") closeModal();
         if (e.key === "ArrowLeft") stepModal(-1);
         if (e.key === "ArrowRight") stepModal(1);
+        return;
+      }
+      if (e.key === "Escape" && elInfoPanel.classList.contains("open")) {
+        setInfoPanelOpen(false);
         return;
       }
       if (e.key === "/" && document.activeElement !== elSearch) {
