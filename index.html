@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Joe &amp; Lauren's Watchlist — Curated Movies &amp; TV</title>
-  <meta name="description" content="Interactive movie and TV watchlist for Joe and Lauren with 25 verified free-with-subscription picks across 5 collections, runtime filters, spoiler-free notes, and themed wine, beer, and food pairings." />
+  <meta name="description" content="Interactive movie and TV watchlist for Joe and Lauren with 30 verified free-with-subscription picks across 6 collections, runtime filters, spoiler-free notes, and themed wine, beer, and food pairings." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235F4B32'/%3E%3Cpath d='M16 6l2.4 7.4H26l-6.2 4.5 2.4 7.4L16 20.8 9.8 25.3l2.4-7.4L6 13.4h7.6z' fill='%23FFF8E1'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -353,7 +353,7 @@
 
     .collections-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -1040,9 +1040,6 @@
       .collections-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .category-btn:last-child {
-        grid-column: 1 / -1;
-      }
     }
 
     @media (max-width: 720px) {
@@ -1131,7 +1128,7 @@
         <div>
           <h1 class="font-editorial site-title">Joe &amp; Lauren's Watchlist</h1>
           <p class="site-subtitle">
-            <em>Curated Movies &amp; TV for Free-Time Viewing</em> &middot; 25&nbsp;Recommendations Across 5&nbsp;Collections &middot; Updated Dec 11, 2026
+            <em>Curated Movies &amp; TV for Free-Time Viewing</em> &middot; 30&nbsp;Recommendations Across 6&nbsp;Collections &middot; Updated&nbsp;Dec&nbsp;13,&nbsp;2026
           </p>
         </div>
 
@@ -1189,7 +1186,7 @@
       <!-- Progress Strip -->
       <div class="progress-bar-row">
         <div class="progress-left">
-          <span id="watched-summary" class="progress-count">0 / 25 watched</span>
+          <span id="watched-summary" class="progress-count">0 / 30 watched</span>
           <div class="progress-track" aria-hidden="true">
             <div id="watched-bar" class="progress-fill"></div>
           </div>
@@ -1213,7 +1210,7 @@
     <nav aria-label="Collections" class="nav-controls">
       <div id="collections-panel" class="collections-panel">
         <div class="collections-bar">
-          <span class="collections-heading">5 Collections</span>
+          <span class="collections-heading">6 Collections</span>
           <button
             id="btn-collection-all"
             type="button"
@@ -1222,7 +1219,7 @@
             aria-pressed="true"
           >
             <span>All Picks</span>
-            <span id="count-all" class="tab-count">25</span>
+            <span id="count-all" class="tab-count">30</span>
           </button>
         </div>
         <div id="collection-tabs" class="collections-grid" role="group" aria-label="Watchlist categories"></div>
@@ -1306,7 +1303,7 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-meta">
-        <span>Joe &amp; Lauren's Watchlist &middot; 25 Picks Verified Free on Active US Subscriptions as of Dec 11, 2026</span>
+        <span>Joe &amp; Lauren's Watchlist &middot; 30 Picks Verified Free on Active US Subscriptions as of Dec 13, 2026</span>
         <span>Watched &amp; saved progress saves locally in your browser</span>
       </div>
 
@@ -1413,8 +1410,8 @@
       {
         id: "all",
         shortLabel: "All Picks",
-        title: "All 25 Verified Picks",
-        description: "Browse movies, weeknight TV, and limited series across all five collections — or filter by streaming service and how much time you have tonight."
+        title: "All 30 Verified Picks",
+        description: "Browse movies, weeknight TV, and limited series across all six collections — or filter by streaming service and how much time you have tonight."
       },
       {
         id: "c1",
@@ -1465,6 +1462,16 @@
         shortLabel: "5. '90s & 2000s Rewatches",
         title: "Collection 5: Classic '90s & 2000s Date-Night Rewatches",
         description: "Zero-risk crowd-pleasers, beloved rom-coms, and a slick neo-noir thriller — every single pick clocks in under two hours."
+      },
+      {
+        id: "c6",
+        num: "6",
+        name: "Modern Date-Night Gems",
+        unit: "movies",
+        vibe: "2010s–2020s",
+        shortLabel: "6. Modern Date-Night Gems",
+        title: "Collection 6: Modern Date-Night Gems (2010s–2020s)",
+        description: "Critically acclaimed recent crowd-pleasers — smart rom-coms, an Oscar Best Picture winner, a sleek rooftop thriller, and a stylish London fashion caper, with one pick on each of your five services."
       }
     ];
 
@@ -2127,6 +2134,137 @@
         wine: "A classic Long Island North Fork Merlot or a crowd-pleasing Sonoma Cabernet — honoring the suburban Long Island setting without failing Jack Byrnes's inspection.",
         beer: "A crisp Northeast Craft IPA or Classic East Coast Pilsner — dependable, easygoing, and universally approved.",
         food: "Elevated Sunday-dinner comfort: herb-crusted roast chicken or tender braised beef with garlicky green beans and roasted fingerling potatoes — and maybe skip any overly fragile mantelpiece decor."
+      },
+      // COLLECTION 6
+      {
+        id: "c6-1",
+        collection: "c6",
+        collectionName: "Collection 6: Modern Date-Night Gems",
+        title: "Palm Springs",
+        year: "2020",
+        sortYear: 2020,
+        type: "movie",
+        rating: "R",
+        runtimeShort: "1h 30m",
+        runtimeFull: "1h 30m (90 min)",
+        runtimeMins: 90,
+        tagLabel: "Modern Gem",
+        tagValue: "High-Concept Time-Loop Rom-Com",
+        mood: "Breezy, inventive desert rom-com",
+        credits: "Directed by Max Barbakow | Starring Andy Samberg, Cristin Milioti, J.K. Simmons, Peter Gallagher, Meredith Hagner, Camila Mendes",
+        platform: "Hulu",
+        platformNote: "Included Free via Spotify + Hulu (Permanent Hulu Original)",
+        url: "https://www.hulu.com/movie/palm-springs-f70dfd4d-dbfb-46b8-abb3-136c841bba11",
+        synopsis: "At a sun-drenched destination wedding in the California desert, carefree guest Nyles crosses paths with reluctant maid of honor Sarah — and accidentally pulls her into the surreal time loop he's already been reliving for longer than he cares to admit. Stuck repeating November 9 together with zero consequences, the two turn an existential predicament into desert chaos, honest confessions, and an unexpected romance.",
+        why: "Widely hailed as the sharpest modern rom-com of the 2020s, Palm Springs delivers razor-fast banter, effortless chemistry between Andy Samberg and Cristin Milioti, and a hilarious J.K. Simmons subplot — all wrapped in a crisp, zero-filler 90 minutes. It's the ultimate weeknight date-night gem: clever, laugh-out-loud funny, and surprisingly warm underneath.",
+        pairingPreview: "Chilled Santa Barbara Rosé · Crisp Mexican Craft Lager · Baja shrimp tacos & guacamole",
+        wine: "A bone-dry, chilled Santa Barbara Grenache Rosé or crisp Paso Robles Sauvignon Blanc — poolside desert refreshment with bright grapefruit and citrus.",
+        beer: "An ice-cold Mexican Craft Lager with fresh lime (or a bright California West Coast Pale Ale) — effortless sunshine in a glass.",
+        food: "Palm Springs patio night: crispy Baja-style grilled shrimp or fish tacos with charred-pineapple salsa, smoky guacamole, and warm tortilla chips."
+      },
+      {
+        id: "c6-2",
+        collection: "c6",
+        collectionName: "Collection 6: Modern Date-Night Gems",
+        title: "Drop",
+        year: "2025",
+        sortYear: 2025,
+        type: "movie",
+        rating: "PG-13",
+        runtimeShort: "1h 35m",
+        runtimeFull: "1h 35m (95 min)",
+        runtimeMins: 95,
+        tagLabel: "Modern Gem",
+        tagValue: "Slick Hitchcockian First-Date Thriller",
+        mood: "High-stakes rooftop dinner suspense",
+        credits: "Directed by Christopher Landon | Starring Meghann Fahy, Brandon Sklenar, Violett Beane, Jeffery Self, Ed Weeks",
+        platform: "Peacock",
+        platformNote: "Included Free via Apple TV & Peacock Bundle",
+        url: "https://www.peacocktv.com/stream/movies",
+        synopsis: "Working up the nerve for her first real date in years, widowed mom Violet meets charming photographer Henry at a glamorous high-rise Chicago restaurant. Everything starts with easy sparks — until Violet's phone begins lighting up with anonymous, threatening AirDrop-style messages from someone inside the very same dining room, turning dinner into a real-time game of nerve and deduction.",
+        why: "If you loved the taut, playful suspense of Out of Time or Poker Face, this sleek 2025 crowd-pleaser is a blast to watch together. Meghann Fahy (The White Lotus) and Brandon Sklenar have genuine rom-com chemistry even as the Hitchcockian tension ramps up, and at a snappy 95 minutes you'll spend the whole second half trading theories about which table in the restaurant is behind it.",
+        pairingPreview: "Crisp Brut Champagne / Sparkling Wine · Dry Chicago Pilsner · Steakhouse flatbread & truffle fries",
+        wine: "A crisp Brut Champagne, Franciacorta, or California Blanc de Blancs — channeling the swanky high-rise Chicago dining room where the entire thriller unfolds.",
+        beer: "A refined, crisp Chicago Craft Pilsner (like Dovetail or Metropolitan) or a balanced Dry-Hopped Pale Ale — clean and sharp.",
+        food: "Upscale rooftop-dinner bites at home: shaved steak and caramelized onion crostini, crispy truffle-parmesan fries, and a bright shaved-fennel arugula salad."
+      },
+      {
+        id: "c6-3",
+        collection: "c6",
+        collectionName: "Collection 6: Modern Date-Night Gems",
+        title: "CODA",
+        year: "2021",
+        sortYear: 2021,
+        type: "movie",
+        rating: "PG-13",
+        runtimeShort: "1h 51m",
+        runtimeFull: "1h 51m (111 min)",
+        runtimeMins: 111,
+        tagLabel: "Modern Gem",
+        tagValue: "Oscar Best Picture Crowd-Pleaser",
+        mood: "Big-hearted coastal musical dramedy",
+        credits: "Directed by Siân Heder | Starring Emilia Jones, Troy Kotsur, Marlee Matlin, Daniel Durant, Eugenio Derbez, Ferdia Walsh-Peelo",
+        platform: "Apple TV+",
+        platformNote: "Included Free via Apple TV & Peacock Bundle (Permanent Apple Original Film)",
+        url: "https://tv.apple.com/us/movie/coda/umc.cmc.3eh9r5iz32ggdm4ccvw5igiir",
+        synopsis: "In the working-class fishing town of Gloucester, Massachusetts, high-school senior Ruby is the only hearing member of her tight-knit, fiercely funny Deaf family — waking before dawn to interpret on their fishing boat. When she joins her school choir and discovers a gift for singing, she's torn between chasing a music scholarship and staying to keep her family's livelihood afloat.",
+        why: "There's a reason CODA swept Best Picture, Best Adapted Screenplay, and Best Supporting Actor (for Troy Kotsur's unforgettable, uproariously funny turn as Ruby's dad): it balances genuine, earthy family comedy with soaring musical heart. At 111 minutes, it's one of the warmest, most crowd-pleasing modern movies ever made — keep tissues nearby for the finale.",
+        pairingPreview: "Crisp Loire Muscadet · New England Craft IPA · Warm buttered lobster rolls & clam chowder",
+        wine: "A briny, mineral Loire Valley Muscadet Sèvre et Maine or crisp Albariño — tailor-made for coastal New England seafood.",
+        beer: "A hazy New England Pale Ale or crisp Massachusetts Craft Lager (like Jack's Abby) — bright coastal character honoring Gloucester.",
+        food: "New England harbor supper: warm buttered lobster or crab rolls on toasted brioche buns, or creamy clam chowder with oyster crackers and crusty sourdough."
+      },
+      {
+        id: "c6-4",
+        collection: "c6",
+        collectionName: "Collection 6: Modern Date-Night Gems",
+        title: "The Big Sick",
+        year: "2017",
+        sortYear: 2017,
+        type: "movie",
+        rating: "R",
+        runtimeShort: "2h 0m",
+        runtimeFull: "2h 0m (120 min)",
+        runtimeMins: 120,
+        tagLabel: "Modern Gem",
+        tagValue: "Oscar-Nominated True-Story Rom-Com",
+        mood: "Razor-sharp true-story rom-com",
+        credits: "Directed by Michael Showalter | Starring Kumail Nanjiani, Zoe Kazan, Holly Hunter, Ray Romano, Anupam Kher, Zenobia Shroff",
+        platform: "Prime Video",
+        platformNote: "Included Free with Prime (Amazon Studios)",
+        url: "https://www.primevideo.com/detail/0NYI65XXK4H2JU4KN108U2NACU",
+        synopsis: "Based on the real-life courtship of its writers, Pakistan-born Chicago stand-up comic Kumail and sharp grad student Emily fall fast for each other despite the clash between their worlds and his traditional family's expectations. When an unexpected medical crisis hits just as their relationship stalls, Kumail finds himself awkwardly bonding in a hospital waiting room with Emily's fiercely protective parents.",
+        why: "Sitting at 98% on Rotten Tomatoes, this is modern romantic comedy writing at its peak: smart, honest, and genuinely hilarious without a trace of cliché. Holly Hunter and Ray Romano give career-best comic-dramatic turns as Emily's parents, making this a rich, deeply rewarding Friday-night pour that delivers big laughs and real heart.",
+        pairingPreview: "Off-Dry Alsace Riesling · Chicago Craft Pale Ale · Spiced chicken tikka & warm garlic naan",
+        wine: "An aromatic off-dry Alsace Riesling or Gewürztraminer — lush stone fruit and lively acidity that harmonize effortlessly with warm South Asian spices.",
+        beer: "A bright, citrusy Chicago Craft Pale Ale (like Half Acre Daisy Cutter) or crisp Kölsch — refreshing against aromatic spices.",
+        food: "Chicago comfort meets Lahore spice: grilled chicken tikka or spiced lamb kebabs with warm garlic naan, saffron basmati rice, and cool mint-cucumber raita."
+      },
+      {
+        id: "c6-5",
+        collection: "c6",
+        collectionName: "Collection 6: Modern Date-Night Gems",
+        title: "Cruella",
+        year: "2021",
+        sortYear: 2021,
+        type: "movie",
+        rating: "PG-13",
+        runtimeShort: "2h 14m",
+        runtimeFull: "2h 14m (134 min)",
+        runtimeMins: 134,
+        tagLabel: "Modern Gem",
+        tagValue: "Punk-Glam '70s London Fashion Caper",
+        mood: "Wickedly stylish '70s London heist",
+        credits: "Directed by Craig Gillespie | Starring Emma Stone, Emma Thompson, Joel Fry, Paul Walter Hauser, Kirby Howell-Baptiste, Mark Strong",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium",
+        url: "https://www.disneyplus.com/browse/entity-11ff205c-d3c8-4c57-a86d-57d34a7c01bb",
+        synopsis: "Set amid the electric 1970s London punk-rock explosion, brilliant young grifter and aspiring fashion designer Estella lands a dream job under the ruthless, imperious Baroness von Hellman. When a shocking revelation turns mentor into arch-rival, Estella unleashes her flamboyant alter ego to out-scheme, out-dress, and hijack high-society London with dazzling theatrical heists.",
+        why: "Think The Devil Wears Prada meets a 1970s London heist movie, supercharged by an Oscar-winning costume showcase, wall-to-wall classic rock needle drops, and a glorious comic duel between Emma Stone and Emma Thompson (reuniting you with Beatrice from Much Ado and Goneril from King Lear at her most deliciously wicked). Save this lush 134-minute spectacle for a fun weekend pour.",
+        pairingPreview: "Structured Rioja Reserva · London ESB · Steak-and-ale hand pies & aged English cheddar",
+        wine: "A structured Rioja Reserva or dramatic, velvety Northern Rhône Syrah — bold, spicy, and theatrical enough for 1970s Mayfair haute couture.",
+        beer: "A classic London Extra Special Bitter (Fuller's ESB) or a crisp British Craft Pale Ale — proper 1970s Soho pub character.",
+        food: "London dinner-party spread: mini steak-and-ale hand pies or gourmet sausage rolls with whole-grain mustard, aged English cheddar, chutney, and crusty sourdough."
       }
     ];
 
