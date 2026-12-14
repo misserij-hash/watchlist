@@ -689,6 +689,51 @@
       color: #5F6368;
     }
 
+    /* Major Award Indicators */
+    .card-award-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 5px 0 7px 0;
+    }
+
+    .award-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 8px 2.5px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+    }
+
+    .award-badge svg {
+      flex-shrink: 0;
+    }
+
+    .award-winner {
+      background-color: #FDF5DE;
+      color: #6B480C;
+      border: 1px solid #E4C46D;
+    }
+
+    .award-winner svg {
+      color: #A87310;
+    }
+
+    .award-nominee {
+      background-color: #F4F0E8;
+      color: #4E4439;
+      border: 1px solid #D8CEBE;
+    }
+
+    .award-nominee svg {
+      color: #776654;
+    }
+
     .card-tagline {
       margin: 0 0 10px 0;
       font-size: 12.5px;
@@ -920,9 +965,66 @@
     }
 
     .modal-platform-note {
-      margin: 0 0 16px 0;
+      margin: 0 0 14px 0;
       font-size: 12px;
       color: #7D766D;
+    }
+
+    .modal-awards-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      margin: 0 0 15px 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .modal-awards-banner.visible {
+      display: flex;
+    }
+
+    .modal-awards-banner.award-winner {
+      background-color: #FDF5DE;
+      border: 1px solid #E4C46D;
+      color: #4D350A;
+    }
+
+    .modal-awards-banner.award-nominee {
+      background-color: #F6F2EB;
+      border: 1px solid #DBD1C2;
+      color: #3E362E;
+    }
+
+    .modal-awards-icon {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .modal-awards-banner.award-winner .modal-awards-icon {
+      color: #A87310;
+    }
+
+    .modal-awards-banner.award-nominee .modal-awards-icon {
+      color: #776654;
+    }
+
+    .modal-awards-tier {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .info-panel-award-key {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(95, 75, 50, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
     .modal-actions {
@@ -1166,8 +1268,16 @@
         aria-label="Included subscriptions information"
       >
         <div>
-          <strong>Included Subscriptions Only (Zero Rentals or Add-Ons):</strong>
-          Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video. Unsubscribed services (Netflix, Max, Paramount+) are excluded.
+          <div>
+            <strong>Included Subscriptions Only (Zero Rentals or Add-Ons):</strong>
+            Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video. Unsubscribed services (Netflix, Max, Paramount+) are excluded.
+          </div>
+          <div class="info-panel-award-key">
+            <strong>Major Awards Key:</strong>
+            <span class="award-badge award-winner"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(217, 161, 38, 0.25)"/></svg>Winner</span>
+            <span class="award-badge award-nominee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6" fill="rgba(122, 105, 85, 0.14)"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Nominee</span>
+            <span>(Oscars, Emmys, Golden Globes &amp; BAFTAs)</span>
+          </div>
         </div>
         <button
           id="btn-close-subscriptions-info"
@@ -1235,7 +1345,7 @@
             id="search-input"
             type="search"
             class="search-input"
-            placeholder="Search titles, actors, wines, foods, moods... (press /)"
+            placeholder="Search titles, awards, actors, wines, moods... (press /)"
           />
         </div>
 
@@ -1268,6 +1378,12 @@
             <option value="limited">Limited Series (6–8 eps)</option>
             <option value="under2h">Movies Under 2 Hours</option>
             <option value="2hplus">Weekend Movies (2h+)</option>
+          </select>
+
+          <select id="filter-award" aria-label="Filter by major awards" class="select-control">
+            <option value="all">All Awards</option>
+            <option value="winner">Award Winners</option>
+            <option value="any">Winners &amp; Nominees</option>
           </select>
 
           <select id="sort-select" aria-label="Sort watchlist" class="select-control">
@@ -1356,6 +1472,14 @@
         <p id="modal-tag-line" class="modal-tag-line"></p>
         <p id="modal-credits" class="modal-credits"></p>
         <p id="modal-platform-note" class="modal-platform-note"></p>
+
+        <div id="modal-awards-banner" class="modal-awards-banner">
+          <span id="modal-awards-icon" class="modal-awards-icon" aria-hidden="true"></span>
+          <div>
+            <span id="modal-awards-tier" class="modal-awards-tier"></span>
+            <span id="modal-awards-detail"></span>
+          </div>
+        </div>
 
         <div class="modal-actions">
           <a id="modal-watch-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-walnut">
@@ -1495,6 +1619,7 @@
         credits: "Directed by Gil Junger | Starring Heath Ledger, Julia Stiles, Joseph Gordon-Levitt, Larisa Oleynik, Allison Janney",
         platform: "Disney+",
         platformNote: "Included Free with Disney+ Premium",
+        awards: null,
         url: "https://www.disneyplus.com/browse/entity-46af23cb-79bc-4e57-90c0-1fc9661f8afe",
         synopsis: "At a picturesque Seattle-area high school, popular younger sister Bianca isn't allowed to date until her fiercely independent, sharp-tongued older sister Kat does too. To clear the path, a lovestruck newcomer concocts an elaborate matchmaking scheme to pay a charming campus rebel to win Kat over — setting off rapid-fire verbal sparring, genuine chemistry, and comic misunderstandings.",
         why: "This is the closest spiritual cousin to 1993's Much Ado About Nothing: crisp enemies-to-lovers banter, a joyful ensemble cast, and clever nods to Shakespeare tucked into an effortlessly fun ride. At a breezy 97 minutes, it's the ultimate low-stress weeknight watch once the house is quiet — warm, nostalgic, and genuinely witty without ever feeling heavy.",
@@ -1521,6 +1646,7 @@
         credits: "Directed by Baz Luhrmann | Starring Leonardo DiCaprio, Claire Danes, John Leguizamo, Harold Perrineau, Paul Rudd",
         platform: "Hulu",
         platformNote: "Included Free via Spotify + Hulu",
+        awards: { tier: "winner", badge: "4× BAFTA Winner · Oscar Nom", detail: "Won 4 BAFTAs (Direction, Adapted Screenplay, Music, Production Design); Oscar Nominee (Art Direction)." },
         url: "https://www.hulu.com/movie/romeo-juliet-c97b2a59-f33b-48a3-b558-a670d157a2e0",
         synopsis: "Baz Luhrmann transplants Shakespeare's original verse wholesale into sun-drenched, neon-lit Verona Beach, where rival corporate dynasties — the Montagues and Capulets — wage turf wars in tailored suits and fast cars. Amid the chaos of a lavish masquerade ball, two heirs meet across a glowing aquarium and ignite a whirlwind romance neither family can contain.",
         why: "Just like Branagh's Much Ado, Luhrmann makes authentic Elizabethan verse feel alive, sun-soaked, and intoxicatingly cinematic. Between young DiCaprio and Claire Danes' effortless chemistry, Paul Rudd's scene-stealing cameo, and one of the greatest '90s movie soundtracks ever assembled, it turns a familiar classic into an electric Friday-night date-night rewatch.",
@@ -1547,6 +1673,7 @@
         credits: "Directed by Richard Eyre | Starring Anthony Hopkins, Emma Thompson, Emily Watson, Florence Pugh, Andrew Scott, Jim Broadbent",
         platform: "Prime Video",
         platformNote: "Included Free with Prime",
+        awards: { tier: "nominee", badge: "Emmy Nominee", detail: "Primetime Emmy Nominee for Outstanding Television Movie." },
         url: "https://www.primevideo.com/detail/0PWWARPRB2TSZ6F2I2UGZJRKEK",
         synopsis: "Set in an alternate modern-day, militarized London, an aging, authoritarian ruler decides to retire and carve his empire among his three daughters based on who flatters him most convincingly. When his youngest daughter refuses to play along, a single impulsive misjudgment unravels both the royal family and the entire state in a gripping spiral of ambition and loyalty.",
         why: "This is a direct bridge from 1993's Much Ado About Nothing: Emma Thompson — unforgettable as Beatrice — reunites with Shakespeare here as razor-sharp eldest daughter Goneril, trading verbal daggers with Anthony Hopkins, Emily Watson, Florence Pugh, and Andrew Scott. Think Succession-level family power politics with Shakespeare's language, tightened to a brisk, punchy 115 minutes.",
@@ -1573,6 +1700,7 @@
         credits: "Directed by Joel Coen | Starring Denzel Washington, Frances McDormand, Kathryn Hunter, Brendan Gleeson, Corey Hawkins",
         platform: "Apple TV+",
         platformNote: "Included Free via Apple TV & Peacock Bundle",
+        awards: { tier: "nominee", badge: "3× Oscar Nominee", detail: "3 Oscar Nominations (Best Actor — Denzel Washington, Cinematography, Production Design); Golden Globe & BAFTA Nominee." },
         url: "https://tv.apple.com/us/movie/the-tragedy-of-macbeth/umc.cmc.4wpfk1xmi22h3zyv4a10lj1tw",
         synopsis: "Shot in stark, luminous black-and-white, Joel Coen's Oscar-nominated thriller follows a decorated Scottish lord who encounters an eerie prophecy promising him the crown. Spurred on by his equally formidable wife, what begins as a hushed late-night temptation escalates into a taut psychological spiral of ambition, paranoia, and haunting atmosphere.",
         why: "At a razor-lean 105 minutes, this is prestige cinema engineered for a busy couple's weeknight — zero bloat, every frame looks like fine-art photography, and Denzel Washington and Frances McDormand make Shakespeare's dialogue feel grounded, intimate, and electric. It's the ideal moody, smart counterpoint when you want something gripping rather than lighthearted.",
@@ -1599,6 +1727,7 @@
         credits: "Directed by Robert Eggers | Starring Alexander Skarsgård, Anya Taylor-Joy, Nicole Kidman, Ethan Hawke, Willem Dafoe",
         platform: "Peacock",
         platformNote: "Included Free via Apple TV & Peacock Bundle — Added Dec 2026",
+        awards: null,
         url: "https://www.peacocktv.com/stream/movies",
         synopsis: "Before Shakespeare wrote Hamlet, there was the 10th-century Scandinavian legend of Prince Amleth. After witnessing a brutal betrayal that shatters his family's kingdom in the North Atlantic, a young prince flees into exile and grows into a relentless warrior — eventually crossing paths with a sharp-witted mystic as he sets out on an immersive, mythic quest across Iceland to reclaim his birthright.",
         why: "Freshly added to Peacock in December 2026, this is your big-screen weekend spectacle pick. It's a thrilling detour into the raw Viking saga that directly inspired Hamlet, anchored by an A-list cast and hypnotic world-building. If you want an immersive, cinematic Saturday-night event that feels completely different from traditional period costume drama, this delivers.",
@@ -1627,6 +1756,7 @@
         credits: "Created by Steve Martin & John Hoffman | Starring Steve Martin, Martin Short, Selena Gomez, Michael Cyril Creighton",
         platform: "Hulu",
         platformNote: "Hulu Original — Permanently Included Free via Spotify + Hulu",
+        awards: { tier: "winner", badge: "Emmy Winner · Globe Nom", detail: "Multiple Primetime Creative Arts Emmy Winner; Perennial Primetime Emmy (Comedy Series) & Golden Globe Nominee." },
         url: "https://www.hulu.com/series/only-murders-in-the-building-ef31c7e1-cd0f-4e07-848d-1cbfedb50ddf",
         synopsis: "Three mismatched Upper West Side neighbors — a semi-retired TV detective, a flamboyant Broadway director, and a guarded young artist — bond over their shared obsession with true-crime podcasts. When a real suspicious death occurs inside their storied Manhattan apartment building, they launch their own amateur investigation and start recording clues in real time.",
         why: "It's pure weeknight gold: gorgeous autumnal New York atmosphere, zero cynicism, and legendary comic timing from Steve Martin and Martin Short played off Selena Gomez's deadpan delivery. Episodes fly by in ~35 minutes, each season wraps up its own self-contained whodunit, and Season 6 just landed in December 2026 with the trio taking their sleuthing to London.",
@@ -1653,6 +1783,7 @@
         credits: "Created by Bill Lawrence, Jason Segel & Brett Goldstein | Starring Jason Segel, Harrison Ford, Jessica Williams, Luke Tennie, Christa Miller, Michael Urie",
         platform: "Apple TV+",
         platformNote: "Apple Original — Permanently Included Free via Apple TV & Peacock Bundle",
+        awards: { tier: "nominee", badge: "Emmy & Globe Nominee", detail: "Primetime Emmy Nominee (Comedy Series, Jason Segel, Harrison Ford, Jessica Williams, Michael Urie) & 4× Golden Globe Nominee." },
         url: "https://tv.apple.com/us/show/shrinking/umc.cmc.apzybj6eqf6pzccd97kev7bs",
         synopsis: "Reeling from grief and tired of watching his Pasadena therapy clients spin in circles, a widowed psychologist breaks every rule of his profession and starts telling patients the blunt, unfiltered truth. The experiment upends his clients' lives — and his own — while his gruff, big-hearted mentor and a tight-knit circle of neighbors and friends try to keep him grounded.",
         why: "From the creative DNA behind Ted Lasso, Shrinking hits that rare sweet spot where you laugh out loud three minutes after getting genuinely choked up. Harrison Ford is having the time of his career delivering dry, grumpy one-liners, and the sun-lit Pasadena backyard-hangout energy makes it one of the most restorative 35-minute shows on television.",
@@ -1679,6 +1810,7 @@
         credits: "Adapted by Will Smith (from Mick Herron's Slough House novels) | Starring Gary Oldman, Jack Lowden, Kristin Scott Thomas, Saskia Reeves, Jonathan Pryce",
         platform: "Apple TV+",
         platformNote: "Apple Original — Permanently Included Free via Apple TV & Peacock Bundle",
+        awards: { tier: "winner", badge: "Emmy & BAFTA Winner", detail: "Primetime Emmy Winner (Writing 2024; Directing 2025 & 2026) & BAFTA TV Craft Winner; Emmy & Golden Globe Nominee (incl. Gary Oldman)." },
         url: "https://tv.apple.com/us/show/slow-horses/umc.cmc.2szz3fdt71tl1ulnbp8utgq5o",
         synopsis: "When MI5 agents botch a mission badly enough to get banished — but not fired — they're exiled to Slough House, a dingy London annex reserved for pushing paper under Jackson Lamb, a brilliant, slovenly, razor-tongued Cold War veteran. Somehow, these washed-up misfits keep stumbling straight into Britain's most dangerous intelligence conspiracies.",
         why: "Widely regarded as one of the sharpest shows on TV, Slow Horses fuses John le Carré espionage plotting with blistering, laugh-out-loud British office banter. Each season is a lean, zero-filler six-episode thriller that plays like a prestige novel — and Gary Oldman sparring with Kristin Scott Thomas is worth the subscription all by itself.",
@@ -1705,6 +1837,7 @@
         credits: "Created by Phoebe Waller-Bridge | Starring Phoebe Waller-Bridge, Sian Clifford, Olivia Colman, Andrew Scott, Bill Paterson",
         platform: "Prime Video",
         platformNote: "Prime / BBC Original — Permanently Included Free with Prime",
+        awards: { tier: "winner", badge: "6× Emmy · 2× Globe Winner", detail: "Won 6 Primetime Emmys (incl. Comedy Series, Lead Actress, Writing, Directing), 2 Golden Globes & BAFTA TV Award." },
         url: "https://www.primevideo.com/detail/0KLDQ95VOTVJK5RDLY84KX3SI0",
         synopsis: "Navigating modern London with wicked self-awareness and an unfiltered inner monologue aimed straight at the camera, a quick-witted café owner tries to keep her small business afloat while surviving awkward family dinners, her buttoned-up sister, and her gloriously passive-aggressive godmother.",
         why: "If you want maximum brilliance per minute, nothing beats Fleabag. At 25 minutes per episode and only 12 episodes total, the entire Emmy-sweeping masterpiece takes less time than two movies — and Season 2 (featuring Andrew Scott from King Lear) is universally considered one of the finest seasons of modern television ever written.",
@@ -1731,6 +1864,7 @@
         credits: "Created by Rian Johnson (Knives Out) | Starring Natasha Lyonne, plus weekly guest stars including Adrien Brody, Joseph Gordon-Levitt, Chloë Sevigny & Giancarlo Esposito",
         platform: "Peacock",
         platformNote: "Peacock Original — Permanently Included Free via Apple TV & Peacock Bundle",
+        awards: { tier: "winner", badge: "Emmy Winner · Globe Nom", detail: "Primetime Creative Arts Emmy Winner (Guest Actress — Judith Light); Primetime Emmy & Golden Globe Nominee (Natasha Lyonne)." },
         url: "https://www.peacocktv.com/stream-tv/poker-face",
         synopsis: "Charlie Cale is a sharp-tongued casino cocktail waitress blessed with an uncanny, involuntary gift: she always knows when someone is lying. Forced onto the open road in her vintage Plymouth Barracuda, she drifts from one quirky American town to the next — stumbling into a fresh, clever murder mystery every episode with a brand-new A-list guest cast.",
         why: "Inspired by classic Columbo and crafted by Knives Out director Rian Johnson, Poker Face solves the biggest problem of busy weeknight TV: you never have to remember complicated plotlines from three weeks ago. Every episode is a self-contained mini-movie packed with wit, twisty deduction, and terrific character actors having a blast.",
@@ -1759,6 +1893,7 @@
         credits: "Directed by Joe Wright (Pride & Prejudice) | Starring Peter Dinklage, Haley Bennett, Kelvin Harrison Jr., Ben Mendelsohn",
         platform: "Prime Video",
         platformNote: "Included Free with Prime — Added Dec 1, 2026",
+        awards: { tier: "nominee", badge: "Oscar & Globe Nominee", detail: "Oscar Nominee (Costume Design), 2× Golden Globe Nominee (Best Picture — Musical/Comedy, Peter Dinklage) & 4× BAFTA Nominee." },
         url: "https://www.primevideo.com/detail/0Q3YK8VC6088S5A85DMZXC5H2R",
         synopsis: "Filmed entirely on location amid the golden limestone palazzos of Noto, Sicily, Joe Wright's sweeping romantic drama reimagines the classic tale of Cyrano de Bergerac — a dazzling swordsman and poet who secretly loves the radiant Roxanne. Convinced his stature makes him unworthy of her heart, he lends his passionate love letters to a handsome young soldier instead.",
         why: "Newly added to Prime Video in December 2026, this is a gorgeous bridge from Shakespearean wordplay straight into sun-baked Southern Italy. Shot in honey-colored Sicilian piazzas with an intimate indie-chamber score by members of The National (more romantic art-house film than Broadway musical), it looks like a luxury vacation to Sicily paired with Peter Dinklage's career-best performance.",
@@ -1785,6 +1920,7 @@
         credits: "Directed by Lasse Hallström (Chocolat, The Hundred-Foot Journey) | Starring Madelyn Cline, KJ Apa, Sofia Wylie, Madison Thompson, Josh Lucas",
         platform: "Prime Video",
         platformNote: "Amazon MGM Original — Permanently Included Free with Prime",
+        awards: null,
         url: "https://www.primevideo.com/detail/0FQ3FRT54P5UTYEE2JNMN6KOEA",
         synopsis: "Before settling into her meticulously mapped-out New York finance career, a recent grad sets off on a post-college European rail trip with her best friends. On an overnight train out of Spain, she crosses paths with a free-spirited traveler tracing his grandfather's postwar journal — kicking off a sun-drenched detour across Barcelona, Portugal, and Rome.",
         why: "Directed by feel-good European travel specialist Lasse Hallström, this breezy 98-minute Prime Original is pure golden-hour wanderlust: sun-warmed plazas, coastal cliffs, scenic trains, and effortless chemistry between two likable leads. It's the cinematic equivalent of thumbing through vacation photos on a cold winter night — zero stress, gorgeous locations, and under an hour and forty minutes.",
@@ -1811,6 +1947,7 @@
         credits: "Directed by Wes Anderson | Starring Ralph Fiennes, Tony Revolori, Saoirse Ronan, Willem Dafoe, Jeff Goldblum, Adrien Brody, Bill Murray",
         platform: "Hulu",
         platformNote: "Included Free via Spotify + Hulu — Added Dec 1, 2026",
+        awards: { tier: "winner", badge: "4× Oscar · Globe Winner", detail: "Won 4 Oscars (9 noms incl. Best Picture & Director), Golden Globe (Best Picture — Musical/Comedy) & 5 BAFTAs." },
         url: "https://www.hulu.com/movie/the-grand-budapest-hotel-6a6e4a89-b567-47af-9943-1b5230a2d6cd",
         synopsis: "Between the wars, the legendary, endlessly polite concierge of a pastel-pink Alpine resort hotel takes a loyal young lobby boy under his wing. When a wealthy regular guest dies under mysterious circumstances and leaves behind a priceless Renaissance painting, the pair are swept into a madcap European caper involving a disputed fortune, a daring jailbreak, and a snowy ski chase.",
         why: "Freshly added to Hulu in December 2026, Wes Anderson's four-time Oscar winner is one of the wittiest, most visually enchanting movies of the century. Ralph Fiennes delivers an all-time comedic performance full of rapid-fire eloquence, the Alpine winter aesthetic is magical in December, and at 99 crisp minutes it flies by like a fine dessert.",
@@ -1837,6 +1974,7 @@
         credits: "Directed by Raine Allen-Miller | Starring Vivian Oparah, David Jonsson, Simon Manyonda",
         platform: "Hulu",
         platformNote: "Hulu Original — Permanently Included Free via Spotify + Hulu",
+        awards: { tier: "nominee", badge: "2× BAFTA Nominee", detail: "2 BAFTA Film Nominations (Outstanding British Film & Leading Actress — Vivian Oparah)." },
         url: "https://www.hulu.com/movie/rye-lane-e3240081-68ec-4d08-aae9-db1d9f44ccc5",
         synopsis: "Two sharp, funny twenty-somethings nursing fresh heartbreaks bump into each other at an eccentric South London art gallery and spontaneously spend a sun-drenched afternoon wandering through Peckham and Brixton together — trading stories, crashing a family barbecue, and discovering an unexpected spark along the way.",
         why: "Sitting at an astonishing 98% on Rotten Tomatoes and clocking in at a feather-light 82 minutes, Rye Lane is a modern British gem bursting with warmth, color, and Before Sunrise-meets-Notting Hill charm. It's impossible to watch without grinning — and short enough to enjoy on even the busiest weeknight.",
@@ -1863,6 +2001,7 @@
         credits: "Directed by Georgia Oakley (Focus Features & Working Title) | Starring Daisy Edgar-Jones, Esmé Creed-Miles, Caitríona Balfe, George MacKay, Frank Dillane, Fiona Shaw",
         platform: "Peacock",
         platformNote: "Included Free via Apple TV & Peacock Bundle — Premiered Dec 4, 2026",
+        awards: null,
         url: "https://www.peacocktv.com/collections/new-on-peacock",
         synopsis: "When their father's passing leaves the Dashwood family abruptly reduced in means, practical eldest sister Elinor and passionate, impulsive Marianne must leave their ancestral estate for a modest Devonshire cottage. Amid windswept coastal walks, London drawing rooms, and tangled courtships, the two sisters test the balance between restraint and following their hearts.",
         why: "Brand new on Peacock as of December 4, 2026, this lush 35mm adaptation from Working Title (the studio behind Pride & Prejudice and Love Actually) feels like a theatrical prestige event right in your living room. Daisy Edgar-Jones and George MacKay bring fresh warmth and crisp Jane Austen wit to a quintessential cozy weekend period romance.",
@@ -1891,6 +2030,7 @@
         credits: "Created by Dennis Lehane (Mystic River, Shutter Island) | Starring Taron Egerton, Paul Walter Hauser, Greg Kinnear, Sepideh Moafi, Ray Liotta",
         platform: "Apple TV+",
         platformNote: "Apple Original — Permanently Included Free via Apple TV & Peacock Bundle",
+        awards: { tier: "winner", badge: "2× Emmy · Globe Winner", detail: "Won 2 Primetime Emmys (Paul Walter Hauser, Cinematography) & Golden Globe (Paul Walter Hauser); Emmy Noms for Taron Egerton & Ray Liotta." },
         url: "https://tv.apple.com/us/show/black-bird/umc.cmc.30gx1y8nwthydkrvhqu156p3",
         synopsis: "Inspired by true events, charismatic Chicago hustler Jimmy Keene is handed a ten-year federal prison sentence — along with one extraordinary way out. Prosecutors offer him full clemency if he agrees to transfer to a maximum-security facility, befriend a suspected serial killer whose conviction is about to be overturned on appeal, and coax out the truth before time runs out.",
         why: "Sitting at 98% on Rotten Tomatoes with zero wasted minutes across its tight six-episode run, Black Bird plays like a masterclass Mindhunter-meets-Dennis Lehane feature film. Paul Walter Hauser won the Emmy for a chillingly hypnotic performance opposite Taron Egerton and Ray Liotta's moving final TV role — the ultimate edge-of-your-seat weekend binge.",
@@ -1917,6 +2057,7 @@
         credits: "Developed by Lee Eisenberg (from Bonnie Garmus's bestselling novel) | Starring Brie Larson, Lewis Pullman, Aja Naomi King, Stephanie Koenig, Kevin Sussman",
         platform: "Apple TV+",
         platformNote: "Apple Original — Permanently Included Free via Apple TV & Peacock Bundle",
+        awards: { tier: "winner", badge: "Emmy Winner · Globe Nom", detail: "Primetime Creative Arts Emmy Winner (Music Composition; 10 Emmy noms incl. Limited Series & Brie Larson) & 2× Golden Globe Nominee." },
         url: "https://tv.apple.com/us/show/lessons-in-chemistry/umc.cmc.40yycssgxelw4zur8m2ilmvyx",
         synopsis: "In early-1950s Southern California, brilliant lab technician Elizabeth Zott refuses to shrink herself to fit an era that sidelines women in science. After an unexpected detour lands her as the unorthodox host of a live afternoon television cooking show called Supper at Six, she starts using real chemistry — and unfiltered honesty — to inspire a nationwide audience.",
         why: "Lush mid-century California cinematography, genuinely funny dry wit, and mouthwatering cooking scenes make this one of Apple TV+'s most crowd-pleasing complete stories. Brie Larson and Lewis Pullman have warm, sparks-flying chemistry, and the eight episodes land with huge heart — especially enjoyable over a homemade dinner and a great bottle.",
@@ -1943,6 +2084,7 @@
         credits: "Created by Elizabeth Meriwether | Starring Amanda Seyfried, Naveen Andrews, William H. Macy, Laurie Metcalf, Sam Waterston, Stephen Fry",
         platform: "Hulu",
         platformNote: "Hulu Original — Permanently Included Free via Spotify + Hulu",
+        awards: { tier: "winner", badge: "Emmy & Globe Winner", detail: "Primetime Emmy & Golden Globe Winner (Lead Actress — Amanda Seyfried); 6 Emmy Nominations incl. Limited Series." },
         url: "https://www.hulu.com/series/the-dropout-13988f84-f1c8-40dd-a73c-4e71ab4bbe63",
         synopsis: "Driven by boundless ambition to become the next Steve Jobs, Stanford dropout Elizabeth Holmes launches Theranos with a bold promise to revolutionize medical diagnostics from a single drop of blood. Across eight brisk chapters, this Emmy-winning drama charts how Silicon Valley hype, secrecy, and charisma fueled a multi-billion-dollar illusion — and how whistleblowers finally cracked it open.",
         why: "Even if you already know the headlines, The Dropout plays like a darkly funny, razor-sharp prestige thriller that keeps you saying 'just one more episode.' Amanda Seyfried's Emmy-winning performance is uncanny, the supporting cast (William H. Macy, Laurie Metcalf, Stephen Fry) is stacked, and it wraps cleanly in eight taut episodes.",
@@ -1969,6 +2111,7 @@
         credits: "Created by Olivia Milch & Regina Corrado (Directed by Craig Gillespie) | Starring Jessica Biel, Elizabeth Banks, Corey Stoll, Kim Dickens, Maxwell Acee Donovan, Lorraine Toussaint",
         platform: "Prime Video",
         platformNote: "Prime Original — Permanently Included Free with Prime",
+        awards: null,
         url: "https://www.primevideo.com/detail/0QXKDU7TMYMKAP9XCXB5GM5FUE",
         synopsis: "Chloe moves seamlessly through Manhattan's elite media circles with her prominent lawyer husband and teenage son, while her estranged sister Nicky fights to stay afloat on the margins. When a shocking murder shatters Chloe's curated Upper East Side and Hamptons life, the two sisters are forced back under one roof as long-buried family secrets and suspects surface.",
         why: "Think Big Little Lies transplanted to Manhattan and East Hampton. Premiering on Prime Video in 2025, this sleek eight-episode thriller delivers twisty whodunit pacing, gorgeous coastal New York locations, and electric, sharply written banter between Jessica Biel and Elizabeth Banks — pure escapist binge TV with a decisive finale.",
@@ -1995,6 +2138,7 @@
         credits: "Created by Andy Siara (Palm Springs) & Executive Producer Sam Esmail | Starring Cristin Milioti, William Jackson Harper, Nick Offerman, Luis Gerardo Méndez, Skyler Gisondo",
         platform: "Peacock",
         platformNote: "Peacock Original — Permanently Included Free via Apple TV & Peacock Bundle",
+        awards: null,
         url: "https://www.peacocktv.com/watch-online/tv/the-resort/9134762941287131112/seasons/1",
         synopsis: "On their tenth anniversary vacation at an all-inclusive Riviera Maya resort, married couple Emma and Noah feel the quiet rut of everyday life catching up with them — until a jungle ATV spill uncovers an old flip phone tied to two guests who mysteriously vanished fifteen years earlier. Playing amateur detectives across two timelines rekindles their spark and pulls them into a wildly inventive puzzle.",
         why: "Custom-built for a married couple's weekend! Clocking in at breezy ~35-minute episodes (under five hours total for all eight), The Resort blends White Lotus tropical escapism with Palm Springs humor and genuinely tender relationship writing. Cristin Milioti and William Jackson Harper are hilarious together, and Nick Offerman steals every scene he's in.",
@@ -2023,6 +2167,7 @@
         credits: "Directed by Jon Turteltaub | Starring Sandra Bullock, Bill Pullman, Peter Gallagher, Peter Boyle, Glynis Johns",
         platform: "Disney+",
         platformNote: "Included Free with Disney+ Premium",
+        awards: { tier: "nominee", badge: "Golden Globe Nominee", detail: "Golden Globe Nominee for Best Actress — Motion Picture Musical or Comedy (Sandra Bullock)." },
         url: "https://www.disneyplus.com/browse/entity-710d442b-7c53-4f71-ab04-e984414af51e",
         synopsis: "A warm-hearted Chicago transit token collector rescues a handsome commuter she's admired from afar after he falls onto the L tracks on Christmas Day. When a hospital misunderstanding convinces his boisterous, loving family that she's his fiancée, she struggles to tell the truth — especially once she starts falling for his grounded, sarcastic younger brother.",
         why: "One of the most genuinely comforting '90s rom-coms ever made, and especially magical to cue up in December. Sandra Bullock and Bill Pullman have effortless slow-burn chemistry, the chaotic extended family steals every dinner scene, and at 103 minutes it's pure winter-evening warmth.",
@@ -2049,6 +2194,7 @@
         credits: "Directed by David Frankel | Starring Meryl Streep, Anne Hathaway, Emily Blunt, Stanley Tucci, Simon Baker",
         platform: "Hulu",
         platformNote: "Included Free via Spotify + Hulu",
+        awards: { tier: "winner", badge: "Globe Winner · 2× Oscar Nom", detail: "Golden Globe Winner (Best Actress — Meryl Streep); 2 Oscar Nominations (Meryl Streep, Costume Design) & BAFTA Nominee." },
         url: "https://www.hulu.com/movie/the-devil-wears-prada-35ee3632-230a-4e4b-8520-46063f9282a3",
         synopsis: "Fresh out of college with dreams of serious journalism, an earnest young writer lands 'a job a million girls would kill for': junior assistant to Miranda Priestly, the brilliant, ice-cold editor-in-chief of Manhattan's premier fashion magazine. Surviving Miranda's impossible demands forces her to decide what kind of ambition — and life — she actually wants.",
         why: "Endlessly quotable, impeccably paced, and loaded with all-star charisma from Meryl Streep, Emily Blunt, and Stanley Tucci, this is the gold standard of modern 2000s rewatches. Between the Manhattan energy and a glamorous Paris Fashion Week third act, it never drags for a single second.",
@@ -2075,6 +2221,7 @@
         credits: "Directed by Mike Newell (Written by Richard Curtis) | Starring Hugh Grant, Andie MacDowell, Kristin Scott Thomas, Simon Callow, John Hannah, Rowan Atkinson",
         platform: "Prime Video",
         platformNote: "Included Free with Prime — Added Dec 1, 2026",
+        awards: { tier: "winner", badge: "Globe & 4× BAFTA Winner", detail: "Golden Globe Winner (Hugh Grant), 4× BAFTA Winner (incl. Best Film & Director) & 2× Oscar Nominee (Best Picture, Original Screenplay)." },
         url: "https://www.primevideo.com/detail/0RP9KR41604THZKWKW60UC61ON",
         synopsis: "Perpetually late, charmingly commitment-shy Englishman Charles watches his tight-knit London friend group march down the aisle one Saturday after another. At the very first wedding, he meets an alluring American named Carrie — sparking a series of hilarious, poignant encounters across five unforgettable social events.",
         why: "Freshly added to Prime Video on December 1, 2026, Richard Curtis's breakout classic set the blueprint for modern British romantic comedy. Rowan Atkinson's stammering vicar scene alone guarantees belly laughs, and Kristin Scott Thomas's dry wit ties right back to Slow Horses in Collection 2.",
@@ -2101,6 +2248,7 @@
         credits: "Directed by Carl Franklin | Starring Denzel Washington, Eva Mendes, Sanaa Lathan, Dean Cain, John Billingsley",
         platform: "Prime Video",
         platformNote: "Included Free with Prime — Added Dec 1, 2026",
+        awards: null,
         url: "https://www.primevideo.com/detail/0GEPHB8J802DUUK50KCUVQRE7J",
         synopsis: "Matt Whitlock, the well-liked police chief of a sleepy, sun-drenched Florida Keys town, makes one reckless lapse in judgment to help a woman he's secretly seeing. Overnight, a shocking double murder erupts — and Matt must race to stay one step ahead of his own homicide-detective ex-wife as every piece of forensic evidence starts pointing directly at him.",
         why: "Every great rewatch collection needs a taut, sun-soaked thriller, and this newly added Prime Video gem is one of Denzel Washington's most entertaining, underrated rides. Tightly wound at 105 minutes with Hitchcockian 'how is he going to get out of this?' tension, wicked humor, and breezy coastal scenery, it grabs you in ten minutes and never lets go.",
@@ -2127,6 +2275,7 @@
         credits: "Directed by Jay Roach | Starring Ben Stiller, Robert De Niro, Teri Polo, Blythe Danner, Owen Wilson",
         platform: "Peacock",
         platformNote: "Included Free via Apple TV & Peacock Bundle — Catch on Peacock through Dec 31, 2026",
+        awards: { tier: "nominee", badge: "Oscar & Globe Nominee", detail: "Oscar Nominee (Best Original Song — Randy Newman) & Golden Globe Nominee (Best Actor — Musical/Comedy, Robert De Niro)." },
         url: "https://www.peacocktv.com/stream/movies",
         synopsis: "Male nurse Greg Focker is ready to propose to his girlfriend Pam — there's just one hurdle: surviving a long weekend at her parents' picture-perfect Long Island home for her sister's wedding. Unfortunately, Pam's intimidating, retired-CIA father takes an instant suspicion to Greg, turning every polite gesture into escalating comedic disaster.",
         why: "There's a reason this 2000 blockbuster still holds up as an all-time couples' comedy rewatch: Ben Stiller and Robert De Niro execute escalating cringe-comedy to perfection, Owen Wilson's zen ex-boyfriend steals every scene he enters, and at 108 minutes it's guaranteed laughs right during peak holiday family-visit season. (Note: Catch it on Peacock this month before its current streaming window rotates on Dec 31.)",
@@ -2154,6 +2303,7 @@
         credits: "Directed by Max Barbakow | Starring Andy Samberg, Cristin Milioti, J.K. Simmons, Peter Gallagher, Meredith Hagner, Camila Mendes",
         platform: "Hulu",
         platformNote: "Included Free via Spotify + Hulu (Permanent Hulu Original)",
+        awards: { tier: "nominee", badge: "2× Golden Globe Nominee", detail: "2 Golden Globe Nominations (Best Picture — Musical/Comedy & Best Actor — Andy Samberg)." },
         url: "https://www.hulu.com/movie/palm-springs-f70dfd4d-dbfb-46b8-abb3-136c841bba11",
         synopsis: "At a sun-drenched destination wedding in the California desert, carefree guest Nyles crosses paths with reluctant maid of honor Sarah — and accidentally pulls her into the surreal time loop he's already been reliving for longer than he cares to admit. Stuck repeating November 9 together with zero consequences, the two turn an existential predicament into desert chaos, honest confessions, and an unexpected romance.",
         why: "Widely hailed as the sharpest modern rom-com of the 2020s, Palm Springs delivers razor-fast banter, effortless chemistry between Andy Samberg and Cristin Milioti, and a hilarious J.K. Simmons subplot — all wrapped in a crisp, zero-filler 90 minutes. It's the ultimate weeknight date-night gem: clever, laugh-out-loud funny, and surprisingly warm underneath.",
@@ -2180,6 +2330,7 @@
         credits: "Directed by Christopher Landon | Starring Meghann Fahy, Brandon Sklenar, Violett Beane, Jeffery Self, Ed Weeks",
         platform: "Peacock",
         platformNote: "Included Free via Apple TV & Peacock Bundle",
+        awards: null,
         url: "https://www.peacocktv.com/stream/movies",
         synopsis: "Working up the nerve for her first real date in years, widowed mom Violet meets charming photographer Henry at a glamorous high-rise Chicago restaurant. Everything starts with easy sparks — until Violet's phone begins lighting up with anonymous, threatening AirDrop-style messages from someone inside the very same dining room, turning dinner into a real-time game of nerve and deduction.",
         why: "If you loved the taut, playful suspense of Out of Time or Poker Face, this sleek 2025 crowd-pleaser is a blast to watch together. Meghann Fahy (The White Lotus) and Brandon Sklenar have genuine rom-com chemistry even as the Hitchcockian tension ramps up, and at a snappy 95 minutes you'll spend the whole second half trading theories about which table in the restaurant is behind it.",
@@ -2206,6 +2357,7 @@
         credits: "Directed by Siân Heder | Starring Emilia Jones, Troy Kotsur, Marlee Matlin, Daniel Durant, Eugenio Derbez, Ferdia Walsh-Peelo",
         platform: "Apple TV+",
         platformNote: "Included Free via Apple TV & Peacock Bundle (Permanent Apple Original Film)",
+        awards: { tier: "winner", badge: "3× Oscar Winner (Best Picture)", detail: "Won 3 Oscars (Best Picture, Supporting Actor — Troy Kotsur, Adapted Screenplay) & 2 BAFTAs; 2× Golden Globe Nominee." },
         url: "https://tv.apple.com/us/movie/coda/umc.cmc.3eh9r5iz32ggdm4ccvw5igiir",
         synopsis: "In the working-class fishing town of Gloucester, Massachusetts, high-school senior Ruby is the only hearing member of her tight-knit, fiercely funny Deaf family — waking before dawn to interpret on their fishing boat. When she joins her school choir and discovers a gift for singing, she's torn between chasing a music scholarship and staying to keep her family's livelihood afloat.",
         why: "There's a reason CODA swept Best Picture, Best Adapted Screenplay, and Best Supporting Actor (for Troy Kotsur's unforgettable, uproariously funny turn as Ruby's dad): it balances genuine, earthy family comedy with soaring musical heart. At 111 minutes, it's one of the warmest, most crowd-pleasing modern movies ever made — keep tissues nearby for the finale.",
@@ -2232,6 +2384,7 @@
         credits: "Directed by Michael Showalter | Starring Kumail Nanjiani, Zoe Kazan, Holly Hunter, Ray Romano, Anupam Kher, Zenobia Shroff",
         platform: "Prime Video",
         platformNote: "Included Free with Prime (Amazon Studios)",
+        awards: { tier: "nominee", badge: "Oscar Nominee", detail: "Oscar Nominee for Best Original Screenplay (Emily V. Gordon & Kumail Nanjiani)." },
         url: "https://www.primevideo.com/detail/0NYI65XXK4H2JU4KN108U2NACU",
         synopsis: "Based on the real-life courtship of its writers, Pakistan-born Chicago stand-up comic Kumail and sharp grad student Emily fall fast for each other despite the clash between their worlds and his traditional family's expectations. When an unexpected medical crisis hits just as their relationship stalls, Kumail finds himself awkwardly bonding in a hospital waiting room with Emily's fiercely protective parents.",
         why: "Sitting at 98% on Rotten Tomatoes, this is modern romantic comedy writing at its peak: smart, honest, and genuinely hilarious without a trace of cliché. Holly Hunter and Ray Romano give career-best comic-dramatic turns as Emily's parents, making this a rich, deeply rewarding Friday-night pour that delivers big laughs and real heart.",
@@ -2258,6 +2411,7 @@
         credits: "Directed by Craig Gillespie | Starring Emma Stone, Emma Thompson, Joel Fry, Paul Walter Hauser, Kirby Howell-Baptiste, Mark Strong",
         platform: "Disney+",
         platformNote: "Included Free with Disney+ Premium",
+        awards: { tier: "winner", badge: "Oscar & BAFTA Winner", detail: "Oscar & BAFTA Winner (Best Costume Design; 2 Oscar noms) & Golden Globe Nominee (Emma Stone)." },
         url: "https://www.disneyplus.com/browse/entity-11ff205c-d3c8-4c57-a86d-57d34a7c01bb",
         synopsis: "Set amid the electric 1970s London punk-rock explosion, brilliant young grifter and aspiring fashion designer Estella lands a dream job under the ruthless, imperious Baroness von Hellman. When a shocking revelation turns mentor into arch-rival, Estella unleashes her flamboyant alter ego to out-scheme, out-dress, and hijack high-society London with dazzling theatrical heists.",
         why: "Think The Devil Wears Prada meets a 1970s London heist movie, supercharged by an Oscar-winning costume showcase, wall-to-wall classic rock needle drops, and a glorious comic duel between Emma Stone and Emma Thompson (reuniting you with Beatrice from Much Ado and Goneril from King Lear at her most deliciously wicked). Save this lush 134-minute spectacle for a fun weekend pour.",
@@ -2296,6 +2450,7 @@
       collection: "all",
       platform: "all",
       runtime: "all",
+      award: "all",
       sort: "collection",
       search: "",
       hideWatched: false,
@@ -2321,6 +2476,7 @@
     const elSearch = document.getElementById("search-input");
     const elPlatform = document.getElementById("filter-platform");
     const elRuntime = document.getElementById("filter-runtime");
+    const elAward = document.getElementById("filter-award");
     const elSort = document.getElementById("sort-select");
     const elToggleUnwatched = document.getElementById("toggle-unwatched");
     const elToggleSaved = document.getElementById("toggle-saved");
@@ -2341,6 +2497,10 @@
     const elModalTagLine = document.getElementById("modal-tag-line");
     const elModalCredits = document.getElementById("modal-credits");
     const elModalPlatformNote = document.getElementById("modal-platform-note");
+    const elModalAwardsBanner = document.getElementById("modal-awards-banner");
+    const elModalAwardsIcon = document.getElementById("modal-awards-icon");
+    const elModalAwardsTier = document.getElementById("modal-awards-tier");
+    const elModalAwardsDetail = document.getElementById("modal-awards-detail");
     const elModalWatchLink = document.getElementById("modal-watch-link");
     const elModalWatchText = document.getElementById("modal-watch-text");
     const elModalToggleWatched = document.getElementById("modal-toggle-watched");
@@ -2370,6 +2530,13 @@
         .replace(/"/g, "&quot;");
     }
 
+    function awardIconSvg(tier, size = 12) {
+      if (tier === "winner") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(217, 161, 38, 0.25)"/></svg>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6" fill="rgba(122, 105, 85, 0.14)"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
+    }
+
     function getFilteredItems() {
       const q = state.search.trim().toLowerCase();
       let items = WATCHLIST.filter((item) => {
@@ -2379,12 +2546,15 @@
         if (state.runtime === "limited" && item.type !== "limited") return false;
         if (state.runtime === "under2h" && (item.type !== "movie" || item.runtimeMins >= 120)) return false;
         if (state.runtime === "2hplus" && (item.type !== "movie" || item.runtimeMins < 120)) return false;
+        if (state.award === "winner" && (!item.awards || item.awards.tier !== "winner")) return false;
+        if (state.award === "any" && !item.awards) return false;
         if (state.hideWatched && state.watched.has(item.id)) return false;
         if (state.savedOnly && !state.saved.has(item.id)) return false;
         if (q) {
           const haystack = [
             item.title, item.year, item.platform, item.tagValue, item.mood,
-            item.credits, item.synopsis, item.why, item.wine, item.beer, item.food
+            item.credits, item.synopsis, item.why, item.wine, item.beer, item.food,
+            item.awards ? `${item.awards.tier} ${item.awards.badge} ${item.awards.detail}` : ""
           ].join(" ").toLowerCase();
           if (!haystack.includes(q)) return false;
         }
@@ -2437,7 +2607,8 @@
 
       const pLabel = state.platform === "all" ? "All Services" : state.platform;
       const rMap = { all: "Any Runtime", tv: "TV Series", limited: "Limited Series", under2h: "Under 2h", "2hplus": "2h+ Movies" };
-      elMobileFilterLabel.textContent = `Filters: ${pLabel} · ${rMap[state.runtime]}`;
+      const aMap = { all: "", winner: " · Winners", any: " · Awarded" };
+      elMobileFilterLabel.textContent = `Filters: ${pLabel} · ${rMap[state.runtime]}${aMap[state.award] || ""}`;
     }
 
     function renderGrid() {
@@ -2459,6 +2630,9 @@
         const isWatched = state.watched.has(item.id);
         const isSaved = state.saved.has(item.id);
         const shortColLabel = item.collectionName.split(":")[0];
+        const awardHtml = item.awards
+          ? `<div class="card-award-row"><span class="award-badge award-${item.awards.tier}" title="${escapeHtml(item.awards.detail)}">${awardIconSvg(item.awards.tier, 12)}<span>${escapeHtml(item.awards.badge)}</span></span></div>`
+          : "";
 
         return `
           <article data-id="${item.id}" class="watch-card${isWatched ? " is-watched" : ""}">
@@ -2502,6 +2676,7 @@
                 <h3 class="font-editorial card-title">
                   ${escapeHtml(item.title)} <span class="card-year">(${escapeHtml(item.year)})</span>
                 </h3>
+                ${awardHtml}
                 <p class="card-tagline">
                   ${escapeHtml(item.mood)} &middot; <span>${escapeHtml(item.tagValue)}</span>
                 </p>
@@ -2541,6 +2716,19 @@
       elModalTagLine.textContent = `${item.tagLabel}: ${item.tagValue}`;
       elModalCredits.textContent = item.credits;
       elModalPlatformNote.textContent = item.platformNote;
+
+      if (item.awards) {
+        elModalAwardsBanner.className = `modal-awards-banner visible award-${item.awards.tier}`;
+        elModalAwardsIcon.innerHTML = awardIconSvg(item.awards.tier, 15);
+        elModalAwardsTier.textContent = item.awards.tier === "winner" ? "Major Award Winner:" : "Major Award Nominee:";
+        elModalAwardsDetail.textContent = item.awards.detail;
+      } else {
+        elModalAwardsBanner.className = "modal-awards-banner";
+        elModalAwardsIcon.innerHTML = "";
+        elModalAwardsTier.textContent = "";
+        elModalAwardsDetail.textContent = "";
+      }
+
       elModalWatchLink.href = item.url;
       elModalWatchText.textContent = `Watch Free on ${item.platform}`;
       elModalSynopsis.textContent = item.synopsis;
@@ -2676,6 +2864,12 @@
       renderGrid();
     });
 
+    elAward.addEventListener("change", (e) => {
+      state.award = e.target.value;
+      updateProgress();
+      renderGrid();
+    });
+
     elSort.addEventListener("change", (e) => {
       state.sort = e.target.value;
       renderGrid();
@@ -2700,6 +2894,7 @@
       state.collection = "all";
       state.platform = "all";
       state.runtime = "all";
+      state.award = "all";
       state.sort = "collection";
       state.search = "";
       state.hideWatched = false;
@@ -2707,6 +2902,7 @@
       elSearch.value = "";
       elPlatform.value = "all";
       elRuntime.value = "all";
+      elAward.value = "all";
       elSort.value = "collection";
       elToggleUnwatched.checked = false;
       elToggleSaved.checked = false;
@@ -2740,6 +2936,7 @@
       if (!item) return;
       const planText = [
         `Tonight's Pick: ${item.title} (${item.year})`,
+        ...(item.awards ? [`Major Awards: ${item.awards.badge}`] : []),
         `Watch Free on ${item.platform} (${item.runtimeFull}): ${item.url}`,
         ``,
         `Wine: ${item.wine}`,
