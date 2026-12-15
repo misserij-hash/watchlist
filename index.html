@@ -1330,6 +1330,79 @@
       line-height: 1.55;
     }
 
+    /* Auth Button & Live Sync Status */
+    .btn-auth {
+      padding: 8px 12px;
+      white-space: nowrap;
+    }
+
+    .btn-auth:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-auth.is-editor {
+      background-color: #EFF6F1;
+      border-color: #C3DBC9;
+      color: #23553C;
+    }
+
+    .btn-auth.is-editor:hover {
+      background-color: #E3F0E7;
+      border-color: #AACDB3;
+    }
+
+    .btn-auth.is-readonly {
+      background-color: #F5F2EC;
+      border-color: #D8CFC2;
+      color: #5F584F;
+    }
+
+    .auth-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #2E6B4E;
+      flex-shrink: 0;
+    }
+
+    .btn-auth.is-readonly .auth-dot {
+      background-color: #8A837A;
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-style: normal;
+      color: #6B655D;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #B59E7D;
+      flex-shrink: 0;
+      transition: background-color 200ms ease;
+    }
+
+    .sync-status.is-synced .sync-dot {
+      background-color: #2E6B4E;
+    }
+
+    .sync-status.is-saving .sync-dot {
+      background-color: #A87310;
+    }
+
+    .sync-status.is-warning .sync-dot {
+      background-color: #B87D14;
+    }
+
+    .sync-status.is-offline .sync-dot {
+      background-color: #8A837A;
+    }
+
     /* Toast */
     .toast {
       display: none;
@@ -1338,7 +1411,10 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 1100;
-      padding: 9px 16px;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 28px);
+      padding: 9px 15px;
       border-radius: 8px;
       background-color: #3E2F1C;
       color: #FFFFFF;
@@ -1348,7 +1424,25 @@
     }
 
     .toast.visible {
-      display: block;
+      display: inline-flex;
+    }
+
+    .toast-action-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease;
+    }
+
+    .toast-action-btn:hover {
+      background-color: rgba(255, 255, 255, 0.24);
     }
 
     /* Responsive Tablet & Mobile */
@@ -1481,6 +1575,19 @@
               <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z" />
             </svg>
             <span>Surprise Me</span>
+          </button>
+
+          <button
+            id="btn-auth"
+            type="button"
+            class="btn btn-outline btn-auth"
+            title="Sign in with Google to save, watch, or veto picks"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>Sign in</span>
           </button>
 
           <button
@@ -1667,7 +1774,10 @@
     <footer class="site-footer">
       <div class="footer-meta">
         <span>Joe &amp; Lauren's Watchlist &middot; 30 Picks Verified Free on Active US Subscriptions as of Dec 13, 2026</span>
-        <span>Watched, saved &amp; vetoed progress saves locally in your browser</span>
+        <span id="sync-status" class="sync-status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="sync-status-text">Connecting to shared watchlist&hellip;</span>
+        </span>
       </div>
 
       <div class="footer-actions">
@@ -1780,9 +1890,33 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-message"></span>
+    <button id="toast-action" type="button" class="toast-action-btn" hidden></button>
+  </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      connectAuthEmulator,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      initializeFirestore,
+      connectFirestoreEmulator,
+      doc,
+      getDoc,
+      onSnapshot,
+      runTransaction,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
     const COLLECTIONS = [
       {
         id: "all",
@@ -2705,25 +2839,59 @@
       }
     ];
 
+    const firebaseConfig = {
+      apiKey: "AIzaSyCCeAGMiBOXX9IH8lT7zFYzg9SLXE6bqkA",
+      authDomain: "watchlist-414c9.firebaseapp.com",
+      projectId: "watchlist-414c9",
+      storageBucket: "watchlist-414c9.firebasestorage.app",
+      messagingSenderId: "22716193317",
+      appId: "1:22716193317:web:5a008a7289ab80d7bcbdcc"
+    };
+
+    const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+
+    // Localhost-only emulator hook (?emulator=1) for automated verification against local rules
+    const isLocalHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    const useEmulator = isLocalHost && new URLSearchParams(location.search).get("emulator") === "1";
+    const db = initializeFirestore(
+      firebaseApp,
+      useEmulator ? { experimentalForceLongPolling: true } : { experimentalAutoDetectLongPolling: true }
+    );
+    if (useEmulator) {
+      connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+      connectFirestoreEmulator(db, "127.0.0.1", 8080);
+    }
+
+    const sharedDocRef = doc(db, "watchlist", "shared");
+    const editorProbeRef = doc(db, "access", "editor");
+
+    function normalizeSets(raw) {
+      const clean = (arr) =>
+        new Set(
+          Array.isArray(arr)
+            ? arr.filter((v) => typeof v === "string" && v.length > 0 && !v.includes(","))
+            : []
+        );
+      const watched = clean(raw && raw.watched);
+      const saved = clean(raw && raw.saved);
+      const vetoed = clean(raw && raw.vetoed);
+      for (const id of vetoed) {
+        watched.delete(id);
+        saved.delete(id);
+      }
+      return { watched, saved, vetoed };
+    }
+
     const STORAGE_KEY = "joe_lauren_watchlist_state_v1";
-    function loadState() {
+    function loadLocalCache() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const watched = new Set(parsed.watched || []);
-          const saved = new Set(parsed.saved || []);
-          const vetoed = new Set(parsed.vetoed || []);
-          for (const id of vetoed) {
-            watched.delete(id);
-            saved.delete(id);
-          }
-          return { watched, saved, vetoed };
-        }
+        if (raw) return normalizeSets(JSON.parse(raw));
       } catch (e) {}
       return { watched: new Set(), saved: new Set(), vetoed: new Set() };
     }
-    function saveState() {
+    function saveLocalCache() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           watched: Array.from(state.watched),
@@ -2734,7 +2902,7 @@
     }
 
     const state = {
-      ...loadState(),
+      ...loadLocalCache(),
       collection: "all",
       platform: "all",
       runtime: "all",
@@ -2747,6 +2915,21 @@
       activeModalId: null
     };
 
+    const authState = {
+      user: null,
+      canEdit: false,
+      checking: false,
+      justSignedIn: false
+    };
+
+    let syncMode = "connecting"; // connecting | synced | rules-needed | offline
+    let pendingWrites = 0;
+    let lastServerSets = null;
+    let writeQueue = Promise.resolve();
+
+    const elAuthBtn = document.getElementById("btn-auth");
+    const elSyncStatus = document.getElementById("sync-status");
+    const elSyncStatusText = document.getElementById("sync-status-text");
     const elCollectionsPanel = document.getElementById("collections-panel");
     const elBtnAll = document.getElementById("btn-collection-all");
     const elCountAll = document.getElementById("count-all");
@@ -2806,14 +2989,32 @@
     const elModalBeer = document.getElementById("modal-beer");
     const elModalFood = document.getElementById("modal-food");
     const elToast = document.getElementById("toast");
+    const elToastMessage = document.getElementById("toast-message");
+    const elToastAction = document.getElementById("toast-action");
 
     let toastTimer = null;
-    function showToast(msg) {
-      elToast.textContent = msg;
+    let toastActionHandler = null;
+    function showToast(msg, opts = {}) {
+      const { actionLabel = null, onAction = null, duration = 2400 } = opts;
+      elToastMessage.textContent = msg;
+      toastActionHandler = typeof onAction === "function" ? onAction : null;
+      if (actionLabel && toastActionHandler) {
+        elToastAction.textContent = actionLabel;
+        elToastAction.hidden = false;
+      } else {
+        elToastAction.hidden = true;
+      }
       elToast.classList.add("visible");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => elToast.classList.remove("visible"), 2400);
+      toastTimer = setTimeout(() => elToast.classList.remove("visible"), duration);
     }
+
+    elToastAction.addEventListener("click", () => {
+      const fn = toastActionHandler;
+      elToast.classList.remove("visible");
+      clearTimeout(toastTimer);
+      if (fn) fn();
+    });
 
     function escapeHtml(str) {
       return String(str)
@@ -3147,50 +3348,229 @@
       openModal(filtered[nextIdx].id);
     }
 
-    function toggleWatched(id) {
-      if (state.watched.has(id)) {
-        state.watched.delete(id);
-        showToast("Removed from watched");
-      } else {
-        state.watched.add(id);
-        state.vetoed.delete(id);
-        showToast("Marked as watched");
+    function applyToggleToSets(sets, action, id) {
+      if (action === "watch") {
+        if (sets.watched.has(id)) {
+          sets.watched.delete(id);
+          return "Removed from watched";
+        }
+        sets.watched.add(id);
+        sets.vetoed.delete(id);
+        return "Marked as watched";
       }
-      saveState();
+      if (action === "save") {
+        if (sets.saved.has(id)) {
+          sets.saved.delete(id);
+          return "Removed from saved list";
+        }
+        sets.saved.add(id);
+        sets.vetoed.delete(id);
+        return "Saved for an upcoming date night";
+      }
+      if (action === "veto") {
+        if (sets.vetoed.has(id)) {
+          sets.vetoed.delete(id);
+          return "Removed veto";
+        }
+        sets.vetoed.add(id);
+        sets.saved.delete(id);
+        sets.watched.delete(id);
+        return "Vetoed — marked not interested";
+      }
+      return "";
+    }
+
+    function cloneSets(sets) {
+      return {
+        watched: new Set(sets.watched),
+        saved: new Set(sets.saved),
+        vetoed: new Set(sets.vetoed)
+      };
+    }
+
+    function applySetsToState(sets) {
+      state.watched = new Set(sets.watched);
+      state.saved = new Set(sets.saved);
+      state.vetoed = new Set(sets.vetoed);
+      saveLocalCache();
       updateProgress();
       renderGrid();
       updateModalButtons();
+    }
+
+    function updateAuthUI() {
+      if (authState.checking) {
+        elAuthBtn.disabled = true;
+        elAuthBtn.className = "btn btn-outline btn-auth";
+        elAuthBtn.title = "Checking editor access…";
+        elAuthBtn.innerHTML = `<span>Checking&hellip;</span>`;
+        return;
+      }
+      if (authState.user && authState.canEdit) {
+        const firstName = (authState.user.displayName || "").trim().split(/\s+/)[0] || "Editor";
+        elAuthBtn.disabled = false;
+        elAuthBtn.className = "btn btn-outline btn-auth is-editor";
+        elAuthBtn.title = `Signed in as ${firstName} (editing enabled) — click to sign out`;
+        elAuthBtn.innerHTML = `<span class="auth-dot" aria-hidden="true"></span><span>${escapeHtml(firstName)} &middot; Sign out</span>`;
+        return;
+      }
+      if (authState.user) {
+        elAuthBtn.disabled = false;
+        elAuthBtn.className = "btn btn-outline btn-auth is-readonly";
+        elAuthBtn.title = "Signed in as view-only — click to sign out";
+        elAuthBtn.innerHTML = `<span class="auth-dot" aria-hidden="true"></span><span>View-only &middot; Sign out</span>`;
+        return;
+      }
+      elAuthBtn.disabled = false;
+      elAuthBtn.className = "btn btn-outline btn-auth";
+      elAuthBtn.title = "Sign in with Google to save, watch, or veto picks";
+      elAuthBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg><span>Sign in</span>`;
+    }
+
+    function updateSyncStatus() {
+      if (pendingWrites > 0) {
+        elSyncStatus.className = "sync-status is-saving";
+        elSyncStatusText.textContent = "Saving to shared watchlist…";
+        return;
+      }
+      if (syncMode === "synced") {
+        elSyncStatus.className = "sync-status is-synced";
+        const roleNote = authState.canEdit
+          ? "Editing enabled"
+          : (authState.user ? "View-only account" : "Sign in to edit");
+        elSyncStatusText.textContent = `Synced live across devices · ${roleNote}`;
+        return;
+      }
+      if (syncMode === "rules-needed") {
+        elSyncStatus.className = "sync-status is-warning";
+        elSyncStatusText.textContent = "Waiting for Firestore security rules — showing local cache";
+        return;
+      }
+      if (syncMode === "offline") {
+        elSyncStatus.className = "sync-status is-offline";
+        elSyncStatusText.textContent = "Offline — showing cached watchlist";
+        return;
+      }
+      elSyncStatus.className = "sync-status";
+      elSyncStatusText.textContent = "Connecting to shared watchlist…";
+    }
+
+    async function handleSignIn() {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      authState.justSignedIn = true;
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        const code = err && err.code;
+        if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (redirErr) {
+            authState.justSignedIn = false;
+            showToast("Sign-in failed — please try again");
+          }
+        } else if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+          authState.justSignedIn = false;
+        } else if (code === "auth/unauthorized-domain") {
+          authState.justSignedIn = false;
+          showToast("Add this domain in Firebase Auth → Authorized domains", { duration: 4200 });
+        } else {
+          authState.justSignedIn = false;
+          showToast("Sign-in failed — please try again");
+        }
+      }
+    }
+
+    async function handleSignOut() {
+      try {
+        await signOut(auth);
+        showToast("Signed out");
+      } catch (err) {
+        showToast("Could not sign out — please try again");
+      }
+    }
+
+    function mutateSharedList(action, id) {
+      if (!authState.user) {
+        showToast("Sign in with Google to update the shared watchlist", {
+          actionLabel: "Sign in",
+          onAction: handleSignIn,
+          duration: 4500
+        });
+        return;
+      }
+      if (authState.checking) {
+        showToast("Checking editor access…");
+        return;
+      }
+      if (!authState.canEdit) {
+        if (syncMode === "rules-needed") {
+          showToast("Publish the Firestore security rules in Firebase Console to enable editing", { duration: 4200 });
+        } else {
+          showToast("View-only account — only Joe & Lauren can edit", { duration: 3500 });
+        }
+        return;
+      }
+
+      const prevSets = cloneSets(state);
+      const toastMsg = applyToggleToSets(state, action, id);
+      saveLocalCache();
+      updateProgress();
+      renderGrid();
+      updateModalButtons();
+      showToast(toastMsg);
+
+      pendingWrites += 1;
+      updateSyncStatus();
+
+      writeQueue = writeQueue.then(async () => {
+        try {
+          let committedSets = null;
+          await runTransaction(db, async (tx) => {
+            const snap = await tx.get(sharedDocRef);
+            const txSets = snap.exists() ? normalizeSets(snap.data()) : cloneSets(prevSets);
+            applyToggleToSets(txSets, action, id);
+            tx.set(sharedDocRef, {
+              watched: Array.from(txSets.watched),
+              saved: Array.from(txSets.saved),
+              vetoed: Array.from(txSets.vetoed),
+              updatedAt: serverTimestamp()
+            });
+            committedSets = txSets;
+          });
+          if (committedSets) {
+            lastServerSets = cloneSets(committedSets);
+            syncMode = "synced";
+          }
+        } catch (err) {
+          const fallback = lastServerSets || prevSets;
+          applySetsToState(fallback);
+          if (err && err.code === "permission-denied") {
+            showToast("Couldn't save — check Google account & Firestore rules", { duration: 4200 });
+          } else {
+            showToast("Couldn't save to cloud — check your connection", { duration: 3500 });
+          }
+        } finally {
+          pendingWrites = Math.max(0, pendingWrites - 1);
+          if (pendingWrites === 0 && lastServerSets) {
+            applySetsToState(lastServerSets);
+          }
+          updateSyncStatus();
+        }
+      });
+    }
+
+    function toggleWatched(id) {
+      mutateSharedList("watch", id);
     }
 
     function toggleSaved(id) {
-      if (state.saved.has(id)) {
-        state.saved.delete(id);
-        showToast("Removed from saved list");
-      } else {
-        state.saved.add(id);
-        state.vetoed.delete(id);
-        showToast("Saved for an upcoming date night");
-      }
-      saveState();
-      updateProgress();
-      renderGrid();
-      updateModalButtons();
+      mutateSharedList("save", id);
     }
 
     function toggleVetoed(id) {
-      if (state.vetoed.has(id)) {
-        state.vetoed.delete(id);
-        showToast("Removed veto");
-      } else {
-        state.vetoed.add(id);
-        state.saved.delete(id);
-        state.watched.delete(id);
-        showToast("Vetoed — marked not interested");
-      }
-      saveState();
-      updateProgress();
-      renderGrid();
-      updateModalButtons();
+      mutateSharedList("veto", id);
     }
 
     function renderAll() {
@@ -3377,7 +3757,118 @@
       }
     });
 
+    elAuthBtn.addEventListener("click", () => {
+      if (authState.user) {
+        handleSignOut();
+      } else {
+        handleSignIn();
+      }
+    });
+
+    getRedirectResult(auth)
+      .then((res) => {
+        if (res && res.user) {
+          authState.justSignedIn = true;
+        }
+      })
+      .catch(() => {});
+
+    onAuthStateChanged(auth, async (user) => {
+      authState.user = user;
+      if (!user) {
+        authState.canEdit = false;
+        authState.checking = false;
+        authState.justSignedIn = false;
+        updateAuthUI();
+        updateSyncStatus();
+        return;
+      }
+
+      authState.checking = true;
+      authState.canEdit = false;
+      updateAuthUI();
+      updateSyncStatus();
+
+      try {
+        // Server-side editor check via Firestore rules (/access/editor)
+        await Promise.race([
+          getDoc(editorProbeRef),
+          new Promise((_, reject) => setTimeout(() => reject({ code: "unavailable" }), 8000))
+        ]);
+        if (auth.currentUser && auth.currentUser.uid === user.uid) {
+          authState.canEdit = true;
+          if (authState.justSignedIn) {
+            const firstName = (user.displayName || "").trim().split(/\s+/)[0];
+            showToast(firstName ? `Signed in as ${firstName} — editing enabled` : "Signed in — editing enabled");
+          }
+        }
+      } catch (err) {
+        if (auth.currentUser && auth.currentUser.uid === user.uid) {
+          authState.canEdit = false;
+          if (err && err.code === "permission-denied") {
+            // Distinguish missing rules vs non-allowlisted Google account
+            let rulesMissing = syncMode === "rules-needed";
+            if (!rulesMissing) {
+              try {
+                await Promise.race([
+                  getDoc(sharedDocRef),
+                  new Promise((_, reject) => setTimeout(() => reject({ code: "unavailable" }), 5000))
+                ]);
+              } catch (readErr) {
+                if (readErr && readErr.code === "permission-denied") {
+                  rulesMissing = true;
+                  syncMode = "rules-needed";
+                }
+              }
+            }
+            if (rulesMissing) {
+              if (authState.justSignedIn) {
+                showToast("Signed in — publish Firestore rules to enable shared editing", { duration: 4500 });
+              }
+            } else {
+              showToast("Signed in as view-only — only Joe & Lauren can edit", { duration: 3800 });
+            }
+          } else if (err && err.code === "unavailable") {
+            syncMode = "offline";
+            if (authState.justSignedIn) {
+              showToast("Signed in, but couldn't reach Firestore — check connection", { duration: 3800 });
+            }
+          }
+        }
+      } finally {
+        if (auth.currentUser && auth.currentUser.uid === user.uid) {
+          authState.checking = false;
+          authState.justSignedIn = false;
+          updateAuthUI();
+          updateSyncStatus();
+        }
+      }
+    });
+
+    onSnapshot(
+      sharedDocRef,
+      (snap) => {
+        syncMode = "synced";
+        if (snap.exists()) {
+          const sets = normalizeSets(snap.data());
+          lastServerSets = cloneSets(sets);
+          if (pendingWrites === 0) {
+            applySetsToState(sets);
+          }
+        } else {
+          lastServerSets = null;
+        }
+        updateSyncStatus();
+      },
+      (err) => {
+        syncMode = err && err.code === "permission-denied" ? "rules-needed" : "offline";
+        updateSyncStatus();
+      }
+    );
+
     renderAll();
+    updateAuthUI();
+    updateSyncStatus();
   </script>
 </body>
 </html>
