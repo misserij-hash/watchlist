@@ -4854,13 +4854,7 @@
         wine: Schema.string({ description: "Specific wine pairing matched to the title's setting and mood." }),
         beer: Schema.string({ description: "Specific beer pairing matched to the title's setting and mood." }),
         food: Schema.string({ description: "Specific date-night food pairing matched to the title's setting and mood." })
-      },
-      required: [
-        "title", "year", "sortYear", "type", "rating", "runtimeShort", "runtimeFull", "runtimeMins",
-        "tagLabel", "tagValue", "mood", "credits", "platform", "platformNote",
-        "awardTier", "awardBadge", "awardDetail", "watchUrl",
-        "synopsis", "why", "pairingPreview", "wine", "beer", "food"
-      ]
+      }
     });
 
     function buildGeminiPrompt(slotId, vetoedItem, vetoedByName) {
@@ -4901,24 +4895,40 @@
         `- Vetoed (avoid similar flaws/tones): ${vetoedSummaryList.join(", ")}`,
         `- General taste: Inspired by Kenneth Branagh's 1993 Much Ado About Nothing — smart writing, witty banter, charismatic ensembles, stylish British/European charm, and high-craft entertainment. Avoid overly bleak violence, generic YA fluff, or flat self-serious dramas.`,
         ``,
-        `Write a warm, editorial, spoiler-free recommendation in the exact JSON schema with tailored wine, beer, and food pairings. If you connect to their Taste Notes (like loving The Gentlemen or passing on War), weave it in naturally in the "why" field.`
+        `Return ONLY a valid JSON object matching the schema with warm, editorial, spoiler-free copy and tailored wine, beer, and food pairings. If you connect to their Taste Notes (like loving The Gentlemen or passing on War), weave it in naturally in the "why" field.`
       ].join("\n");
     }
 
+    function cleanAIErrorDetail(err) {
+      const raw = String((err && err.message) || err || "").trim();
+      return raw
+        .replace(/Error fetching from https?:\/\/[^\s:]+:\s*/gi, "")
+        .replace(/https?:\/\/[^\s)]+/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 220);
+    }
+
     function formatAIError(err) {
+      console.error("[Watchlist AI] Replacement error:", err);
       const msg = String((err && err.message) || err || "");
       const code = String((err && err.code) || "");
       const lower = `${code} ${msg}`.toLowerCase();
-      if (lower.includes("app-check") || lower.includes("appcheck") || lower.includes("403") || lower.includes("attestation")) {
-        return "Firebase AI Logic blocked by App Check (403). Add your reCAPTCHA site key to APP_CHECK_CONFIG in index.html or check Security → App Check → APIs → Firebase AI Logic in Firebase Console.";
+      const detail = cleanAIErrorDetail(err);
+
+      if (code === "ai/api-not-enabled" || lower.includes("service_disabled") || lower.includes("api has not been used")) {
+        return `Firebase AI Logic API isn't active yet (newly enabled APIs can take 2–5 min to propagate). Wait a moment and click Generate Replacement. (${detail || code})`;
       }
-      if (lower.includes("api has not been used") || lower.includes("not enabled") || lower.includes("firebasevertexai") || lower.includes("ai-logic") || lower.includes("404")) {
-        return "Firebase AI Logic isn't enabled yet for project watchlist-414c9. Open Firebase Console → AI Logic → Get started → Gemini Developer API, then click Retry.";
+      if (lower.includes("app check") || lower.includes("app-check") || lower.includes("appcheck") || lower.includes("401") || lower.includes("attestation")) {
+        return `Blocked by Firebase App Check (${detail || "401 Unauthorized"}). Verify your Fraud Defense site key is saved in Firebase Console → App Check → Apps, or temporarily set AI Logic to Unenforced.`;
       }
-      if (lower.includes("quota") || lower.includes("429") || lower.includes("resource-exhausted")) {
-        return "Gemini free-tier rate limit reached — wait a moment and click Retry.";
+      if (lower.includes("403") || lower.includes("permission_denied") || lower.includes("forbidden")) {
+        return `Permission denied by Firebase AI Logic (${detail || "403 Forbidden"}). Check App Check registration and API restrictions in Google Cloud Console.`;
       }
-      return `Gemini couldn't generate a replacement yet (${msg.slice(0, 140) || "check Firebase AI Logic setup"}). Click Retry to try again.`;
+      if (lower.includes("quota") || lower.includes("429") || lower.includes("resource_exhausted") || lower.includes("resource-exhausted")) {
+        return `Gemini free-tier rate limit reached — wait a moment and click Generate Replacement. (${detail || "429"})`;
+      }
+      return `Gemini couldn't generate a replacement yet (${detail || code || "unknown error"}). Click Generate Replacement to try again.`;
     }
 
     async function callGeminiForReplacement(prompt, slotId, vetoedItem) {
@@ -4962,22 +4972,25 @@
       }
 
       const attempts = [
-        { model: AI_PRIMARY_MODEL, useSearch: true },
-        { model: AI_PRIMARY_MODEL, useSearch: false },
-        { model: AI_FALLBACK_MODEL, useSearch: false }
+        { model: AI_PRIMARY_MODEL, useSearch: true, useSchema: true, thinkingLevel: "LOW" },
+        { model: AI_PRIMARY_MODEL, useSearch: false, useSchema: true, thinkingLevel: "LOW" },
+        { model: AI_FALLBACK_MODEL, useSearch: false, useSchema: true, thinkingLevel: null },
+        { model: "gemini-3.5-flash-lite", useSearch: false, useSchema: false, thinkingLevel: null }
       ];
 
       let lastErr = null;
       for (const attempt of attempts) {
         try {
+          const generationConfig = {
+            temperature: 0.75,
+            maxOutputTokens: 4096,
+            responseMimeType: "application/json",
+            ...(attempt.useSchema ? { responseSchema: AI_REPLACEMENT_SCHEMA } : {}),
+            ...(attempt.thinkingLevel ? { thinkingConfig: { thinkingLevel: attempt.thinkingLevel } } : {})
+          };
           const modelParams = {
             model: attempt.model,
-            generationConfig: {
-              temperature: 0.75,
-              maxOutputTokens: 2048,
-              responseMimeType: "application/json",
-              responseSchema: AI_REPLACEMENT_SCHEMA
-            },
+            generationConfig,
             ...(attempt.useSearch ? { tools: [{ googleSearch: {} }] } : {})
           };
           const model = getGenerativeModel(ai, modelParams);
@@ -5001,11 +5014,17 @@
 
           return { parsed, groundingSources, searchQueries };
         } catch (err) {
+          console.warn(`[Watchlist AI] Attempt failed (${attempt.model}, search=${attempt.useSearch}):`, err);
           lastErr = err;
-          const lower = String((err && err.message) || err || "").toLowerCase();
+          const code = String((err && err.code) || "");
+          const lower = `${code} ${String((err && err.message) || err || "")}`.toLowerCase();
           // Don't waste retries on hard auth/App Check/quota/disabled API errors
           if (
+            code === "ai/api-not-enabled" ||
+            lower.includes("service_disabled") ||
+            lower.includes("401") ||
             lower.includes("403") ||
+            lower.includes("app check") ||
             lower.includes("app-check") ||
             lower.includes("appcheck") ||
             lower.includes("api has not been used") ||
