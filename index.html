@@ -4972,10 +4972,10 @@
       }
 
       const attempts = [
-        { model: AI_PRIMARY_MODEL, useSearch: true, useSchema: true, thinkingLevel: "LOW" },
-        { model: AI_PRIMARY_MODEL, useSearch: false, useSchema: true, thinkingLevel: "LOW" },
-        { model: AI_FALLBACK_MODEL, useSearch: false, useSchema: true, thinkingLevel: null },
-        { model: "gemini-3.5-flash-lite", useSearch: false, useSchema: false, thinkingLevel: null }
+        { model: AI_PRIMARY_MODEL, useSchema: true, thinkingLevel: "LOW" },
+        { model: AI_FALLBACK_MODEL, useSchema: true, thinkingLevel: null },
+        { model: "gemini-3.5-flash-lite", useSchema: true, thinkingLevel: null },
+        { model: "gemini-3.5-flash-lite", useSchema: false, thinkingLevel: null }
       ];
 
       let lastErr = null;
@@ -4990,8 +4990,7 @@
           };
           const modelParams = {
             model: attempt.model,
-            generationConfig,
-            ...(attempt.useSearch ? { tools: [{ googleSearch: {} }] } : {})
+            generationConfig
           };
           const model = getGenerativeModel(ai, modelParams);
           const result = await model.generateContent(prompt);
@@ -5014,11 +5013,11 @@
 
           return { parsed, groundingSources, searchQueries };
         } catch (err) {
-          console.warn(`[Watchlist AI] Attempt failed (${attempt.model}, search=${attempt.useSearch}):`, err);
+          console.warn(`[Watchlist AI] Attempt failed (${attempt.model}, schema=${attempt.useSchema}):`, err);
           lastErr = err;
           const code = String((err && err.code) || "");
           const lower = `${code} ${String((err && err.message) || err || "")}`.toLowerCase();
-          // Don't waste retries on hard auth/App Check/quota/disabled API errors
+          // Don't waste retries on hard auth/App Check/disabled API errors (do still try other models on 429 per-model quota)
           if (
             code === "ai/api-not-enabled" ||
             lower.includes("service_disabled") ||
@@ -5027,9 +5026,7 @@
             lower.includes("app check") ||
             lower.includes("app-check") ||
             lower.includes("appcheck") ||
-            lower.includes("api has not been used") ||
-            lower.includes("quota") ||
-            lower.includes("429")
+            lower.includes("api has not been used")
           ) {
             throw err;
           }
