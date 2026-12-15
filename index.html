@@ -3293,32 +3293,32 @@
         food: "Chicago comfort meets Lahore spice: grilled chicken tikka or spiced lamb kebabs with warm garlic naan, saffron basmati rice, and cool mint-cucumber raita."
       },
       {
-        id: "c6-5",
+        id: "c6-6",
         collection: "c6",
         collectionName: "Collection 6: Modern Date-Night Gems",
-        title: "Cruella",
-        year: "2021",
-        sortYear: 2021,
+        title: "Saving Mr. Banks",
+        year: "2013",
+        sortYear: 2013,
         type: "movie",
         rating: "PG-13",
-        runtimeShort: "2h 14m",
-        runtimeFull: "2h 14m (134 min)",
-        runtimeMins: 134,
+        runtimeShort: "2h 5m",
+        runtimeFull: "2h 5m (125 min)",
+        runtimeMins: 125,
         tagLabel: "Modern Gem",
-        tagValue: "Punk-Glam '70s London Fashion Caper",
-        mood: "Wickedly stylish '70s London heist",
-        credits: "Directed by Craig Gillespie | Starring Emma Stone, Emma Thompson, Joel Fry, Paul Walter Hauser, Kirby Howell-Baptiste, Mark Strong",
+        tagValue: "Witty 1961 London-Meets-Hollywood Clash",
+        mood: "Sharp, heartfelt creative showdown",
+        credits: "Directed by John Lee Hancock | Starring Emma Thompson, Tom Hanks, Colin Farrell, Paul Giamatti, Jason Schwartzman, B.J. Novak, Bradley Whitford, Ruth Wilson",
         platform: "Disney+",
-        platformNote: "Included Free with Disney+ Premium",
-        awards: { tier: "winner", badge: "Oscar & BAFTA Winner", detail: "Oscar & BAFTA Winner (Best Costume Design; 2 Oscar noms) & Golden Globe Nominee (Emma Stone)." },
-        url: "https://www.disneyplus.com/browse/entity-11ff205c-d3c8-4c57-a86d-57d34a7c01bb",
-        poster: "https://m.media-amazon.com/images/M/MV5BMWY5MjljNjctZjhjZS00MWY0LTgwYzUtZTJiYTVmMmJkM2E0XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
-        synopsis: "Set amid the electric 1970s London punk-rock explosion, brilliant young grifter and aspiring fashion designer Estella lands a dream job under the ruthless, imperious Baroness von Hellman. When a shocking revelation turns mentor into arch-rival, Estella unleashes her flamboyant alter ego to out-scheme, out-dress, and hijack high-society London with dazzling theatrical heists.",
-        why: "Think The Devil Wears Prada meets a 1970s London heist movie, supercharged by an Oscar-winning costume showcase, wall-to-wall classic rock needle drops, and a glorious comic duel between Emma Stone and Emma Thompson (reuniting you with Beatrice from Much Ado and Goneril from King Lear at her most deliciously wicked). Save this lush 134-minute spectacle for a fun weekend pour.",
-        pairingPreview: "Structured Rioja Reserva · London ESB · Steak-and-ale hand pies & aged English cheddar",
-        wine: "A structured Rioja Reserva or dramatic, velvety Northern Rhône Syrah — bold, spicy, and theatrical enough for 1970s Mayfair haute couture.",
-        beer: "A classic London Extra Special Bitter (Fuller's ESB) or a crisp British Craft Pale Ale — proper 1970s Soho pub character.",
-        food: "London dinner-party spread: mini steak-and-ale hand pies or gourmet sausage rolls with whole-grain mustard, aged English cheddar, chutney, and crusty sourdough."
+        platformNote: "Included Free with Disney+ Premium (Permanent Walt Disney Pictures Film)",
+        awards: { tier: "nominee", badge: "Oscar · Globe · 5× BAFTA Nom", detail: "Oscar Nominee (Best Original Score), Golden Globe Nominee (Emma Thompson), and 5× BAFTA Nominee (including Best British Film & Emma Thompson)." },
+        url: "https://www.disneyplus.com/browse/entity-4c58cbbc-84e6-4334-bc31-8e7cceba9a05",
+        poster: "https://m.media-amazon.com/images/M/MV5BMTc0MTQ3NzE4Nl5BMl5BanBnXkFtZTcwMzA4NDM5OQ@@._V1_QL75_UX360_.jpg",
+        synopsis: "In 1961, Walt Disney spends two relentless weeks in sunlit Burbank trying to persuade prickly, fiercely protective British author P. L. Travers to sign over the film rights to Mary Poppins. As Travers spars with Disney and his irrepressible songwriting team over every lyric and animation sketch, memories of her childhood in 1906 Australia reveal why the story means far more than a movie deal.",
+        why: "Emma Thompson (your Beatrice from Much Ado About Nothing) steals every single frame with razor-dry British wit, going toe-to-toe with Tom Hanks at his most charming alongside Paul Giamatti, Colin Farrell, Jason Schwartzman, and B.J. Novak. Smart, laugh-out-loud funny in the writers' room, and genuinely moving by the finale, it's an effortless, high-craft weekend date-night gem.",
+        pairingPreview: "Sonoma Chardonnay or English Sparkling · California Amber Ale · Tea sandwiches & vintage Hollywood bites",
+        wine: "A bright, lightly oaked Sonoma Coast Chardonnay (for sunny 1961 California) or a crisp English Sparkling Wine honoring P. L. Travers's proper London sensibilities.",
+        beer: "A smooth California Amber Ale or classic English ESB — bridging Burbank sunshine and a proper British pub.",
+        food: "London-meets-Hollywood spread: warm scones or smoked-salmon cucumber tea sandwiches alongside golden truffle-parmesan popcorn and aged cheddar."
       }
     ];
 
@@ -4861,7 +4861,10 @@
       const base = BASE_BY_ID.get(slotId);
       const col = COLLECTIONS.find((c) => c.id === base.collection);
       const allKnown = getAllKnownItems();
-      const allTitles = Array.from(new Set(allKnown.map((i) => `${i.title} (${i.year})`)));
+      const allTitles = Array.from(new Set([
+        ...allKnown.map((i) => `${i.title} (${i.year})`),
+        "Cruella (2021)"
+      ]));
       const watchedTitles = allKnown.filter((i) => state.watched.has(i.id)).map((i) => i.title);
       const savedTitles = allKnown.filter((i) => state.saved.has(i.id)).map((i) => i.title);
       const vetoedSummaryList = Array.from(state.vetoed).map((id) => {
