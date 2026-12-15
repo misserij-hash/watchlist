@@ -36,7 +36,7 @@ rules_version = '2';
 //
 // Document: /watchlist/kids
 //   Purpose: Sibling shared state document for Kid Mode ("Emilia & Clara's Watchlist" —
-//            25 base slots `k1-1`..`k5-5` across 5 kid collections).
+//            30 base slots `k1-1`..`k6-5` across 6 kid collections).
 //   Access:  Public `get` so visitors and unsigned-in sessions can view the kid
 //            watchlist; `create` and `update` restricted to verified allowlisted
 //            editors with strict schema validation; `list` and `delete` denied.
@@ -52,8 +52,8 @@ rules_version = '2';
 //     - updatedAt:    timestamp (required, must equal `request.time` / serverTimestamp())
 //     - vetoedBy:     map (optional, max 150 entries) - Non-PII veto metadata keyed by item ID
 //                     (e.g., `{ by: "Joe" | "Lauren", at, title, year, collection }`)
-//     - replacements: map (optional, max 25 entries) - Keyed by the 25 base kid slot IDs
-//                     (`k1-1`..`k5-5`), values are lists of replacement item objects
+//     - replacements: map (optional, max 30 entries) - Keyed by the 30 base kid slot IDs
+//                     (`k1-1`..`k6-5`), values are lists of replacement item objects
 //     - tasteNotes:   list (optional, max 50 items) - Curated kid-mode preference / taste notes
 //
 // All other documents, collections, and subcollections are denied by default.
@@ -163,11 +163,11 @@ service cloud.firestore {
     }
 
     // Kid Mode watchlist state document — Emilia & Clara's Watchlist
-    // (public read; editor-only validated writes; 25 base slots k1-1..k5-5)
+    // (public read; editor-only validated writes; 30 base slots k1-1..k6-5 across 6 kid collections)
     match /watchlist/kids {
       allow get: if true;
       allow list: if false;
-      allow create, update: if isEditor() && isValidWatchlistDoc(request.resource.data, 25);
+      allow create, update: if isEditor() && isValidWatchlistDoc(request.resource.data, 30);
       allow delete: if false;
     }
 
