@@ -271,10 +271,15 @@
       transition: width 260ms ease;
     }
 
+    .progress-sep {
+      color: #C4B9AA;
+    }
+
     .progress-toggles {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 8px 14px;
     }
 
     .toggle-label {
@@ -593,6 +598,45 @@
       opacity: 0.72;
     }
 
+    .watch-card.is-vetoed {
+      background-color: #F6F3EE;
+      border-color: #E2DBD1;
+    }
+
+    .watch-card.is-vetoed .card-meta,
+    .watch-card.is-vetoed .card-clickable,
+    .watch-card.is-vetoed .card-pairing,
+    .watch-card.is-vetoed .card-footer {
+      opacity: 0.54;
+      transition: opacity 150ms ease;
+    }
+
+    .watch-card.is-vetoed:hover .card-meta,
+    .watch-card.is-vetoed:hover .card-clickable,
+    .watch-card.is-vetoed:hover .card-pairing,
+    .watch-card.is-vetoed:hover .card-footer {
+      opacity: 0.76;
+    }
+
+    .watch-card.is-vetoed .card-title {
+      color: #6E655B;
+    }
+
+    .watch-card.is-vetoed .card-title-text {
+      text-decoration: line-through;
+      text-decoration-color: #9C9186;
+    }
+
+    .watch-card.is-vetoed:hover .card-title {
+      color: #5C534B;
+    }
+
+    .watch-card.is-vetoed .platform-pill,
+    .watch-card.is-vetoed .award-badge,
+    .watch-card.is-vetoed .card-pairing {
+      filter: grayscale(0.45);
+    }
+
     .card-top {
       display: flex;
       align-items: flex-start;
@@ -662,6 +706,24 @@
     .icon-btn.watched-active {
       background-color: #2E6B4E;
       border-color: #2E6B4E;
+      color: #FFFFFF;
+    }
+
+    .icon-btn.veto-btn:hover {
+      background-color: #EFEAE4;
+      border-color: #BEB5AA;
+      color: #4A433D;
+    }
+
+    .icon-btn.vetoed-active {
+      background-color: #5A534C;
+      border-color: #5A534C;
+      color: #FFFFFF;
+    }
+
+    .icon-btn.vetoed-active:hover {
+      background-color: #46403A;
+      border-color: #46403A;
       color: #FFFFFF;
     }
 
@@ -1037,6 +1099,18 @@
       border-bottom: 1px solid #ECE6DC;
     }
 
+    .btn-vetoed-active {
+      background-color: #5A534C;
+      border-color: #5A534C;
+      color: #FFFFFF;
+    }
+
+    .btn-vetoed-active:hover {
+      background-color: #46403A;
+      border-color: #46403A;
+      color: #FFFFFF;
+    }
+
     .modal-section {
       margin-bottom: 16px;
     }
@@ -1300,13 +1374,19 @@
           <div class="progress-track" aria-hidden="true">
             <div id="watched-bar" class="progress-fill"></div>
           </div>
-          <span id="saved-summary">0 saved for later</span>
+          <span id="saved-summary">0 saved</span>
+          <span class="progress-sep" aria-hidden="true">&middot;</span>
+          <span id="vetoed-summary">0 vetoed</span>
         </div>
 
         <div class="progress-toggles">
           <label class="toggle-label">
             <input id="toggle-unwatched" type="checkbox" />
             <span>Hide watched</span>
+          </label>
+          <label class="toggle-label">
+            <input id="toggle-hide-vetoed" type="checkbox" />
+            <span>Hide vetoed</span>
           </label>
           <label class="toggle-label">
             <input id="toggle-saved" type="checkbox" />
@@ -1411,7 +1491,7 @@
 
       <div id="empty-state" class="empty-state">
         <h3 class="font-editorial">No titles match these filters</h3>
-        <p>Try switching to another collection, clearing your search, or showing watched titles.</p>
+        <p>Try switching to another collection, clearing your search, or showing watched and vetoed titles.</p>
         <button id="btn-reset-filters" type="button" class="btn btn-walnut">Reset all filters</button>
       </div>
     </main>
@@ -1420,7 +1500,7 @@
     <footer class="site-footer">
       <div class="footer-meta">
         <span>Joe &amp; Lauren's Watchlist &middot; 30 Picks Verified Free on Active US Subscriptions as of Dec 13, 2026</span>
-        <span>Watched &amp; saved progress saves locally in your browser</span>
+        <span>Watched, saved &amp; vetoed progress saves locally in your browser</span>
       </div>
 
       <div class="footer-actions">
@@ -1488,6 +1568,7 @@
           </a>
           <button id="modal-toggle-watched" type="button" class="btn btn-outline"></button>
           <button id="modal-toggle-saved" type="button" class="btn btn-outline"></button>
+          <button id="modal-toggle-vetoed" type="button" class="btn btn-outline"></button>
           <button id="modal-copy-plan" type="button" class="btn btn-outline">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
             <span id="modal-copy-label">Copy Date-Night Plan</span>
@@ -2428,19 +2509,24 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return {
-            watched: new Set(parsed.watched || []),
-            saved: new Set(parsed.saved || [])
-          };
+          const watched = new Set(parsed.watched || []);
+          const saved = new Set(parsed.saved || []);
+          const vetoed = new Set(parsed.vetoed || []);
+          for (const id of vetoed) {
+            watched.delete(id);
+            saved.delete(id);
+          }
+          return { watched, saved, vetoed };
         }
       } catch (e) {}
-      return { watched: new Set(), saved: new Set() };
+      return { watched: new Set(), saved: new Set(), vetoed: new Set() };
     }
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           watched: Array.from(state.watched),
-          saved: Array.from(state.saved)
+          saved: Array.from(state.saved),
+          vetoed: Array.from(state.vetoed)
         }));
       } catch (e) {}
     }
@@ -2454,6 +2540,7 @@
       sort: "collection",
       search: "",
       hideWatched: false,
+      hideVetoed: false,
       savedOnly: false,
       activeModalId: null
     };
@@ -2473,12 +2560,14 @@
     const elWatchedSummary = document.getElementById("watched-summary");
     const elWatchedBar = document.getElementById("watched-bar");
     const elSavedSummary = document.getElementById("saved-summary");
+    const elVetoedSummary = document.getElementById("vetoed-summary");
     const elSearch = document.getElementById("search-input");
     const elPlatform = document.getElementById("filter-platform");
     const elRuntime = document.getElementById("filter-runtime");
     const elAward = document.getElementById("filter-award");
     const elSort = document.getElementById("sort-select");
     const elToggleUnwatched = document.getElementById("toggle-unwatched");
+    const elToggleHideVetoed = document.getElementById("toggle-hide-vetoed");
     const elToggleSaved = document.getElementById("toggle-saved");
     const elMobileFilterBtn = document.getElementById("btn-mobile-filters");
     const elMobileFilterLabel = document.getElementById("mobile-filter-label");
@@ -2505,6 +2594,7 @@
     const elModalWatchText = document.getElementById("modal-watch-text");
     const elModalToggleWatched = document.getElementById("modal-toggle-watched");
     const elModalToggleSaved = document.getElementById("modal-toggle-saved");
+    const elModalToggleVetoed = document.getElementById("modal-toggle-vetoed");
     const elModalCopyPlan = document.getElementById("modal-copy-plan");
     const elModalCopyLabel = document.getElementById("modal-copy-label");
     const elModalSynopsis = document.getElementById("modal-synopsis");
@@ -2549,6 +2639,7 @@
         if (state.award === "winner" && (!item.awards || item.awards.tier !== "winner")) return false;
         if (state.award === "any" && !item.awards) return false;
         if (state.hideWatched && state.watched.has(item.id)) return false;
+        if (state.hideVetoed && state.vetoed.has(item.id)) return false;
         if (state.savedOnly && !state.saved.has(item.id)) return false;
         if (q) {
           const haystack = [
@@ -2600,10 +2691,13 @@
     function updateProgress() {
       const watchedCount = state.watched.size;
       const savedCount = state.saved.size;
-      const pct = Math.round((watchedCount / WATCHLIST.length) * 100);
-      elWatchedSummary.textContent = `${watchedCount} / ${WATCHLIST.length} watched`;
+      const vetoedCount = state.vetoed.size;
+      const activeTotal = Math.max(0, WATCHLIST.length - vetoedCount);
+      const pct = activeTotal > 0 ? Math.min(100, Math.round((watchedCount / activeTotal) * 100)) : 0;
+      elWatchedSummary.textContent = `${watchedCount} / ${activeTotal} watched`;
       elWatchedBar.style.width = `${pct}%`;
-      elSavedSummary.textContent = `${savedCount} saved for later`;
+      elSavedSummary.textContent = `${savedCount} saved`;
+      elVetoedSummary.textContent = `${vetoedCount} vetoed`;
 
       const pLabel = state.platform === "all" ? "All Services" : state.platform;
       const rMap = { all: "Any Runtime", tv: "TV Series", limited: "Limited Series", under2h: "Under 2h", "2hplus": "2h+ Movies" };
@@ -2629,13 +2723,14 @@
       elGrid.innerHTML = items.map((item) => {
         const isWatched = state.watched.has(item.id);
         const isSaved = state.saved.has(item.id);
+        const isVetoed = state.vetoed.has(item.id);
         const shortColLabel = item.collectionName.split(":")[0];
         const awardHtml = item.awards
           ? `<div class="card-award-row"><span class="award-badge award-${item.awards.tier}" title="${escapeHtml(item.awards.detail)}">${awardIconSvg(item.awards.tier, 12)}<span>${escapeHtml(item.awards.badge)}</span></span></div>`
           : "";
 
         return `
-          <article data-id="${item.id}" class="watch-card${isWatched ? " is-watched" : ""}">
+          <article data-id="${item.id}" class="watch-card${isWatched ? " is-watched" : ""}${isVetoed ? " is-vetoed" : ""}">
             <div>
               <div class="card-top">
                 <div class="card-meta">
@@ -2656,7 +2751,7 @@
                     aria-pressed="${isSaved}"
                     class="icon-btn${isSaved ? " saved-active" : ""}"
                   >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
                   </button>
                   <button
                     type="button"
@@ -2667,14 +2762,25 @@
                     aria-pressed="${isWatched}"
                     class="icon-btn${isWatched ? " watched-active" : ""}"
                   >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  </button>
+                  <button
+                    type="button"
+                    data-action="veto"
+                    data-id="${item.id}"
+                    title="${isVetoed ? "Remove veto" : "Veto (not interested)"}"
+                    aria-label="${isVetoed ? "Remove veto" : "Veto (not interested)"}"
+                    aria-pressed="${isVetoed}"
+                    class="icon-btn veto-btn${isVetoed ? " vetoed-active" : ""}"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                   </button>
                 </div>
               </div>
 
               <div class="card-clickable" data-action="open" data-id="${item.id}">
                 <h3 class="font-editorial card-title">
-                  ${escapeHtml(item.title)} <span class="card-year">(${escapeHtml(item.year)})</span>
+                  <span class="card-title-text">${escapeHtml(item.title)}</span> <span class="card-year">(${escapeHtml(item.year)})</span>
                 </h3>
                 ${awardHtml}
                 <p class="card-tagline">
@@ -2701,6 +2807,18 @@
           </article>
         `;
       }).join("");
+    }
+
+    function updateModalNav() {
+      const id = state.activeModalId;
+      if (!id) return;
+      const filtered = getFilteredItems();
+      const idx = filtered.findIndex((i) => i.id === id);
+      const hasNav = (idx !== -1 && filtered.length > 1) || (idx === -1 && filtered.length > 0);
+      elModalPrev.disabled = !hasNav;
+      elModalNext.disabled = !hasNav;
+      elModalPrev.style.opacity = hasNav ? "1" : "0.4";
+      elModalNext.style.opacity = hasNav ? "1" : "0.4";
     }
 
     function openModal(id) {
@@ -2740,14 +2858,6 @@
 
       updateModalButtons();
 
-      const filtered = getFilteredItems();
-      const idx = filtered.findIndex((i) => i.id === id);
-      const hasNav = filtered.length > 1 && idx !== -1;
-      elModalPrev.disabled = !hasNav;
-      elModalNext.disabled = !hasNav;
-      elModalPrev.style.opacity = hasNav ? "1" : "0.4";
-      elModalNext.style.opacity = hasNav ? "1" : "0.4";
-
       elModal.classList.add("open");
       document.body.style.overflow = "hidden";
     }
@@ -2757,14 +2867,25 @@
       if (!id) return;
       const isWatched = state.watched.has(id);
       const isSaved = state.saved.has(id);
+      const isVetoed = state.vetoed.has(id);
 
+      elModalToggleWatched.setAttribute("aria-pressed", String(isWatched));
       elModalToggleWatched.innerHTML = isWatched
-        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E6B4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg><span>Watched</span>`
-        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /></svg><span>Mark Watched</span>`;
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E6B4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>Watched</span>`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg><span>Mark Watched</span>`;
 
+      elModalToggleSaved.setAttribute("aria-pressed", String(isSaved));
       elModalToggleSaved.innerHTML = isSaved
-        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="#7A2E3A" stroke="#7A2E3A" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg><span>Saved</span>`
-        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg><span>Save for Later</span>`;
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="#7A2E3A" stroke="#7A2E3A" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg><span>Saved</span>`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg><span>Save for Later</span>`;
+
+      elModalToggleVetoed.classList.toggle("btn-vetoed-active", isVetoed);
+      elModalToggleVetoed.setAttribute("aria-pressed", String(isVetoed));
+      elModalToggleVetoed.innerHTML = isVetoed
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg><span>Vetoed</span>`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg><span>Veto</span>`;
+
+      updateModalNav();
     }
 
     function closeModal() {
@@ -2776,9 +2897,13 @@
     function stepModal(delta) {
       if (!state.activeModalId) return;
       const filtered = getFilteredItems();
-      if (filtered.length < 2) return;
+      if (filtered.length === 0) return;
       const idx = filtered.findIndex((i) => i.id === state.activeModalId);
-      if (idx === -1) return;
+      if (idx === -1) {
+        openModal(delta >= 0 ? filtered[0].id : filtered[filtered.length - 1].id);
+        return;
+      }
+      if (filtered.length < 2) return;
       const nextIdx = (idx + delta + filtered.length) % filtered.length;
       openModal(filtered[nextIdx].id);
     }
@@ -2789,6 +2914,7 @@
         showToast("Removed from watched");
       } else {
         state.watched.add(id);
+        state.vetoed.delete(id);
         showToast("Marked as watched");
       }
       saveState();
@@ -2803,7 +2929,24 @@
         showToast("Removed from saved list");
       } else {
         state.saved.add(id);
+        state.vetoed.delete(id);
         showToast("Saved for an upcoming date night");
+      }
+      saveState();
+      updateProgress();
+      renderGrid();
+      updateModalButtons();
+    }
+
+    function toggleVetoed(id) {
+      if (state.vetoed.has(id)) {
+        state.vetoed.delete(id);
+        showToast("Removed veto");
+      } else {
+        state.vetoed.add(id);
+        state.saved.delete(id);
+        state.watched.delete(id);
+        showToast("Vetoed — marked not interested");
       }
       saveState();
       updateProgress();
@@ -2845,6 +2988,7 @@
       if (action === "open") openModal(id);
       if (action === "watch") toggleWatched(id);
       if (action === "save") toggleSaved(id);
+      if (action === "veto") toggleVetoed(id);
     });
 
     elSearch.addEventListener("input", (e) => {
@@ -2880,6 +3024,11 @@
       renderGrid();
     });
 
+    elToggleHideVetoed.addEventListener("change", (e) => {
+      state.hideVetoed = e.target.checked;
+      renderGrid();
+    });
+
     elToggleSaved.addEventListener("change", (e) => {
       state.savedOnly = e.target.checked;
       renderGrid();
@@ -2898,6 +3047,7 @@
       state.sort = "collection";
       state.search = "";
       state.hideWatched = false;
+      state.hideVetoed = false;
       state.savedOnly = false;
       elSearch.value = "";
       elPlatform.value = "all";
@@ -2905,14 +3055,25 @@
       elAward.value = "all";
       elSort.value = "collection";
       elToggleUnwatched.checked = false;
+      elToggleHideVetoed.checked = false;
       elToggleSaved.checked = false;
       renderAll();
     });
 
     document.getElementById("btn-surprise").addEventListener("click", () => {
-      const filtered = getFilteredItems();
-      const unwatchedPool = filtered.filter((i) => !state.watched.has(i.id));
-      const pool = unwatchedPool.length > 0 ? unwatchedPool : (filtered.length > 0 ? filtered : WATCHLIST);
+      const filtered = getFilteredItems().filter((i) => !state.vetoed.has(i.id));
+      const unwatchedFiltered = filtered.filter((i) => !state.watched.has(i.id));
+      const allActive = WATCHLIST.filter((i) => !state.vetoed.has(i.id));
+      const allUnwatchedActive = allActive.filter((i) => !state.watched.has(i.id));
+      const pool =
+        unwatchedFiltered.length > 0 ? unwatchedFiltered :
+        filtered.length > 0 ? filtered :
+        allUnwatchedActive.length > 0 ? allUnwatchedActive :
+        allActive;
+      if (pool.length === 0) {
+        showToast("All titles are vetoed — remove a veto to get a pick");
+        return;
+      }
       const pick = pool[Math.floor(Math.random() * pool.length)];
       openModal(pick.id);
       showToast(`Tonight's pick: ${pick.title}`);
@@ -2929,6 +3090,9 @@
     });
     elModalToggleSaved.addEventListener("click", () => {
       if (state.activeModalId) toggleSaved(state.activeModalId);
+    });
+    elModalToggleVetoed.addEventListener("click", () => {
+      if (state.activeModalId) toggleVetoed(state.activeModalId);
     });
 
     elModalCopyPlan.addEventListener("click", async () => {
