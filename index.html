@@ -249,32 +249,6 @@
       gap: 12px;
     }
 
-    .progress-count {
-      font-weight: 700;
-      color: #3E2F1C;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .progress-track {
-      width: 132px;
-      height: 6px;
-      border-radius: 999px;
-      background-color: #E7DFD3;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background-color: #7A2E3A;
-      transition: width 260ms ease;
-    }
-
-    .progress-sep {
-      color: #C4B9AA;
-    }
-
     .progress-toggles {
       display: flex;
       flex-wrap: wrap;
@@ -1861,9 +1835,6 @@
       .progress-left {
         gap: 8px;
       }
-      .progress-track {
-        width: 96px;
-      }
       .collections-grid {
         gap: 7px;
       }
@@ -2203,25 +2174,9 @@
       color: #1A4E37;
     }
 
-    /* Progress Bar with Pastel Rainbow Fill */
+    /* Quick Toggles Bar */
     body.kid-mode .progress-bar-row {
       color: #665578;
-    }
-
-    body.kid-mode .progress-count {
-      color: #5C2F7D;
-    }
-
-    body.kid-mode .progress-track {
-      background-color: #EDE0F7;
-    }
-
-    body.kid-mode .progress-fill {
-      background: linear-gradient(90deg, #E267A4 0%, #9E68D9 52%, #47B484 100%);
-    }
-
-    body.kid-mode .progress-sep {
-      color: #CDB7DC;
     }
 
     body.kid-mode .toggle-label {
@@ -2824,15 +2779,9 @@
         </button>
       </div>
 
-      <!-- Progress Strip -->
+      <!-- Quick Utility Strip -->
       <div class="progress-bar-row">
         <div class="progress-left">
-          <span id="watched-summary" class="progress-count">0 / 30 watched</span>
-          <div class="progress-track" aria-hidden="true">
-            <div id="watched-bar" class="progress-fill"></div>
-          </div>
-          <span id="saved-summary">0 saved</span>
-          <span class="progress-sep" aria-hidden="true">&middot;</span>
           <button
             id="btn-vetoed-log"
             type="button"
@@ -5618,9 +5567,6 @@
     const elBannerTitle = document.getElementById("banner-title");
     const elBannerDesc = document.getElementById("banner-desc");
     const elResultsCount = document.getElementById("results-count");
-    const elWatchedSummary = document.getElementById("watched-summary");
-    const elWatchedBar = document.getElementById("watched-bar");
-    const elSavedSummary = document.getElementById("saved-summary");
     const elVetoedLogBtn = document.getElementById("btn-vetoed-log");
     const elVetoedSummary = document.getElementById("vetoed-summary");
     const elSearch = document.getElementById("search-input");
@@ -6091,22 +6037,7 @@
     function updateProgress() {
       const cfg = getModeConfig();
       const data = getData();
-      const activeItems = getActiveItems();
-      const activeIdSet = new Set(activeItems.map((i) => i.id));
-      let watchedActiveCount = 0;
-      for (const id of data.watched) {
-        if (activeIdSet.has(id)) watchedActiveCount++;
-      }
-      let savedActiveCount = 0;
-      for (const id of data.saved) {
-        if (activeIdSet.has(id)) savedActiveCount++;
-      }
       const vetoedCount = data.vetoed.size;
-      const activeTotal = Math.max(1, activeItems.length);
-      const pct = Math.min(100, Math.round((watchedActiveCount / activeTotal) * 100));
-      elWatchedSummary.textContent = `${watchedActiveCount} / ${activeItems.length} watched`;
-      elWatchedBar.style.width = `${pct}%`;
-      elSavedSummary.textContent = `${savedActiveCount} saved`;
       elVetoedSummary.textContent = `${vetoedCount} vetoed`;
       elVetoedLogBtn.classList.toggle("has-vetoes", vetoedCount > 0);
 
