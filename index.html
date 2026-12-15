@@ -1445,6 +1445,386 @@
       background-color: rgba(255, 255, 255, 0.24);
     }
 
+    /* Clickable Vetoed Summary Pill & Notes Button */
+    .vetoed-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid #DDD4C7;
+      background-color: #FFFFFF;
+      color: #5A534C;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .vetoed-pill-btn:hover {
+      background-color: #F4EFE7;
+      border-color: #C3B5A0;
+      color: #3E2F1C;
+    }
+
+    .vetoed-pill-btn.has-vetoes {
+      background-color: #FAF4F4;
+      border-color: #E4CACA;
+      color: #7A2E3A;
+    }
+
+    .vetoed-pill-btn.has-vetoes:hover {
+      background-color: #F3E5E5;
+      border-color: #D2AAAA;
+    }
+
+    /* Replacement Provenance Chip on Cards & Modal */
+    .replacement-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      margin-bottom: 10px;
+      border-radius: 7px;
+      background-color: #FBF6EC;
+      border: 1px solid #E9D9B8;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: #5F4B32;
+    }
+
+    .replacement-banner[hidden] {
+      display: none;
+    }
+
+    .replacement-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      color: #7A2E3A;
+    }
+
+    .replacement-tag.is-ai {
+      color: #1A5276;
+    }
+
+    .replacement-detail {
+      color: #6B6155;
+    }
+
+    /* AI Generating & Retry Slot Cards */
+    .watch-card.is-generating {
+      background: linear-gradient(155deg, #FFFFFF 0%, #FBF7F0 100%);
+      border: 1px dashed #CDB998;
+      justify-content: center;
+      min-height: 240px;
+    }
+
+    .watch-card.is-generating:hover {
+      transform: none;
+      box-shadow: 0 1px 2px rgba(62, 47, 28, 0.04);
+    }
+
+    .ai-slot-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 6px 2px;
+    }
+
+    .ai-slot-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #7A2E3A;
+    }
+
+    .ai-spinner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #E4D4BE;
+      border-top-color: #7A2E3A;
+      animation: spinSlow 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .ai-slot-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: #3E2F1C;
+      line-height: 1.25;
+    }
+
+    .ai-slot-desc {
+      margin: 0;
+      font-size: 13px;
+      color: #5F6368;
+      line-height: 1.5;
+    }
+
+    .ai-slot-error {
+      padding: 8px 11px;
+      border-radius: 8px;
+      background-color: #FDF3F2;
+      border: 1px solid #ECC9C5;
+      font-size: 12px;
+      color: #7A2E3A;
+      line-height: 1.45;
+    }
+
+    .ai-shimmer-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .ai-shimmer-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #EFE9DF 25%, #F8F4ED 50%, #EFE9DF 75%);
+      background-size: 200% 100%;
+      animation: shimmerSlide 1.4s ease-in-out infinite;
+    }
+
+    @keyframes shimmerSlide {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .ai-slot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Grounding Sources in Detail Modal */
+    .modal-grounding-box {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: #F4F7FA;
+      border: 1px solid #D7E2EC;
+      font-size: 12px;
+      color: #4A5A6A;
+    }
+
+    .modal-grounding-box.visible {
+      display: block;
+    }
+
+    .modal-grounding-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .modal-grounding-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      border: 1px solid #CFDCE8;
+      color: #1A5276;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .modal-grounding-chip:hover {
+      background-color: #E8F1F8;
+    }
+
+    .modal-search-chips {
+      margin-top: 8px;
+      overflow-x: auto;
+    }
+
+    /* Secondary Modals (Vetoed Picks Log & Taste Notes) */
+    .modal-sheet-compact {
+      max-width: 620px;
+    }
+
+    .modal-intro {
+      margin: 0 0 14px 0;
+      font-size: 13px;
+      color: #5F6368;
+      line-height: 1.5;
+    }
+
+    .veto-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .veto-log-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: #FAF8F5;
+      border: 1px solid #E5DFD5;
+    }
+
+    .veto-log-main {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .veto-log-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #3E2F1C;
+      margin: 0 0 3px 0;
+    }
+
+    .veto-log-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #6B655D;
+      margin-bottom: 5px;
+    }
+
+    .veto-author-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background-color: #FAF4F4;
+      border: 1px solid #E5CACA;
+      color: #7A2E3A;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+
+    .veto-log-replaced {
+      font-size: 12.5px;
+      color: #3C4043;
+    }
+
+    .veto-log-replaced button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 700;
+      color: #1A5276;
+      cursor: pointer;
+    }
+
+    .veto-log-replaced button:hover {
+      text-decoration: underline;
+    }
+
+    .veto-log-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .note-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background-color: #FAF8F5;
+      border: 1px solid #E5DFD5;
+      font-size: 13px;
+      color: #202124;
+      line-height: 1.5;
+    }
+
+    .note-delete-btn {
+      background: none;
+      border: none;
+      padding: 2px 5px;
+      border-radius: 5px;
+      color: #8A837A;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .note-delete-btn:hover {
+      background-color: #ECE5DB;
+      color: #7A2E3A;
+    }
+
+    .note-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #D8CFC2;
+      background-color: #FFFFFF;
+      color: #202124;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+    }
+
+    .note-textarea:focus {
+      border-color: #5F4B32;
+      box-shadow: 0 0 0 2px rgba(95, 75, 50, 0.12);
+    }
+
+    .modal-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #ECE6DC;
+      font-size: 12px;
+      color: #6B655D;
+    }
+
     /* Responsive Tablet & Mobile */
     @media (max-width: 960px) {
       .collections-grid {
@@ -1565,7 +1945,7 @@
         <div>
           <h1 class="font-editorial site-title">Joe &amp; Lauren's Watchlist</h1>
           <p class="site-subtitle">
-            <em>Curated Movies &amp; TV for Free-Time Viewing</em> &middot; 30&nbsp;Recommendations Across 6&nbsp;Collections &middot; Updated&nbsp;Dec&nbsp;13,&nbsp;2026
+            <em>Curated Movies &amp; TV for Free-Time Viewing</em> &middot; 30&nbsp;Recommendations Across 6&nbsp;Collections &middot; Updated&nbsp;Dec&nbsp;15,&nbsp;2026
           </p>
         </div>
 
@@ -1575,6 +1955,21 @@
               <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z" />
             </svg>
             <span>Surprise Me</span>
+          </button>
+
+          <button
+            id="btn-notes"
+            type="button"
+            class="btn btn-outline"
+            title="View or add show notes used by Gemini when replacing vetoed picks"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span>Taste Notes</span>
           </button>
 
           <button
@@ -1618,7 +2013,7 @@
         <div>
           <div>
             <strong>Included Subscriptions Only (Zero Rentals or Add-Ons):</strong>
-            Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video. Unsubscribed services (Netflix, Max, Paramount+) are excluded.
+            Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video. Unsubscribed services (Netflix, Max, Paramount+) are excluded. Vetoing any pick automatically asks Gemini AI (via Firebase AI Logic) for a tailored replacement using your Taste Notes.
           </div>
           <div class="info-panel-award-key">
             <strong>Major Awards Key:</strong>
@@ -1650,17 +2045,20 @@
           </div>
           <span id="saved-summary">0 saved</span>
           <span class="progress-sep" aria-hidden="true">&middot;</span>
-          <span id="vetoed-summary">0 vetoed</span>
+          <button
+            id="btn-vetoed-log"
+            type="button"
+            class="vetoed-pill-btn"
+            title="View vetoed picks, who vetoed them, and undo vetoes"
+          >
+            <span id="vetoed-summary">0 vetoed</span>
+          </button>
         </div>
 
         <div class="progress-toggles">
           <label class="toggle-label">
             <input id="toggle-unwatched" type="checkbox" />
             <span>Hide watched</span>
-          </label>
-          <label class="toggle-label">
-            <input id="toggle-hide-vetoed" type="checkbox" />
-            <span>Hide vetoed</span>
           </label>
           <label class="toggle-label">
             <input id="toggle-saved" type="checkbox" />
@@ -1765,7 +2163,7 @@
 
       <div id="empty-state" class="empty-state">
         <h3 class="font-editorial">No titles match these filters</h3>
-        <p>Try switching to another collection, clearing your search, or showing watched and vetoed titles.</p>
+        <p>Try switching to another collection, clearing your search, or showing watched titles.</p>
         <button id="btn-reset-filters" type="button" class="btn btn-walnut">Reset all filters</button>
       </div>
     </main>
@@ -1773,7 +2171,7 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-meta">
-        <span>Joe &amp; Lauren's Watchlist &middot; 30 Picks Verified Free on Active US Subscriptions as of Dec 13, 2026</span>
+        <span>Joe &amp; Lauren's Watchlist &middot; 30 Picks Verified Free on Active US Subscriptions as of Dec 15, 2026</span>
         <span id="sync-status" class="sync-status">
           <span class="sync-dot" aria-hidden="true"></span>
           <span id="sync-status-text">Connecting to shared watchlist&hellip;</span>
@@ -1818,6 +2216,8 @@
       </div>
 
       <div class="modal-body">
+        <div id="modal-replacement-banner" class="replacement-banner" hidden></div>
+
         <div class="modal-hero">
           <div id="modal-poster-wrap" class="modal-poster-wrap"></div>
           <div class="modal-hero-info">
@@ -1885,6 +2285,78 @@
             <p id="modal-food"></p>
           </div>
         </div>
+
+        <div id="modal-grounding-box" class="modal-grounding-box">
+          <strong>Gemini AI Pick · Grounded with Google Search</strong>
+          <div id="modal-grounding-links" class="modal-grounding-links"></div>
+          <div id="modal-search-chips" class="modal-search-chips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vetoed Picks Modal -->
+  <div id="vetoed-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="vetoed-modal-title">
+    <div class="modal-sheet modal-sheet-compact">
+      <div class="modal-topbar">
+        <span id="vetoed-modal-title" class="modal-collection-label">Vetoed Picks &amp; Replacements</span>
+        <button id="vetoed-modal-close" type="button" class="icon-btn" title="Close (Esc)" aria-label="Close vetoed picks">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          When Joe or Lauren vetoes a title, it moves here and a fresh recommendation takes its place automatically. Click <strong>Undo Veto</strong> to restore a title to its original slot.
+        </p>
+        <div id="veto-log-list" class="veto-log-list"></div>
+        <div class="modal-footer-row">
+          <span>Tracked live in Firestore by signed-in editor</span>
+          <a
+            href="https://docs.google.com/document/d/1whFL8uKHER8hUd7erPPow0ICma5K9bYdQ6lfA-Y-QjI/edit?tab=t.6nkka1127f2i"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-detail"
+          >Open Vetoed Picks tab in Google Doc &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Taste Notes Modal -->
+  <div id="notes-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="notes-modal-title">
+    <div class="modal-sheet modal-sheet-compact">
+      <div class="modal-topbar">
+        <span id="notes-modal-title" class="modal-collection-label">Taste Notes &amp; Feedback (Used by Gemini AI)</span>
+        <button id="notes-modal-close" type="button" class="icon-btn" title="Close (Esc)" aria-label="Close taste notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          Seeded from the <strong>Notes and feedback</strong> tab of your Google Doc. Gemini reads every note below when generating a live replacement for a vetoed pick.
+        </p>
+        <div id="notes-list" class="notes-list"></div>
+        <form id="note-form" class="note-form">
+          <textarea
+            id="note-input"
+            class="note-textarea"
+            placeholder="Add feedback on a show or movie (e.g., &quot;Loved Slow Horses — want more sharp British spy banter&quot;)…"
+            maxlength="400"
+          ></textarea>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span id="notes-auth-hint" style="font-size:12px;color:#6B655D;">Sign in as Joe or Lauren to save notes</span>
+            <button id="btn-add-note" type="submit" class="btn btn-walnut">Add Taste Note</button>
+          </div>
+        </form>
+        <div class="modal-footer-row">
+          <span>Synced live to Firestore for Gemini recommendations</span>
+          <a
+            href="https://docs.google.com/document/d/1whFL8uKHER8hUd7erPPow0ICma5K9bYdQ6lfA-Y-QjI/edit?tab=t.dl537k8vkxpl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-detail"
+          >Open Notes tab in Google Doc &rarr;</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1897,6 +2369,11 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      initializeAppCheck,
+      ReCaptchaV3Provider,
+      ReCaptchaEnterpriseProvider
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js";
     import {
       getAuth,
       connectAuthEmulator,
@@ -1916,6 +2393,12 @@
       runTransaction,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import {
+      getAI,
+      getGenerativeModel,
+      GoogleAIBackend,
+      Schema
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
 
     const COLLECTIONS = [
       {
@@ -2839,6 +3322,115 @@
       }
     ];
 
+    const DEFAULT_TASTE_NOTES = [
+      "Very much enjoyed \"The Gentlemen\" with Theo James and looking forward to the next season.",
+      "Thought \"War\" with Dominic West was just fine. Ok to watch but nothing special."
+    ];
+
+    const DEFAULT_VETOED_BY = {
+      "c1-5": {
+        by: "Joe",
+        at: "2026-12-15T19:47:57Z",
+        title: "The Northman",
+        year: "2022",
+        collection: "c1"
+      },
+      "c3-2": {
+        by: "Joe",
+        at: "2026-12-15T19:47:57Z",
+        title: "The Map That Leads to You",
+        year: "2025",
+        collection: "c3"
+      }
+    };
+
+    const DEFAULT_REPLACEMENTS = {
+      "c1-5": [
+        {
+          id: "c1-5-r1",
+          slotId: "c1-5",
+          collection: "c1",
+          collectionName: "Collection 1: Shakespeare & Adaptations",
+          title: "Anyone But You",
+          year: "2023",
+          sortYear: 2023,
+          type: "movie",
+          rating: "R",
+          runtimeShort: "1h 43m",
+          runtimeFull: "1h 43m (103 min)",
+          runtimeMins: 103,
+          tagLabel: "Shakespeare Source",
+          tagValue: "Much Ado About Nothing",
+          mood: "Sun-soaked Much Ado rom-com",
+          credits: "Directed by Will Gluck | Starring Sydney Sweeney, Glen Powell, Alexandra Shipp, Dermot Mulroney, Rachel Griffiths, Bryan Brown",
+          platform: "Hulu",
+          platformNote: "Included Free via Spotify + Hulu",
+          awards: null,
+          url: "https://www.hulu.com/movie/anyone-but-you-a5be487e-7b9c-4bcc-b59f-358e3c25de4a",
+          poster: "https://m.media-amazon.com/images/M/MV5BOTdiMzFjNWQtZjgyMC00OGE3LThjMDgtMDg4OTRmYTY4NGI3XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+          synopsis: "After an electric first date in Boston turns icy over a classic miscommunication, Bea and Ben can't stand the sight of each other — until they are both unexpectedly stuck together at a lavish destination wedding in Sydney, Australia. With meddling relatives, awkward exes, and harbor yachts in the mix, they strike a truce and pretend to be the perfect couple just to survive the weekend.",
+          why: "A breezy swap for the heavy Viking drama of The Northman — and a direct modern descendant of Much Ado About Nothing (literally featuring Bea and Ben in place of Beatrice and Benedick). Packed with sun-drenched Sydney scenery, snappy enemies-to-lovers banter, and an easy 103-minute runtime, it is pure, high-energy date-night escapism.",
+          pairingPreview: "Hunter Valley Semillon / Barossa Shiraz · Crisp Sydney Lager · Grilled garlic prawns & burrata crostini",
+          wine: "A bright, citrusy Hunter Valley Semillon or chilled Adelaide Hills Sauvignon Blanc (or a silky Barossa Shiraz if you prefer red) — straight from Australia's premier wine regions.",
+          beer: "A crisp Australian-style Pale Ale or cold coastal lager with a lime wedge — light, sunny, and effortless for Sydney harbor vibes.",
+          food: "Harbor-side dinner spread: grilled lemon-garlic prawns, charred sourdough with burrata and heirloom tomatoes, and smashed avocado crostini with flaky sea salt.",
+          replacesId: "c1-5",
+          replacesTitle: "The Northman",
+          generatedBy: "curated",
+          generatedAt: "2026-12-15T20:15:00Z"
+        }
+      ],
+      "c3-2": [
+        {
+          id: "c3-2-r1",
+          slotId: "c3-2",
+          collection: "c3",
+          collectionName: "Collection 3: Sun-Drenched European Escapism",
+          title: "Deep Cover",
+          year: "2025",
+          sortYear: 2025,
+          type: "movie",
+          rating: "R",
+          runtimeShort: "1h 40m",
+          runtimeFull: "1h 40m (100 min)",
+          runtimeMins: 100,
+          tagLabel: "Setting",
+          tagValue: "London, England (British Crime Caper)",
+          mood: "Wickedly funny London crime caper",
+          credits: "Directed by Tom Kingsley | Starring Bryce Dallas Howard, Orlando Bloom, Nick Mohammed, Paddy Considine, Ian McShane, Sean Bean",
+          platform: "Prime Video",
+          platformNote: "Amazon MGM Original — Permanently Included Free with Prime",
+          awards: null,
+          url: "https://www.primevideo.com/detail/0U0F46HYKBAPTYRW0ZY43BIRPO",
+          poster: "https://m.media-amazon.com/images/M/MV5BNjQ5ZTJjZTEtZWRiOC00NGM3LTg5NGItMTkxZmJmZjg5NzA3XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+          synopsis: "Kat, a sharp London improv comedy teacher wondering if she missed her shot, gets recruited by an unconventional police detective for a low-level undercover sting. Bringing along two wildly mismatched students — an overly dramatic actor and an anxious IT worker — the trio commits so hard to their improvised gangster personas that they accidentally talk their way straight into the heart of London's criminal underworld.",
+          why: "Picked directly from your Notes tab: since you loved the razor-sharp British crime-caper charm of The Gentlemen (and found War just fine rather than special), this 90%-Rotten-Tomatoes Prime Original swaps glossy melodrama for fast, playful London underworld chaos. Sean Bean, Ian McShane, Paddy Considine, and a scene-stealing Orlando Bloom keep the laughs flying across a tight 100 minutes.",
+          pairingPreview: "English Sparkling / Rioja Crianza · London Craft IPA · Pub fish-and-chips bites & spiced hand pies",
+          wine: "A lively Sussex English Sparkling Wine to kick off the London caper, or a juicy, peppery Rioja Crianza / Côtes du Rhône that matches the cheeky underworld energy.",
+          beer: "A crisp London Craft IPA (like Beavertown Neck Oil or Fuller's London Pride) — proper East London pub refreshment.",
+          food: "Elevated London pub night: crispy beer-battered cod bites with mushy-pea purée and tartar sauce, or warm mini chicken-tikka and steak-and-ale hand pies with pickled onions.",
+          replacesId: "c3-2",
+          replacesTitle: "The Map That Leads to You",
+          generatedBy: "curated",
+          generatedAt: "2026-12-15T20:15:00Z"
+        }
+      ]
+    };
+
+    const EDITOR_NAMES_BY_EMAIL = {
+      "misserij@gmail.com": "Joe",
+      "lauren.misseri@gmail.com": "Lauren"
+    };
+
+    const ALLOWED_PLATFORMS = ["Disney+", "Hulu", "Apple TV+", "Peacock", "Prime Video"];
+    const PLATFORM_ALLOWED_HOSTS = {
+      "Disney+": ["disneyplus.com", "www.disneyplus.com"],
+      "Hulu": ["hulu.com", "www.hulu.com"],
+      "Apple TV+": ["tv.apple.com"],
+      "Peacock": ["peacocktv.com", "www.peacocktv.com"],
+      "Prime Video": ["primevideo.com", "www.primevideo.com", "amazon.com", "www.amazon.com"]
+    };
+
     const firebaseConfig = {
       apiKey: "AIzaSyCCeAGMiBOXX9IH8lT7zFYzg9SLXE6bqkA",
       authDomain: "watchlist-414c9.firebaseapp.com",
@@ -2848,12 +3440,35 @@
       appId: "1:22716193317:web:5a008a7289ab80d7bcbdcc"
     };
 
+    // Optional Firebase App Check configuration (required once App Check is enforced on Firebase AI Logic).
+    // Paste your reCAPTCHA v3 or Enterprise site key from Firebase Console > Security > App Check > Apps.
+    const APP_CHECK_CONFIG = {
+      provider: "v3", // "v3" | "enterprise"
+      siteKey: ""
+    };
+
     const firebaseApp = initializeApp(firebaseConfig);
     const auth = getAuth(firebaseApp);
 
-    // Localhost-only emulator hook (?emulator=1) for automated verification against local rules
+    // Localhost-only emulator & mock hooks (?emulator=1, ?mockAI=1, ?appCheckDebug=1)
     const isLocalHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-    const useEmulator = isLocalHost && new URLSearchParams(location.search).get("emulator") === "1";
+    const urlParams = new URLSearchParams(location.search);
+    const useEmulator = isLocalHost && urlParams.get("emulator") === "1";
+    const useMockAI = isLocalHost && urlParams.get("mockAI") === "1";
+
+    if (APP_CHECK_CONFIG.siteKey) {
+      if (isLocalHost && urlParams.get("appCheckDebug") === "1") {
+        self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+      }
+      const appCheckProvider = APP_CHECK_CONFIG.provider === "enterprise"
+        ? new ReCaptchaEnterpriseProvider(APP_CHECK_CONFIG.siteKey)
+        : new ReCaptchaV3Provider(APP_CHECK_CONFIG.siteKey);
+      initializeAppCheck(firebaseApp, {
+        provider: appCheckProvider,
+        isTokenAutoRefreshEnabled: true
+      });
+    }
+
     const db = initializeFirestore(
       firebaseApp,
       useEmulator ? { experimentalForceLongPolling: true } : { experimentalAutoDetectLongPolling: true }
@@ -2863,40 +3478,226 @@
       connectFirestoreEmulator(db, "127.0.0.1", 8080);
     }
 
+    const ai = getAI(firebaseApp, { backend: new GoogleAIBackend() });
+    const AI_PRIMARY_MODEL = "gemini-4-hydrogen";
+    const AI_FALLBACK_MODEL = "gemini-3.8-flash";
+
     const sharedDocRef = doc(db, "watchlist", "shared");
     const editorProbeRef = doc(db, "access", "editor");
 
-    function normalizeSets(raw) {
-      const clean = (arr) =>
+    const BASE_SLOT_IDS = new Set(WATCHLIST.map((i) => i.id));
+    const BASE_BY_ID = new Map(WATCHLIST.map((i) => [i.id, i]));
+
+    function sanitizeHttpsUrl(raw, allowedHosts = null) {
+      if (typeof raw !== "string" || !raw.trim()) return "";
+      try {
+        const parsed = new URL(raw.trim());
+        if (parsed.protocol !== "https:") return "";
+        if (Array.isArray(allowedHosts) && allowedHosts.length > 0) {
+          const host = parsed.hostname.toLowerCase();
+          if (!allowedHosts.some((h) => host === h || host.endsWith("." + h))) {
+            return "";
+          }
+        }
+        return parsed.toString();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function buildPlatformSearchUrl(platform, title) {
+      const q = encodeURIComponent(String(title || "").trim());
+      if (platform === "Disney+") return `https://www.disneyplus.com/search?q=${q}`;
+      if (platform === "Hulu") return `https://www.hulu.com/search?q=${q}`;
+      if (platform === "Apple TV+") return `https://tv.apple.com/us/search?term=${q}`;
+      if (platform === "Peacock") return `https://www.peacocktv.com/search?q=${q}`;
+      return `https://www.primevideo.com/search/ref=atv_nb_sr?phrase=${q}`;
+    }
+
+    function sanitizeReplacementItem(raw, slotId) {
+      if (!raw || typeof raw !== "object" || !BASE_SLOT_IDS.has(slotId)) return null;
+      const base = BASE_BY_ID.get(slotId);
+      const id = typeof raw.id === "string" && raw.id.trim() ? raw.id.trim().slice(0, 60) : "";
+      const title = typeof raw.title === "string" && raw.title.trim() ? raw.title.trim().slice(0, 140) : "";
+      if (!id || !title) return null;
+
+      const platform = ALLOWED_PLATFORMS.includes(raw.platform) ? raw.platform : base.platform;
+      const type = ["movie", "tv", "limited"].includes(raw.type) ? raw.type : base.type;
+      const year = String(raw.year || "").trim().slice(0, 24) || "2024";
+      const parsedYear = parseInt(year.match(/\d{4}/)?.[0] || String(raw.sortYear || "2024"), 10);
+      const sortYear = Number.isFinite(parsedYear) ? parsedYear : 2024;
+      const runtimeMinsRaw = Number(raw.runtimeMins);
+      const runtimeMins = Number.isFinite(runtimeMinsRaw) && runtimeMinsRaw > 0 ? Math.min(600, Math.round(runtimeMinsRaw)) : base.runtimeMins;
+
+      const validWatchUrl = sanitizeHttpsUrl(raw.url, PLATFORM_ALLOWED_HOSTS[platform]) || buildPlatformSearchUrl(platform, title);
+      const validPoster = sanitizeHttpsUrl(raw.poster);
+
+      let awards = null;
+      if (raw.awards && typeof raw.awards === "object" && (raw.awards.tier === "winner" || raw.awards.tier === "nominee")) {
+        const badge = String(raw.awards.badge || "").trim().slice(0, 80);
+        const detail = String(raw.awards.detail || "").trim().slice(0, 240);
+        if (badge) {
+          awards = { tier: raw.awards.tier, badge, detail: detail || badge };
+        }
+      }
+
+      const groundingSources = Array.isArray(raw.groundingSources)
+        ? raw.groundingSources
+            .map((s) => {
+              const url = sanitizeHttpsUrl(s && s.url);
+              const label = String((s && s.title) || "").trim().slice(0, 80);
+              return url ? { title: label || new URL(url).hostname, url } : null;
+            })
+            .filter(Boolean)
+            .slice(0, 3)
+        : [];
+
+      const searchQueries = Array.isArray(raw.searchQueries)
+        ? raw.searchQueries.filter((q) => typeof q === "string" && q.trim()).map((q) => q.trim().slice(0, 120)).slice(0, 3)
+        : [];
+
+      return {
+        id,
+        slotId,
+        collection: base.collection,
+        collectionName: base.collectionName,
+        title,
+        year,
+        sortYear,
+        type,
+        rating: String(raw.rating || "PG-13").trim().slice(0, 16),
+        runtimeShort: String(raw.runtimeShort || `${Math.floor(runtimeMins / 60)}h ${runtimeMins % 60}m`).trim().slice(0, 40),
+        runtimeFull: String(raw.runtimeFull || raw.runtimeShort || `${runtimeMins} min`).trim().slice(0, 60),
+        runtimeMins,
+        tagLabel: String(raw.tagLabel || base.tagLabel).trim().slice(0, 40),
+        tagValue: String(raw.tagValue || "").trim().slice(0, 90),
+        mood: String(raw.mood || "").trim().slice(0, 90),
+        credits: String(raw.credits || "").trim().slice(0, 260),
+        platform,
+        platformNote: String(raw.platformNote || `Included Free with ${platform}`).trim().slice(0, 120),
+        awards,
+        url: validWatchUrl,
+        poster: validPoster,
+        synopsis: String(raw.synopsis || "").trim().slice(0, 800),
+        why: String(raw.why || "").trim().slice(0, 900),
+        pairingPreview: String(raw.pairingPreview || "").trim().slice(0, 180),
+        wine: String(raw.wine || "").trim().slice(0, 400),
+        beer: String(raw.beer || "").trim().slice(0, 400),
+        food: String(raw.food || "").trim().slice(0, 450),
+        replacesId: String(raw.replacesId || slotId).trim().slice(0, 60),
+        replacesTitle: String(raw.replacesTitle || base.title).trim().slice(0, 140),
+        generatedBy: raw.generatedBy === "gemini" ? "gemini" : "curated",
+        generatedAt: String(raw.generatedAt || "").trim().slice(0, 40),
+        ...(groundingSources.length ? { groundingSources } : {}),
+        ...(searchQueries.length ? { searchQueries } : {})
+      };
+    }
+
+    function normalizeSharedData(raw) {
+      const cleanSet = (arr) =>
         new Set(
           Array.isArray(arr)
             ? arr.filter((v) => typeof v === "string" && v.length > 0 && !v.includes(","))
             : []
         );
-      const watched = clean(raw && raw.watched);
-      const saved = clean(raw && raw.saved);
-      const vetoed = clean(raw && raw.vetoed);
+      const watched = cleanSet(raw && raw.watched);
+      const saved = cleanSet(raw && raw.saved);
+      const vetoed = cleanSet(raw && raw.vetoed);
       for (const id of vetoed) {
         watched.delete(id);
         saved.delete(id);
       }
-      return { watched, saved, vetoed };
+
+      const vetoedBy = {};
+      if (raw && raw.vetoedBy && typeof raw.vetoedBy === "object" && !Array.isArray(raw.vetoedBy)) {
+        for (const [id, entry] of Object.entries(raw.vetoedBy)) {
+          if (!vetoed.has(id)) continue;
+          if (typeof entry === "string" && entry.trim()) {
+            vetoedBy[id] = { by: entry.trim().slice(0, 40), at: "", title: "", year: "", collection: "" };
+          } else if (entry && typeof entry === "object") {
+            const by = String(entry.by || "").trim().slice(0, 40) || "Editor";
+            vetoedBy[id] = {
+              by,
+              at: String(entry.at || "").trim().slice(0, 40),
+              title: String(entry.title || "").trim().slice(0, 140),
+              year: String(entry.year || "").trim().slice(0, 24),
+              collection: String(entry.collection || "").trim().slice(0, 16)
+            };
+          }
+        }
+      }
+
+      const replacements = {};
+      if (raw && raw.replacements && typeof raw.replacements === "object" && !Array.isArray(raw.replacements)) {
+        for (const [slotId, arr] of Object.entries(raw.replacements)) {
+          if (!BASE_SLOT_IDS.has(slotId) || !Array.isArray(arr)) continue;
+          const cleaned = arr
+            .map((item) => sanitizeReplacementItem(item, slotId))
+            .filter(Boolean)
+            .slice(0, 10);
+          if (cleaned.length > 0) {
+            replacements[slotId] = cleaned;
+          }
+        }
+      }
+
+      let tasteNotes = null;
+      if (raw && Array.isArray(raw.tasteNotes)) {
+        tasteNotes = raw.tasteNotes
+          .filter((n) => typeof n === "string" && n.trim().length > 0)
+          .map((n) => n.trim().slice(0, 400))
+          .slice(0, 50);
+      }
+
+      return { watched, saved, vetoed, vetoedBy, replacements, tasteNotes };
     }
 
-    const STORAGE_KEY = "joe_lauren_watchlist_state_v1";
+    function cloneSharedData(data) {
+      const clonedVetoedBy = {};
+      for (const [k, v] of Object.entries(data.vetoedBy || {})) {
+        clonedVetoedBy[k] = { ...v };
+      }
+      const clonedReplacements = {};
+      for (const [slotId, list] of Object.entries(data.replacements || {})) {
+        clonedReplacements[slotId] = list.map((item) => ({ ...item }));
+      }
+      return {
+        watched: new Set(data.watched),
+        saved: new Set(data.saved),
+        vetoed: new Set(data.vetoed),
+        vetoedBy: clonedVetoedBy,
+        replacements: clonedReplacements,
+        tasteNotes: Array.isArray(data.tasteNotes) ? [...data.tasteNotes] : null
+      };
+    }
+
+    const STORAGE_KEY = "joe_lauren_watchlist_state_v2";
+    const LEGACY_STORAGE_KEY = "joe_lauren_watchlist_state_v1";
+
     function loadLocalCache() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return normalizeSets(JSON.parse(raw));
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (raw) return normalizeSharedData(JSON.parse(raw));
       } catch (e) {}
-      return { watched: new Set(), saved: new Set(), vetoed: new Set() };
+      return {
+        watched: new Set(),
+        saved: new Set(),
+        vetoed: new Set(),
+        vetoedBy: {},
+        replacements: {},
+        tasteNotes: null
+      };
     }
+
     function saveLocalCache() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           watched: Array.from(state.watched),
           saved: Array.from(state.saved),
-          vetoed: Array.from(state.vetoed)
+          vetoed: Array.from(state.vetoed),
+          vetoedBy: state.vetoedBy,
+          replacements: state.replacements,
+          tasteNotes: state.tasteNotes
         }));
       } catch (e) {}
     }
@@ -2910,7 +3711,6 @@
       sort: "collection",
       search: "",
       hideWatched: false,
-      hideVetoed: false,
       savedOnly: false,
       activeModalId: null
     };
@@ -2922,12 +3722,17 @@
       justSignedIn: false
     };
 
+    // Tracks in-flight or failed live Gemini replacements per slotId
+    const pendingReplacements = new Map();
+
     let syncMode = "connecting"; // connecting | synced | rules-needed | offline
     let pendingWrites = 0;
-    let lastServerSets = null;
+    let lastServerData = null;
     let writeQueue = Promise.resolve();
+    let warnedLegacyRules = false;
 
     const elAuthBtn = document.getElementById("btn-auth");
+    const elNotesBtn = document.getElementById("btn-notes");
     const elSyncStatus = document.getElementById("sync-status");
     const elSyncStatusText = document.getElementById("sync-status-text");
     const elCollectionsPanel = document.getElementById("collections-panel");
@@ -2945,6 +3750,7 @@
     const elWatchedSummary = document.getElementById("watched-summary");
     const elWatchedBar = document.getElementById("watched-bar");
     const elSavedSummary = document.getElementById("saved-summary");
+    const elVetoedLogBtn = document.getElementById("btn-vetoed-log");
     const elVetoedSummary = document.getElementById("vetoed-summary");
     const elSearch = document.getElementById("search-input");
     const elPlatform = document.getElementById("filter-platform");
@@ -2952,7 +3758,6 @@
     const elAward = document.getElementById("filter-award");
     const elSort = document.getElementById("sort-select");
     const elToggleUnwatched = document.getElementById("toggle-unwatched");
-    const elToggleHideVetoed = document.getElementById("toggle-hide-vetoed");
     const elToggleSaved = document.getElementById("toggle-saved");
     const elMobileFilterBtn = document.getElementById("btn-mobile-filters");
     const elMobileFilterLabel = document.getElementById("mobile-filter-label");
@@ -2964,6 +3769,7 @@
     const elModalPrev = document.getElementById("modal-prev");
     const elModalNext = document.getElementById("modal-next");
     const elModalCollection = document.getElementById("modal-collection");
+    const elModalReplacementBanner = document.getElementById("modal-replacement-banner");
     const elModalPosterWrap = document.getElementById("modal-poster-wrap");
     const elModalPlatformBadge = document.getElementById("modal-platform-badge");
     const elModalRuntimeBadge = document.getElementById("modal-runtime-badge");
@@ -2988,6 +3794,21 @@
     const elModalWine = document.getElementById("modal-wine");
     const elModalBeer = document.getElementById("modal-beer");
     const elModalFood = document.getElementById("modal-food");
+    const elModalGroundingBox = document.getElementById("modal-grounding-box");
+    const elModalGroundingLinks = document.getElementById("modal-grounding-links");
+    const elModalSearchChips = document.getElementById("modal-search-chips");
+
+    const elVetoedModal = document.getElementById("vetoed-modal");
+    const elVetoedModalClose = document.getElementById("vetoed-modal-close");
+    const elVetoLogList = document.getElementById("veto-log-list");
+
+    const elNotesModal = document.getElementById("notes-modal");
+    const elNotesModalClose = document.getElementById("notes-modal-close");
+    const elNotesList = document.getElementById("notes-list");
+    const elNoteForm = document.getElementById("note-form");
+    const elNoteInput = document.getElementById("note-input");
+    const elNotesAuthHint = document.getElementById("notes-auth-hint");
+
     const elToast = document.getElementById("toast");
     const elToastMessage = document.getElementById("toast-message");
     const elToastAction = document.getElementById("toast-action");
@@ -2995,7 +3816,7 @@
     let toastTimer = null;
     let toastActionHandler = null;
     function showToast(msg, opts = {}) {
-      const { actionLabel = null, onAction = null, duration = 2400 } = opts;
+      const { actionLabel = null, onAction = null, duration = 2800 } = opts;
       elToastMessage.textContent = msg;
       toastActionHandler = typeof onAction === "function" ? onAction : null;
       if (actionLabel && toastActionHandler) {
@@ -3024,6 +3845,125 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getCurrentEditorName() {
+      const u = authState.user;
+      if (!u) return "Editor";
+      const email = (u.email || "").trim().toLowerCase();
+      if (EDITOR_NAMES_BY_EMAIL[email]) return EDITOR_NAMES_BY_EMAIL[email];
+      const first = (u.displayName || "").trim().split(/\s+/)[0];
+      return first || "Editor";
+    }
+
+    function getEffectiveTasteNotes() {
+      if (Array.isArray(state.tasteNotes)) return state.tasteNotes;
+      return DEFAULT_TASTE_NOTES;
+    }
+
+    function getVetoMeta(id) {
+      if (state.vetoedBy && state.vetoedBy[id]) return state.vetoedBy[id];
+      if (DEFAULT_VETOED_BY[id]) return DEFAULT_VETOED_BY[id];
+      return null;
+    }
+
+    function getSlotIdForItem(id) {
+      if (BASE_SLOT_IDS.has(id)) return id;
+      for (const [slotId, list] of Object.entries(DEFAULT_REPLACEMENTS)) {
+        if (list.some((item) => item.id === id)) return slotId;
+      }
+      for (const [slotId, list] of Object.entries(state.replacements || {})) {
+        if (list.some((item) => item.id === id)) return slotId;
+      }
+      const prefix = String(id || "").split("-r")[0];
+      return BASE_SLOT_IDS.has(prefix) ? prefix : null;
+    }
+
+    function getSlotChain(slotId) {
+      const base = BASE_BY_ID.get(slotId);
+      if (!base) return [];
+      const merged = new Map();
+      merged.set(base.id, base);
+      for (const defItem of DEFAULT_REPLACEMENTS[slotId] || []) {
+        merged.set(defItem.id, defItem);
+      }
+      for (const srvItem of (state.replacements && state.replacements[slotId]) || []) {
+        merged.set(srvItem.id, srvItem);
+      }
+      return Array.from(merged.values());
+    }
+
+    function getAllKnownItems() {
+      const all = [];
+      for (const base of WATCHLIST) {
+        for (const item of getSlotChain(base.id)) {
+          all.push(item);
+        }
+      }
+      return all;
+    }
+
+    function findAnyItemById(id) {
+      for (const item of getAllKnownItems()) {
+        if (item.id === id) return item;
+      }
+      return null;
+    }
+
+    function getActiveSlotEntries() {
+      const entries = [];
+      for (const base of WATCHLIST) {
+        const slotId = base.id;
+        const chain = getSlotChain(slotId);
+        let activeIdx = -1;
+        for (let i = 0; i < chain.length; i++) {
+          if (!state.vetoed.has(chain[i].id)) {
+            activeIdx = i;
+            break;
+          }
+        }
+        if (activeIdx !== -1) {
+          const item = chain[activeIdx];
+          const isReplacement = activeIdx > 0;
+          const prev = isReplacement ? chain[activeIdx - 1] : null;
+          const prevVetoMeta = prev ? getVetoMeta(prev.id) : null;
+          entries.push({
+            kind: "item",
+            slotId,
+            collection: base.collection,
+            collectionName: base.collectionName,
+            item,
+            isReplacement,
+            replacedTitle: isReplacement ? (item.replacesTitle || (prev && prev.title) || base.title) : null,
+            replacedBy: prevVetoMeta ? prevVetoMeta.by : null
+          });
+        } else {
+          const lastVetoed = chain[chain.length - 1];
+          const meta = getVetoMeta(lastVetoed.id);
+          const pending = pendingReplacements.get(slotId) || {
+            status: "needs-retry",
+            error: null,
+            vetoedItem: lastVetoed,
+            vetoedBy: meta ? meta.by : null
+          };
+          entries.push({
+            kind: "pending",
+            slotId,
+            collection: base.collection,
+            collectionName: base.collectionName,
+            lastVetoed,
+            vetoedBy: pending.vetoedBy || (meta ? meta.by : null),
+            pending
+          });
+        }
+      }
+      return entries;
+    }
+
+    function getActiveItems() {
+      return getActiveSlotEntries()
+        .filter((e) => e.kind === "item")
+        .map((e) => e.item);
+    }
+
     function getModalPosterUrl(url) {
       if (!url) return "";
       if (url.includes("_QL75_UX360_")) return url.replace("_QL75_UX360_", "_QL80_UX560_");
@@ -3049,10 +3989,21 @@
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6" fill="rgba(122, 105, 85, 0.14)"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
     }
 
-    function getFilteredItems() {
+    function getFilteredEntries() {
       const q = state.search.trim().toLowerCase();
-      let items = WATCHLIST.filter((item) => {
-        if (state.collection !== "all" && item.collection !== state.collection) return false;
+      const hasNarrowFilters =
+        state.platform !== "all" ||
+        state.runtime !== "all" ||
+        state.award !== "all" ||
+        state.savedOnly ||
+        Boolean(q);
+
+      let entries = getActiveSlotEntries().filter((entry) => {
+        if (state.collection !== "all" && entry.collection !== state.collection) return false;
+        if (entry.kind === "pending") {
+          return !hasNarrowFilters;
+        }
+        const item = entry.item;
         if (state.platform !== "all" && item.platform !== state.platform) return false;
         if (state.runtime === "tv" && item.type !== "tv") return false;
         if (state.runtime === "limited" && item.type !== "limited") return false;
@@ -3061,12 +4012,12 @@
         if (state.award === "winner" && (!item.awards || item.awards.tier !== "winner")) return false;
         if (state.award === "any" && !item.awards) return false;
         if (state.hideWatched && state.watched.has(item.id)) return false;
-        if (state.hideVetoed && state.vetoed.has(item.id)) return false;
         if (state.savedOnly && !state.saved.has(item.id)) return false;
         if (q) {
           const haystack = [
             item.title, item.year, item.platform, item.tagValue, item.mood,
             item.credits, item.synopsis, item.why, item.wine, item.beer, item.food,
+            entry.replacedTitle || "", entry.replacedBy || "",
             item.awards ? `${item.awards.tier} ${item.awards.badge} ${item.awards.detail}` : ""
           ].join(" ").toLowerCase();
           if (!haystack.includes(q)) return false;
@@ -3074,14 +4025,26 @@
         return true;
       });
 
-      if (state.sort === "shortest") {
-        items = [...items].sort((a, b) => a.runtimeMins - b.runtimeMins);
-      } else if (state.sort === "newest") {
-        items = [...items].sort((a, b) => b.sortYear - a.sortYear);
-      } else if (state.sort === "title") {
-        items = [...items].sort((a, b) => a.title.localeCompare(b.title));
+      if (state.sort !== "collection") {
+        const itemsOnly = entries.filter((e) => e.kind === "item");
+        const pendingOnly = entries.filter((e) => e.kind === "pending");
+        if (state.sort === "shortest") {
+          itemsOnly.sort((a, b) => a.item.runtimeMins - b.item.runtimeMins);
+        } else if (state.sort === "newest") {
+          itemsOnly.sort((a, b) => b.item.sortYear - a.item.sortYear);
+        } else if (state.sort === "title") {
+          itemsOnly.sort((a, b) => a.item.title.localeCompare(b.item.title));
+        }
+        entries = [...pendingOnly, ...itemsOnly];
       }
-      return items;
+
+      return entries;
+    }
+
+    function getFilteredItems() {
+      return getFilteredEntries()
+        .filter((e) => e.kind === "item")
+        .map((e) => e.item);
     }
 
     function renderTabs() {
@@ -3111,15 +4074,24 @@
     }
 
     function updateProgress() {
-      const watchedCount = state.watched.size;
-      const savedCount = state.saved.size;
+      const activeItems = getActiveItems();
+      const activeIdSet = new Set(activeItems.map((i) => i.id));
+      let watchedActiveCount = 0;
+      for (const id of state.watched) {
+        if (activeIdSet.has(id)) watchedActiveCount++;
+      }
+      let savedActiveCount = 0;
+      for (const id of state.saved) {
+        if (activeIdSet.has(id)) savedActiveCount++;
+      }
       const vetoedCount = state.vetoed.size;
-      const activeTotal = Math.max(0, WATCHLIST.length - vetoedCount);
-      const pct = activeTotal > 0 ? Math.min(100, Math.round((watchedCount / activeTotal) * 100)) : 0;
-      elWatchedSummary.textContent = `${watchedCount} / ${activeTotal} watched`;
+      const activeTotal = Math.max(1, activeItems.length);
+      const pct = Math.min(100, Math.round((watchedActiveCount / activeTotal) * 100));
+      elWatchedSummary.textContent = `${watchedActiveCount} / ${activeItems.length} watched`;
       elWatchedBar.style.width = `${pct}%`;
-      elSavedSummary.textContent = `${savedCount} saved`;
+      elSavedSummary.textContent = `${savedActiveCount} saved`;
       elVetoedSummary.textContent = `${vetoedCount} vetoed`;
+      elVetoedLogBtn.classList.toggle("has-vetoes", vetoedCount > 0);
 
       const pLabel = state.platform === "all" ? "All Services" : state.platform;
       const rMap = { all: "Any Runtime", tv: "TV Series", limited: "Limited Series", under2h: "Under 2h", "2hplus": "2h+ Movies" };
@@ -3127,25 +4099,99 @@
       elMobileFilterLabel.textContent = `Filters: ${pLabel} · ${rMap[state.runtime]}${aMap[state.award] || ""}`;
     }
 
+    function replacementBannerHtml(entry) {
+      if (!entry || !entry.isReplacement) return "";
+      const isAi = entry.item.generatedBy === "gemini";
+      const label = isAi ? "✨ Gemini AI Pick" : "✨ Fresh Pick";
+      const byText = entry.replacedBy ? ` (vetoed by ${entry.replacedBy})` : "";
+      const replacedText = entry.replacedTitle ? `Replaces ${entry.replacedTitle}${byText}` : `Replacement pick${byText}`;
+      return `
+        <div class="replacement-banner">
+          <span class="replacement-tag${isAi ? " is-ai" : ""}">${label}</span>
+          <span class="replacement-detail">&middot; ${escapeHtml(replacedText)}</span>
+        </div>
+      `;
+    }
+
+    function renderPendingCard(entry) {
+      const { slotId, lastVetoed, vetoedBy, pending } = entry;
+      const isLoading = pending && pending.status === "loading";
+      const byLabel = vetoedBy ? ` by ${vetoedBy}` : "";
+      const shortColLabel = entry.collectionName.split(":")[0];
+
+      if (isLoading) {
+        return `
+          <article data-slot-id="${escapeHtml(slotId)}" class="watch-card is-generating">
+            <div class="ai-slot-box">
+              <div class="ai-slot-kicker">
+                <span class="ai-spinner" aria-hidden="true"></span>
+                <span>Finding replacement with Gemini&hellip;</span>
+              </div>
+              <h3 class="font-editorial ai-slot-title">Replacing ${escapeHtml(lastVetoed.title)}</h3>
+              <p class="ai-slot-desc">
+                Vetoed${escapeHtml(byLabel)} &middot; ${escapeHtml(shortColLabel)}. Checking your Taste Notes and active streaming subscriptions for a tailored match.
+              </p>
+              <div class="ai-shimmer-lines" aria-hidden="true">
+                <div class="ai-shimmer-bar" style="width:88%;"></div>
+                <div class="ai-shimmer-bar" style="width:72%;"></div>
+                <div class="ai-shimmer-bar" style="width:54%;"></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      const errorHtml = pending && pending.error
+        ? `<div class="ai-slot-error">${escapeHtml(pending.error)}</div>`
+        : `<p class="ai-slot-desc">Click below to ask Gemini AI for a fresh free-to-stream pick in ${escapeHtml(shortColLabel)} using your Taste Notes, or undo the veto.</p>`;
+
+      return `
+        <article data-slot-id="${escapeHtml(slotId)}" class="watch-card is-generating">
+          <div class="ai-slot-box">
+            <div class="ai-slot-kicker">
+              <span>Vetoed${escapeHtml(byLabel)} &middot; ${escapeHtml(shortColLabel)}</span>
+            </div>
+            <h3 class="font-editorial ai-slot-title">${escapeHtml(lastVetoed.title)} (${escapeHtml(lastVetoed.year)})</h3>
+            ${errorHtml}
+            <div class="ai-slot-actions">
+              <button type="button" class="btn btn-claret" data-action="retry-ai" data-slot-id="${escapeHtml(slotId)}" data-id="${escapeHtml(lastVetoed.id)}">
+                <span>&#10024; Generate Replacement</span>
+              </button>
+              <button type="button" class="btn btn-outline" data-action="undo-veto" data-id="${escapeHtml(lastVetoed.id)}">
+                <span>Undo Veto</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     function renderGrid() {
       const col = COLLECTIONS.find((c) => c.id === state.collection) || COLLECTIONS[0];
       elBannerTitle.textContent = col.title;
       elBannerDesc.textContent = col.description;
 
-      const items = getFilteredItems();
-      elResultsCount.textContent = `${items.length} ${items.length === 1 ? "title" : "titles"} shown`;
+      const entries = getFilteredEntries();
+      const itemCount = entries.filter((e) => e.kind === "item").length;
+      const pendingCount = entries.length - itemCount;
+      elResultsCount.textContent = pendingCount > 0
+        ? `${itemCount} ${itemCount === 1 ? "title" : "titles"} (+${pendingCount} replacing)`
+        : `${itemCount} ${itemCount === 1 ? "title" : "titles"} shown`;
 
-      if (items.length === 0) {
+      if (entries.length === 0) {
         elGrid.innerHTML = "";
         elEmpty.classList.add("visible");
         return;
       }
       elEmpty.classList.remove("visible");
 
-      elGrid.innerHTML = items.map((item, idx) => {
+      elGrid.innerHTML = entries.map((entry, idx) => {
+        if (entry.kind === "pending") {
+          return renderPendingCard(entry);
+        }
+        const item = entry.item;
         const isWatched = state.watched.has(item.id);
         const isSaved = state.saved.has(item.id);
-        const isVetoed = state.vetoed.has(item.id);
         const shortColLabel = item.collectionName.split(":")[0];
         const awardHtml = item.awards
           ? `<div class="card-award-row"><span class="award-badge award-${item.awards.tier}" title="${escapeHtml(item.awards.detail)}">${awardIconSvg(item.awards.tier, 12)}<span>${escapeHtml(item.awards.badge)}</span></span></div>`
@@ -3155,8 +4201,10 @@
           : posterFallbackMarkup(item.title, item.year);
 
         return `
-          <article data-id="${item.id}" class="watch-card${isWatched ? " is-watched" : ""}${isVetoed ? " is-vetoed" : ""}">
+          <article data-id="${escapeHtml(item.id)}" data-slot-id="${escapeHtml(entry.slotId)}" class="watch-card${isWatched ? " is-watched" : ""}">
             <div>
+              ${replacementBannerHtml(entry)}
+
               <div class="card-top">
                 <div class="card-meta">
                   <span class="platform-pill">${escapeHtml(item.platform)}</span>
@@ -3170,7 +4218,7 @@
                   <button
                     type="button"
                     data-action="save"
-                    data-id="${item.id}"
+                    data-id="${escapeHtml(item.id)}"
                     title="${isSaved ? "Remove from Saved" : "Save for next date night"}"
                     aria-label="${isSaved ? "Remove from Saved" : "Save for next date night"}"
                     aria-pressed="${isSaved}"
@@ -3181,7 +4229,7 @@
                   <button
                     type="button"
                     data-action="watch"
-                    data-id="${item.id}"
+                    data-id="${escapeHtml(item.id)}"
                     title="${isWatched ? "Marked watched" : "Mark as watched"}"
                     aria-label="${isWatched ? "Marked watched" : "Mark as watched"}"
                     aria-pressed="${isWatched}"
@@ -3192,11 +4240,11 @@
                   <button
                     type="button"
                     data-action="veto"
-                    data-id="${item.id}"
-                    title="${isVetoed ? "Remove veto" : "Veto (not interested)"}"
-                    aria-label="${isVetoed ? "Remove veto" : "Veto (not interested)"}"
-                    aria-pressed="${isVetoed}"
-                    class="icon-btn veto-btn${isVetoed ? " vetoed-active" : ""}"
+                    data-id="${escapeHtml(item.id)}"
+                    title="Veto &amp; generate a live Gemini replacement"
+                    aria-label="Veto ${escapeHtml(item.title)} and generate a replacement"
+                    aria-pressed="false"
+                    class="icon-btn veto-btn"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                   </button>
@@ -3208,11 +4256,11 @@
                   type="button"
                   class="card-poster-btn"
                   data-action="open"
-                  data-id="${item.id}"
+                  data-id="${escapeHtml(item.id)}"
                   aria-label="Open details for ${escapeHtml(item.title)}"
                 >${posterHtml}</button>
 
-                <div class="card-content card-clickable" data-action="open" data-id="${item.id}">
+                <div class="card-content card-clickable" data-action="open" data-id="${escapeHtml(item.id)}">
                   <h3 class="font-editorial card-title">
                     <span class="card-title-text">${escapeHtml(item.title)}</span> <span class="card-year">(${escapeHtml(item.year)})</span>
                   </h3>
@@ -3230,11 +4278,11 @@
             </div>
 
             <div class="card-footer">
-              <button type="button" data-action="open" data-id="${item.id}" class="link-detail">
+              <button type="button" data-action="open" data-id="${escapeHtml(item.id)}" class="link-detail">
                 Full guide &amp; pairings &rarr;
               </button>
 
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-watch-sm">
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-watch-sm">
                 <span>Watch Free</span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
               </a>
@@ -3257,9 +4305,18 @@
     }
 
     function openModal(id) {
-      const item = WATCHLIST.find((i) => i.id === id);
+      const item = findAnyItemById(id);
       if (!item) return;
       state.activeModalId = id;
+
+      const activeEntry = getActiveSlotEntries().find((e) => e.kind === "item" && e.item.id === id);
+      if (activeEntry && activeEntry.isReplacement) {
+        elModalReplacementBanner.innerHTML = replacementBannerHtml(activeEntry).replace(/^[\s\S]*?<div class="replacement-banner">/, "").replace(/<\/div>\s*$/, "");
+        elModalReplacementBanner.hidden = false;
+      } else {
+        elModalReplacementBanner.innerHTML = "";
+        elModalReplacementBanner.hidden = true;
+      }
 
       elModalCollection.textContent = item.collectionName;
       const modalPoster = getModalPosterUrl(item.poster);
@@ -3295,6 +4352,24 @@
       elModalFood.textContent = item.food;
       elModalCopyLabel.textContent = "Copy Date-Night Plan";
 
+      const hasSources = Array.isArray(item.groundingSources) && item.groundingSources.length > 0;
+      const hasQueries = Array.isArray(item.searchQueries) && item.searchQueries.length > 0;
+      if (item.generatedBy === "gemini" && (hasSources || hasQueries)) {
+        elModalGroundingLinks.innerHTML = (item.groundingSources || []).map((src) =>
+          `<a class="modal-grounding-chip" href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(src.title)} &nearr;</a>`
+        ).join("");
+        elModalSearchChips.innerHTML = hasQueries
+          ? `<div class="modal-grounding-links">${item.searchQueries.map((q) =>
+              `<a class="modal-grounding-chip" href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">Google Search: ${escapeHtml(q)}</a>`
+            ).join("")}</div>`
+          : "";
+        elModalGroundingBox.classList.add("visible");
+      } else {
+        elModalGroundingBox.classList.remove("visible");
+        elModalGroundingLinks.innerHTML = "";
+        elModalSearchChips.innerHTML = "";
+      }
+
       updateModalButtons();
 
       elModalSheet.scrollTop = 0;
@@ -3322,8 +4397,8 @@
       elModalToggleVetoed.classList.toggle("btn-vetoed-active", isVetoed);
       elModalToggleVetoed.setAttribute("aria-pressed", String(isVetoed));
       elModalToggleVetoed.innerHTML = isVetoed
-        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg><span>Vetoed</span>`
-        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg><span>Veto</span>`;
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg><span>Undo Veto</span>`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg><span>Veto &amp; Replace</span>`;
 
       updateModalNav();
     }
@@ -3331,7 +4406,9 @@
     function closeModal() {
       state.activeModalId = null;
       elModal.classList.remove("open");
-      document.body.style.overflow = "";
+      if (!elVetoedModal.classList.contains("open") && !elNotesModal.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
     }
 
     function stepModal(delta) {
@@ -3348,54 +4425,129 @@
       openModal(filtered[nextIdx].id);
     }
 
-    function applyToggleToSets(sets, action, id) {
-      if (action === "watch") {
-        if (sets.watched.has(id)) {
-          sets.watched.delete(id);
-          return "Removed from watched";
-        }
-        sets.watched.add(id);
-        sets.vetoed.delete(id);
-        return "Marked as watched";
+    function formatShortDate(iso) {
+      if (!iso) return "";
+      try {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      } catch (e) {
+        return "";
       }
-      if (action === "save") {
-        if (sets.saved.has(id)) {
-          sets.saved.delete(id);
-          return "Removed from saved list";
-        }
-        sets.saved.add(id);
-        sets.vetoed.delete(id);
-        return "Saved for an upcoming date night";
-      }
-      if (action === "veto") {
-        if (sets.vetoed.has(id)) {
-          sets.vetoed.delete(id);
-          return "Removed veto";
-        }
-        sets.vetoed.add(id);
-        sets.saved.delete(id);
-        sets.watched.delete(id);
-        return "Vetoed — marked not interested";
-      }
-      return "";
     }
 
-    function cloneSets(sets) {
-      return {
-        watched: new Set(sets.watched),
-        saved: new Set(sets.saved),
-        vetoed: new Set(sets.vetoed)
-      };
+    function renderVetoedModal() {
+      const vetoedIds = Array.from(state.vetoed);
+      if (vetoedIds.length === 0) {
+        elVetoLogList.innerHTML = `<div class="note-item" style="justify-content:center;color:#6B655D;">No vetoed picks yet — click &times; on any title to swap it for a fresh Gemini recommendation.</div>`;
+        return;
+      }
+
+      const activeBySlot = new Map(
+        getActiveSlotEntries()
+          .filter((e) => e.kind === "item")
+          .map((e) => [e.slotId, e.item])
+      );
+
+      elVetoLogList.innerHTML = vetoedIds.map((id) => {
+        const item = findAnyItemById(id);
+        const meta = getVetoMeta(id);
+        const slotId = getSlotIdForItem(id);
+        const title = (item && item.title) || (meta && meta.title) || id;
+        const year = (item && item.year) || (meta && meta.year) || "";
+        const colName = (item && item.collectionName) || (COLLECTIONS.find((c) => c.id === (meta && meta.collection))?.title) || "";
+        const shortCol = colName ? colName.split(":")[0] : "";
+        const by = (meta && meta.by) || "Editor";
+        const dateStr = formatShortDate(meta && meta.at);
+        const replacement = slotId ? activeBySlot.get(slotId) : null;
+
+        const replacedHtml = replacement
+          ? `Replaced with: <button type="button" data-action="open-from-log" data-id="${escapeHtml(replacement.id)}">${escapeHtml(replacement.title)} (${escapeHtml(replacement.year)})</button> &middot; ${escapeHtml(replacement.platform)}`
+          : `Replacement pending`;
+
+        return `
+          <div class="veto-log-item">
+            <div class="veto-log-main">
+              <div class="veto-log-title">${escapeHtml(title)}${year ? ` <span class="card-year">(${escapeHtml(year)})</span>` : ""}</div>
+              <div class="veto-log-meta">
+                <span class="veto-author-badge">Vetoed by ${escapeHtml(by)}</span>
+                ${shortCol ? `<span>&middot; ${escapeHtml(shortCol)}</span>` : ""}
+                ${dateStr ? `<span>&middot; ${escapeHtml(dateStr)}</span>` : ""}
+              </div>
+              <div class="veto-log-replaced">${replacedHtml}</div>
+            </div>
+            <div class="veto-log-actions">
+              <button type="button" class="btn btn-outline" data-action="undo-veto" data-id="${escapeHtml(id)}" style="padding:6px 10px;font-size:12px;">
+                Undo Veto
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    function applySetsToState(sets) {
-      state.watched = new Set(sets.watched);
-      state.saved = new Set(sets.saved);
-      state.vetoed = new Set(sets.vetoed);
+    function openVetoedModal() {
+      renderVetoedModal();
+      elVetoedModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeVetoedModal() {
+      elVetoedModal.classList.remove("open");
+      if (!elModal.classList.contains("open") && !elNotesModal.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function renderNotesModal() {
+      const notes = getEffectiveTasteNotes();
+      if (notes.length === 0) {
+        elNotesList.innerHTML = `<div class="note-item" style="justify-content:center;color:#6B655D;">No taste notes yet. Add feedback on a show or movie you watched below!</div>`;
+      } else {
+        elNotesList.innerHTML = notes.map((note, idx) => `
+          <div class="note-item">
+            <span>${escapeHtml(note)}</span>
+            ${authState.canEdit ? `<button type="button" class="note-delete-btn" data-action="delete-note" data-index="${idx}" title="Remove note" aria-label="Remove note">&times;</button>` : ""}
+          </div>
+        `).join("");
+      }
+      elNotesAuthHint.textContent = authState.canEdit
+        ? `Signed in as ${getCurrentEditorName()} — notes save live to Firestore`
+        : "Sign in as Joe or Lauren to add or edit Taste Notes";
+    }
+
+    function openNotesModal() {
+      renderNotesModal();
+      elNotesModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeNotesModal() {
+      elNotesModal.classList.remove("open");
+      if (!elModal.classList.contains("open") && !elVetoedModal.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function applySharedDataToState(data) {
+      state.watched = new Set(data.watched);
+      state.saved = new Set(data.saved);
+      state.vetoed = new Set(data.vetoed);
+      state.vetoedBy = {};
+      for (const [k, v] of Object.entries(data.vetoedBy || {})) {
+        state.vetoedBy[k] = { ...v };
+      }
+      state.replacements = {};
+      for (const [slotId, list] of Object.entries(data.replacements || {})) {
+        state.replacements[slotId] = list.map((item) => ({ ...item }));
+      }
+      state.tasteNotes = Array.isArray(data.tasteNotes) ? [...data.tasteNotes] : null;
       saveLocalCache();
       updateProgress();
       renderGrid();
       updateModalButtons();
+      if (elVetoedModal.classList.contains("open")) renderVetoedModal();
+      if (elNotesModal.classList.contains("open")) renderNotesModal();
     }
 
     function updateAuthUI() {
@@ -3407,11 +4559,11 @@
         return;
       }
       if (authState.user && authState.canEdit) {
-        const firstName = (authState.user.displayName || "").trim().split(/\s+/)[0] || "Editor";
+        const editorName = getCurrentEditorName();
         elAuthBtn.disabled = false;
         elAuthBtn.className = "btn btn-outline btn-auth is-editor";
-        elAuthBtn.title = `Signed in as ${firstName} (editing enabled) — click to sign out`;
-        elAuthBtn.innerHTML = `<span class="auth-dot" aria-hidden="true"></span><span>${escapeHtml(firstName)} &middot; Sign out</span>`;
+        elAuthBtn.title = `Signed in as ${editorName} (editing enabled) — click to sign out`;
+        elAuthBtn.innerHTML = `<span class="auth-dot" aria-hidden="true"></span><span>${escapeHtml(editorName)} &middot; Sign out</span>`;
         return;
       }
       if (authState.user) {
@@ -3436,7 +4588,7 @@
       if (syncMode === "synced") {
         elSyncStatus.className = "sync-status is-synced";
         const roleNote = authState.canEdit
-          ? "Editing enabled"
+          ? `Editing as ${getCurrentEditorName()}`
           : (authState.user ? "View-only account" : "Sign in to edit");
         elSyncStatusText.textContent = `Synced live across devices · ${roleNote}`;
         return;
@@ -3491,18 +4643,18 @@
       }
     }
 
-    function mutateSharedList(action, id) {
+    function requireEditorAccess() {
       if (!authState.user) {
         showToast("Sign in with Google to update the shared watchlist", {
           actionLabel: "Sign in",
           onAction: handleSignIn,
           duration: 4500
         });
-        return;
+        return false;
       }
       if (authState.checking) {
         showToast("Checking editor access…");
-        return;
+        return false;
       }
       if (!authState.canEdit) {
         if (syncMode === "rules-needed") {
@@ -3510,67 +4662,582 @@
         } else {
           showToast("View-only account — only Joe & Lauren can edit", { duration: 3500 });
         }
-        return;
+        return false;
+      }
+      return true;
+    }
+
+    function buildFirestorePayload(txData, includeExtended = true) {
+      const basePayload = {
+        watched: Array.from(txData.watched),
+        saved: Array.from(txData.saved),
+        vetoed: Array.from(txData.vetoed),
+        updatedAt: serverTimestamp()
+      };
+      if (!includeExtended) return basePayload;
+
+      // Ensure already-vetoed default authors/replacements are persisted cleanly
+      const vetoedBy = { ...txData.vetoedBy };
+      for (const id of txData.vetoed) {
+        if (!vetoedBy[id] && DEFAULT_VETOED_BY[id]) {
+          vetoedBy[id] = { ...DEFAULT_VETOED_BY[id] };
+        }
+      }
+      const replacements = { ...txData.replacements };
+      for (const [slotId, defList] of Object.entries(DEFAULT_REPLACEMENTS)) {
+        if (txData.vetoed.has(slotId) && (!replacements[slotId] || replacements[slotId].length === 0)) {
+          replacements[slotId] = defList.map((item) => ({ ...item }));
+        }
       }
 
-      const prevSets = cloneSets(state);
-      const toastMsg = applyToggleToSets(state, action, id);
+      return {
+        ...basePayload,
+        vetoedBy,
+        replacements,
+        tasteNotes: Array.isArray(txData.tasteNotes) ? txData.tasteNotes : [...DEFAULT_TASTE_NOTES]
+      };
+    }
+
+    function commitSharedMutation(mutatorFn, opts = {}) {
+      const { allowLegacyFallback = false } = opts;
+      const prevData = cloneSharedData(state);
+      mutatorFn(state);
       saveLocalCache();
       updateProgress();
       renderGrid();
       updateModalButtons();
-      showToast(toastMsg);
+      if (elVetoedModal.classList.contains("open")) renderVetoedModal();
+      if (elNotesModal.classList.contains("open")) renderNotesModal();
 
       pendingWrites += 1;
       updateSyncStatus();
 
-      writeQueue = writeQueue.then(async () => {
+      const runPromise = writeQueue.then(async () => {
         try {
-          let committedSets = null;
-          await runTransaction(db, async (tx) => {
-            const snap = await tx.get(sharedDocRef);
-            const txSets = snap.exists() ? normalizeSets(snap.data()) : cloneSets(prevSets);
-            applyToggleToSets(txSets, action, id);
-            tx.set(sharedDocRef, {
-              watched: Array.from(txSets.watched),
-              saved: Array.from(txSets.saved),
-              vetoed: Array.from(txSets.vetoed),
-              updatedAt: serverTimestamp()
+          let committed = null;
+          try {
+            await runTransaction(db, async (tx) => {
+              const snap = await tx.get(sharedDocRef);
+              const txData = snap.exists() ? normalizeSharedData(snap.data()) : cloneSharedData(prevData);
+              mutatorFn(txData);
+              tx.set(sharedDocRef, buildFirestorePayload(txData, true));
+              committed = txData;
             });
-            committedSets = txSets;
-          });
-          if (committedSets) {
-            lastServerSets = cloneSets(committedSets);
+          } catch (err) {
+            if (err && err.code === "permission-denied" && allowLegacyFallback) {
+              await runTransaction(db, async (tx) => {
+                const snap = await tx.get(sharedDocRef);
+                const txData = snap.exists() ? normalizeSharedData(snap.data()) : cloneSharedData(prevData);
+                mutatorFn(txData);
+                tx.set(sharedDocRef, buildFirestorePayload(txData, false));
+                committed = txData;
+              });
+              if (!warnedLegacyRules) {
+                warnedLegacyRules = true;
+                showToast("Saved basic change — update Firestore rules (firestore.rules) to sync veto authors & AI picks", { duration: 5500 });
+              }
+            } else {
+              throw err;
+            }
+          }
+          if (committed) {
+            lastServerData = cloneSharedData(committed);
             syncMode = "synced";
           }
+          return true;
         } catch (err) {
-          const fallback = lastServerSets || prevSets;
-          applySetsToState(fallback);
+          const fallback = lastServerData || prevData;
+          applySharedDataToState(fallback);
           if (err && err.code === "permission-denied") {
-            showToast("Couldn't save — check Google account & Firestore rules", { duration: 4200 });
+            showToast("Publish updated firestore.rules in Firebase Console to save veto authors, notes & AI picks", { duration: 5200 });
           } else {
             showToast("Couldn't save to cloud — check your connection", { duration: 3500 });
           }
+          return false;
         } finally {
           pendingWrites = Math.max(0, pendingWrites - 1);
-          if (pendingWrites === 0 && lastServerSets) {
-            applySetsToState(lastServerSets);
+          if (pendingWrites === 0 && lastServerData) {
+            applySharedDataToState(lastServerData);
           }
           updateSyncStatus();
         }
       });
+
+      writeQueue = runPromise.catch(() => {});
+      return runPromise;
+    }
+
+    // Poster lookup for live Gemini AI recommendations (zero API keys, full CORS)
+    async function fetchWithTimeout(url, ms = 4000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function lookupTvMazePoster(title) {
+      const data = await fetchWithTimeout(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(title)}`, 3500);
+      if (!Array.isArray(data) || data.length === 0) return "";
+      const norm = title.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const best = data.find((entry) => {
+        const n = String((entry.show && entry.show.name) || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        return n === norm;
+      }) || data[0];
+      const img = best && best.show && best.show.image && (best.show.image.medium || best.show.image.original);
+      return sanitizeHttpsUrl(img);
+    }
+
+    async function lookupWikipediaPoster(title, year, type) {
+      const suffix = type === "movie" ? `${year} film` : `TV series`;
+      const query = `${title} ${suffix}`;
+      const search = await fetchWithTimeout(
+        `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*&srlimit=3`,
+        3500
+      );
+      const hits = search && search.query && Array.isArray(search.query.search) ? search.query.search : [];
+      for (const hit of hits) {
+        if (!hit || !hit.title) continue;
+        const summary = await fetchWithTimeout(
+          `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g, "_"))}`,
+          3500
+        );
+        const thumb = summary && summary.thumbnail;
+        if (thumb && thumb.source && (!thumb.width || !thumb.height || thumb.height >= thumb.width * 1.15)) {
+          const safe = sanitizeHttpsUrl(thumb.source);
+          if (safe) return safe;
+        }
+      }
+      return "";
+    }
+
+    async function fetchPosterForTitle(title, year, type) {
+      if (type === "tv" || type === "limited") {
+        const tvPoster = await lookupTvMazePoster(title);
+        if (tvPoster) return tvPoster;
+        return await lookupWikipediaPoster(title, year, type);
+      }
+      const wikiPoster = await lookupWikipediaPoster(title, year, type);
+      if (wikiPoster) return wikiPoster;
+      return await lookupTvMazePoster(title);
+    }
+
+    const AI_REPLACEMENT_SCHEMA = Schema.object({
+      properties: {
+        title: Schema.string({ description: "Exact official movie or TV series title." }),
+        year: Schema.string({ description: "Release year or year range, e.g. '2024' or '2022–Present'." }),
+        sortYear: Schema.integer({ description: "4-digit initial release year as an integer." }),
+        type: Schema.enumString({ enum: ["movie", "tv", "limited"], description: "Match the collection format." }),
+        rating: Schema.string({ description: "US MPAA or TV rating, e.g. PG-13, R, TV-MA, TV-14." }),
+        runtimeShort: Schema.string({ description: "Short runtime like '1h 48m' or '~42m/ep' or '6 eps · ~50m'." }),
+        runtimeFull: Schema.string({ description: "Full runtime like '1h 48m (108 min)' or 'TV Series · ~42 min/ep'." }),
+        runtimeMins: Schema.integer({ description: "Runtime in minutes (per episode for TV/limited, total for movies)." }),
+        tagLabel: Schema.string({ description: "Short label matching the collection (e.g. 'Shakespeare Source', 'Setting', 'Series Hook', 'Modern Gem')." }),
+        tagValue: Schema.string({ description: "Concise thematic hook or setting (3–8 words)." }),
+        mood: Schema.string({ description: "3–6 word evocative mood phrase." }),
+        credits: Schema.string({ description: "'Directed by ... | Starring ...' or 'Created by ... | Starring ...'." }),
+        platform: Schema.enumString({ enum: ALLOWED_PLATFORMS, description: "Must be one of Joe & Lauren's 5 subscribed US platforms." }),
+        platformNote: Schema.string({ description: "Short note such as 'Included Free with Prime' or 'Included Free via Spotify + Hulu'." }),
+        awardTier: Schema.enumString({ enum: ["none", "winner", "nominee"], description: "Major awards status (Oscars, Emmys, Golden Globes, BAFTAs only)." }),
+        awardBadge: Schema.string({ description: "Short award badge if winner/nominee (e.g. 'Oscar Nominee'), or empty string if none." }),
+        awardDetail: Schema.string({ description: "One-sentence award detail if winner/nominee, or empty string if none." }),
+        watchUrl: Schema.string({ description: "Official US watch URL on the chosen platform if verified, or empty string." }),
+        synopsis: Schema.string({ description: "2–3 crisp, spoiler-free sentences describing the premise." }),
+        why: Schema.string({ description: "2–3 warm sentences explaining why Joe & Lauren will enjoy this pick, referencing their Taste Notes when genuinely relevant." }),
+        pairingPreview: Schema.string({ description: "Short summary: 'Wine · Beer · Food'." }),
+        wine: Schema.string({ description: "Specific wine pairing matched to the title's setting and mood." }),
+        beer: Schema.string({ description: "Specific beer pairing matched to the title's setting and mood." }),
+        food: Schema.string({ description: "Specific date-night food pairing matched to the title's setting and mood." })
+      },
+      required: [
+        "title", "year", "sortYear", "type", "rating", "runtimeShort", "runtimeFull", "runtimeMins",
+        "tagLabel", "tagValue", "mood", "credits", "platform", "platformNote",
+        "awardTier", "awardBadge", "awardDetail", "watchUrl",
+        "synopsis", "why", "pairingPreview", "wine", "beer", "food"
+      ]
+    });
+
+    function buildGeminiPrompt(slotId, vetoedItem, vetoedByName) {
+      const base = BASE_BY_ID.get(slotId);
+      const col = COLLECTIONS.find((c) => c.id === base.collection);
+      const allKnown = getAllKnownItems();
+      const allTitles = Array.from(new Set(allKnown.map((i) => `${i.title} (${i.year})`)));
+      const watchedTitles = allKnown.filter((i) => state.watched.has(i.id)).map((i) => i.title);
+      const savedTitles = allKnown.filter((i) => state.saved.has(i.id)).map((i) => i.title);
+      const vetoedSummaryList = Array.from(state.vetoed).map((id) => {
+        const it = findAnyItemById(id);
+        const m = getVetoMeta(id);
+        const t = (it && it.title) || (m && m.title) || id;
+        const who = (m && m.by) || "Editor";
+        return `${t} (vetoed by ${who})`;
+      });
+      const notes = getEffectiveTasteNotes();
+
+      return [
+        `You are curating a replacement recommendation for Joe & Lauren's private couple's watchlist (current date: December 2026).`,
+        ``,
+        `TASK:`,
+        `${vetoedByName || "Joe/Lauren"} just VETOED "${vetoedItem.title} (${vetoedItem.year})" from "${col ? col.title : base.collectionName}".`,
+        `Recommend ONE brand-new replacement ${base.type === "movie" ? "movie" : (base.type === "tv" ? "TV series (25–55 min episodes)" : "self-contained limited series (6–10 episodes)")} that fits "${col ? col.title : base.collectionName}" (${col ? col.description : ""}).`,
+        ``,
+        `HARD CONSTRAINTS:`,
+        `1. MUST be included FREE with a US subscription on ONLY ONE of these 5 services as of December 2026: Disney+, Hulu, Apple TV+, Peacock, or Prime Video.`,
+        `2. NEVER pick a title that is only on Netflix, HBO Max, Paramount+, Starz, MGM+ add-on, or requires paid rent/buy.`,
+        `3. Prefer permanent originals or long-standing catalog titles on those 5 services so availability is reliable.`,
+        `4. NEVER recommend ANY title already on their list or previously vetoed:`,
+        `   Excluded titles: ${allTitles.join("; ")}`,
+        `5. Match type = "${base.type}" (movie for Collections 1/3/5/6, tv for Collection 2, limited for Collection 4).`,
+        ``,
+        `JOE & LAUREN'S TASTE PROFILE & NOTES (from Tab 2 of their Google Doc):`,
+        ...notes.map((n) => `- ${n}`),
+        `- Watched & enjoyed context: ${watchedTitles.length ? watchedTitles.join(", ") : "Cruella (2021)"}`,
+        `- Saved for date night: ${savedTitles.length ? savedTitles.join(", ") : "None yet"}`,
+        `- Vetoed (avoid similar flaws/tones): ${vetoedSummaryList.join(", ")}`,
+        `- General taste: Inspired by Kenneth Branagh's 1993 Much Ado About Nothing — smart writing, witty banter, charismatic ensembles, stylish British/European charm, and high-craft entertainment. Avoid overly bleak violence, generic YA fluff, or flat self-serious dramas.`,
+        ``,
+        `Write a warm, editorial, spoiler-free recommendation in the exact JSON schema with tailored wine, beer, and food pairings. If you connect to their Taste Notes (like loving The Gentlemen or passing on War), weave it in naturally in the "why" field.`
+      ].join("\n");
+    }
+
+    function formatAIError(err) {
+      const msg = String((err && err.message) || err || "");
+      const code = String((err && err.code) || "");
+      const lower = `${code} ${msg}`.toLowerCase();
+      if (lower.includes("app-check") || lower.includes("appcheck") || lower.includes("403") || lower.includes("attestation")) {
+        return "Firebase AI Logic blocked by App Check (403). Add your reCAPTCHA site key to APP_CHECK_CONFIG in index.html or check Security → App Check → APIs → Firebase AI Logic in Firebase Console.";
+      }
+      if (lower.includes("api has not been used") || lower.includes("not enabled") || lower.includes("firebasevertexai") || lower.includes("ai-logic") || lower.includes("404")) {
+        return "Firebase AI Logic isn't enabled yet for project watchlist-414c9. Open Firebase Console → AI Logic → Get started → Gemini Developer API, then click Retry.";
+      }
+      if (lower.includes("quota") || lower.includes("429") || lower.includes("resource-exhausted")) {
+        return "Gemini free-tier rate limit reached — wait a moment and click Retry.";
+      }
+      return `Gemini couldn't generate a replacement yet (${msg.slice(0, 140) || "check Firebase AI Logic setup"}). Click Retry to try again.`;
+    }
+
+    async function callGeminiForReplacement(prompt, slotId, vetoedItem) {
+      if (useMockAI) {
+        await new Promise((r) => setTimeout(r, 350));
+        const base = BASE_BY_ID.get(slotId);
+        return {
+          parsed: {
+            title: base.type === "tv" ? "The Outlaws" : "See How They Run",
+            year: base.type === "tv" ? "2021–2024" : "2022",
+            sortYear: base.type === "tv" ? 2021 : 2022,
+            type: base.type,
+            rating: base.type === "tv" ? "TV-MA" : "PG-13",
+            runtimeShort: base.type === "tv" ? "~50m/ep" : "1h 38m",
+            runtimeFull: base.type === "tv" ? "TV Series · ~50 min/ep" : "1h 38m (98 min)",
+            runtimeMins: base.type === "tv" ? 50 : 98,
+            tagLabel: base.tagLabel,
+            tagValue: base.type === "tv" ? "Witty Bristol Crime-Comedy Ensemble" : "1950s London West End Whodunit",
+            mood: "Sharp, playful British caper",
+            credits: base.type === "tv"
+              ? "Created by Stephen Merchant & Elgin James | Starring Stephen Merchant, Christopher Walken, Rhianne Barreto, Eleanor Tomlinson"
+              : "Directed by Tom George | Starring Sam Rockwell, Saoirse Ronan, Adrien Brody, Ruth Wilson, David Oyelowo",
+            platform: base.type === "tv" ? "Prime Video" : "Hulu",
+            platformNote: base.type === "tv" ? "Included Free with Prime" : "Included Free via Spotify + Hulu",
+            awardTier: "nominee",
+            awardBadge: "BAFTA Nominee",
+            awardDetail: "BAFTA Nominee for Outstanding British Film.",
+            watchUrl: base.type === "tv"
+              ? "https://www.primevideo.com/search/ref=atv_nb_sr?phrase=The%20Outlaws"
+              : "https://www.hulu.com/movie/see-how-they-run-e2f27572-cea3-4f9a-858b-6d94bb9b5351",
+            synopsis: "A razor-sharp British ensemble mystery-comedy bursting with dry humor, eccentric characters, and lively twists.",
+            why: "Inspired by your Taste Notes loving the witty British caper charm of The Gentlemen — bright, brisk, and zero self-serious legal-drama lag like War.",
+            pairingPreview: "Chablis · London Bitter · Smoked salmon blinis & cheddar scones",
+            wine: "A crisp, mineral Chablis or English Sparkling Wine that matches the sparkling British repartee.",
+            beer: "A classic London Bitter or malty English Pale Ale.",
+            food: "West End theater-night spread: warm aged cheddar scones, smoked salmon blinis, and caramelized onion tartlets."
+          },
+          groundingSources: [{ title: "Hulu Watch Page", url: "https://www.hulu.com/" }],
+          searchQueries: ["See How They Run streaming Hulu US 2026"]
+        };
+      }
+
+      const attempts = [
+        { model: AI_PRIMARY_MODEL, useSearch: true },
+        { model: AI_PRIMARY_MODEL, useSearch: false },
+        { model: AI_FALLBACK_MODEL, useSearch: false }
+      ];
+
+      let lastErr = null;
+      for (const attempt of attempts) {
+        try {
+          const modelParams = {
+            model: attempt.model,
+            generationConfig: {
+              temperature: 0.75,
+              maxOutputTokens: 2048,
+              responseMimeType: "application/json",
+              responseSchema: AI_REPLACEMENT_SCHEMA
+            },
+            ...(attempt.useSearch ? { tools: [{ googleSearch: {} }] } : {})
+          };
+          const model = getGenerativeModel(ai, modelParams);
+          const result = await model.generateContent(prompt);
+          const response = result.response;
+          const rawText = typeof response.text === "function" ? response.text() : "";
+          const cleanedJson = rawText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+          const parsed = JSON.parse(cleanedJson);
+
+          const candidate = response.candidates && response.candidates[0];
+          const gm = candidate && candidate.groundingMetadata;
+          const groundingSources = Array.isArray(gm && gm.groundingChunks)
+            ? gm.groundingChunks
+                .map((ch) => ch && ch.web && { title: ch.web.title || "", url: ch.web.uri || "" })
+                .filter((s) => s && sanitizeHttpsUrl(s.url))
+                .slice(0, 3)
+            : [];
+          const searchQueries = Array.isArray(gm && gm.webSearchQueries)
+            ? gm.webSearchQueries.filter((q) => typeof q === "string" && q.trim()).slice(0, 3)
+            : [];
+
+          return { parsed, groundingSources, searchQueries };
+        } catch (err) {
+          lastErr = err;
+          const lower = String((err && err.message) || err || "").toLowerCase();
+          // Don't waste retries on hard auth/App Check/quota/disabled API errors
+          if (
+            lower.includes("403") ||
+            lower.includes("app-check") ||
+            lower.includes("appcheck") ||
+            lower.includes("api has not been used") ||
+            lower.includes("quota") ||
+            lower.includes("429")
+          ) {
+            throw err;
+          }
+        }
+      }
+      throw lastErr || new Error("No Gemini model responded");
+    }
+
+    async function generateReplacementForSlot(slotId, vetoedItem, vetoedByName) {
+      if (!BASE_SLOT_IDS.has(slotId)) return;
+      if (pendingReplacements.get(slotId)?.status === "loading") return;
+
+      pendingReplacements.set(slotId, {
+        status: "loading",
+        error: null,
+        vetoedItem,
+        vetoedBy: vetoedByName
+      });
+      renderGrid();
+
+      try {
+        const prompt = buildGeminiPrompt(slotId, vetoedItem, vetoedByName);
+        const { parsed, groundingSources, searchQueries } = await callGeminiForReplacement(prompt, slotId, vetoedItem);
+
+        const existingTitles = new Set(getAllKnownItems().map((i) => i.title.toLowerCase().trim()));
+        if (!parsed || !parsed.title || existingTitles.has(parsed.title.toLowerCase().trim())) {
+          throw new Error("Gemini suggested a title already on the watchlist — click Retry for another pick.");
+        }
+
+        const existingChain = getSlotChain(slotId);
+        const nextNum = existingChain.length;
+        const newId = `${slotId}-r${nextNum}-${Date.now().toString(36).slice(-3)}`;
+
+        const poster = await fetchPosterForTitle(parsed.title, parsed.year, parsed.type);
+        const awards = parsed.awardTier === "winner" || parsed.awardTier === "nominee"
+          ? { tier: parsed.awardTier, badge: parsed.awardBadge || "Major Award", detail: parsed.awardDetail || parsed.awardBadge || "" }
+          : null;
+
+        const newItem = sanitizeReplacementItem({
+          id: newId,
+          slotId,
+          title: parsed.title,
+          year: parsed.year,
+          sortYear: parsed.sortYear,
+          type: parsed.type,
+          rating: parsed.rating,
+          runtimeShort: parsed.runtimeShort,
+          runtimeFull: parsed.runtimeFull,
+          runtimeMins: parsed.runtimeMins,
+          tagLabel: parsed.tagLabel,
+          tagValue: parsed.tagValue,
+          mood: parsed.mood,
+          credits: parsed.credits,
+          platform: parsed.platform,
+          platformNote: parsed.platformNote,
+          awards,
+          url: parsed.watchUrl,
+          poster,
+          synopsis: parsed.synopsis,
+          why: parsed.why,
+          pairingPreview: parsed.pairingPreview,
+          wine: parsed.wine,
+          beer: parsed.beer,
+          food: parsed.food,
+          replacesId: vetoedItem.id,
+          replacesTitle: vetoedItem.title,
+          generatedBy: "gemini",
+          generatedAt: new Date().toISOString(),
+          groundingSources,
+          searchQueries
+        }, slotId);
+
+        if (!newItem) {
+          throw new Error("Gemini returned an incomplete recommendation.");
+        }
+
+        pendingReplacements.delete(slotId);
+
+        const saved = await commitSharedMutation((data) => {
+          const list = Array.isArray(data.replacements[slotId]) ? [...data.replacements[slotId]] : [];
+          // Keep any seeded default replacement before appending if slot was previously seeded
+          if (list.length === 0 && DEFAULT_REPLACEMENTS[slotId] && data.vetoed.has(slotId)) {
+            for (const defItem of DEFAULT_REPLACEMENTS[slotId]) {
+              list.push({ ...defItem });
+            }
+          }
+          list.push(newItem);
+          data.replacements[slotId] = list.slice(-10);
+        });
+
+        if (saved) {
+          showToast(`Replaced "${vetoedItem.title}" with "${newItem.title}" (${newItem.platform})`, {
+            actionLabel: "View",
+            onAction: () => openModal(newItem.id),
+            duration: 5000
+          });
+        }
+      } catch (err) {
+        pendingReplacements.set(slotId, {
+          status: "error",
+          error: formatAIError(err),
+          vetoedItem,
+          vetoedBy: vetoedByName
+        });
+        renderGrid();
+        showToast("Gemini replacement needs attention — see the card to retry", { duration: 4200 });
+      }
     }
 
     function toggleWatched(id) {
-      mutateSharedList("watch", id);
+      if (!requireEditorAccess()) return;
+      let msg = "";
+      commitSharedMutation((data) => {
+        if (data.watched.has(id)) {
+          data.watched.delete(id);
+          msg = "Removed from watched";
+        } else {
+          data.watched.add(id);
+          data.vetoed.delete(id);
+          delete data.vetoedBy[id];
+          msg = "Marked as watched";
+        }
+      }, { allowLegacyFallback: true });
+      if (msg) showToast(msg);
     }
 
     function toggleSaved(id) {
-      mutateSharedList("save", id);
+      if (!requireEditorAccess()) return;
+      let msg = "";
+      commitSharedMutation((data) => {
+        if (data.saved.has(id)) {
+          data.saved.delete(id);
+          msg = "Removed from saved list";
+        } else {
+          data.saved.add(id);
+          data.vetoed.delete(id);
+          delete data.vetoedBy[id];
+          msg = "Saved for an upcoming date night";
+        }
+      }, { allowLegacyFallback: true });
+      if (msg) showToast(msg);
     }
 
-    function toggleVetoed(id) {
-      mutateSharedList("veto", id);
+    function undoVeto(id) {
+      if (!requireEditorAccess()) return;
+      const item = findAnyItemById(id);
+      const slotId = getSlotIdForItem(id);
+      if (slotId) pendingReplacements.delete(slotId);
+
+      commitSharedMutation((data) => {
+        data.vetoed.delete(id);
+        delete data.vetoedBy[id];
+      }, { allowLegacyFallback: true });
+
+      showToast(item ? `Restored "${item.title}" to the watchlist` : "Restored vetoed pick");
+    }
+
+    async function toggleVetoed(id) {
+      if (!requireEditorAccess()) return;
+      if (state.vetoed.has(id)) {
+        undoVeto(id);
+        return;
+      }
+
+      const item = findAnyItemById(id);
+      const slotId = getSlotIdForItem(id);
+      if (!item || !slotId) return;
+
+      const editorName = getCurrentEditorName();
+      const nowIso = new Date().toISOString();
+
+      if (state.activeModalId === id) {
+        closeModal();
+      }
+
+      const commitPromise = commitSharedMutation((data) => {
+        data.vetoed.add(id);
+        data.saved.delete(id);
+        data.watched.delete(id);
+        data.vetoedBy[id] = {
+          by: editorName,
+          at: nowIso,
+          title: item.title,
+          year: item.year,
+          collection: item.collection
+        };
+      }, { allowLegacyFallback: true });
+
+      // Check if an unvetoed replacement already exists in this slot; otherwise ask Gemini live
+      const chain = getSlotChain(slotId);
+      const hasUnvetoedReplacement = chain.some((candidate) => !state.vetoed.has(candidate.id));
+      if (hasUnvetoedReplacement) {
+        const nextPick = chain.find((candidate) => !state.vetoed.has(candidate.id));
+        showToast(`Vetoed "${item.title}" (${editorName}) — showing "${nextPick.title}"`, { duration: 3600 });
+        return;
+      }
+
+      showToast(`Vetoed "${item.title}" (${editorName}) — asking Gemini for a replacement…`, { duration: 3200 });
+      await commitPromise;
+      if (state.vetoed.has(id)) {
+        generateReplacementForSlot(slotId, item, editorName);
+      }
+    }
+
+    function addTasteNote(rawText) {
+      if (!requireEditorAccess()) return false;
+      const cleaned = String(rawText || "").trim().slice(0, 400);
+      if (!cleaned) return false;
+      commitSharedMutation((data) => {
+        const current = Array.isArray(data.tasteNotes) ? [...data.tasteNotes] : [...DEFAULT_TASTE_NOTES];
+        current.push(cleaned);
+        data.tasteNotes = current.slice(-50);
+      });
+      showToast("Saved Taste Note for Gemini recommendations");
+      return true;
+    }
+
+    function deleteTasteNote(idx) {
+      if (!requireEditorAccess()) return;
+      commitSharedMutation((data) => {
+        const current = Array.isArray(data.tasteNotes) ? [...data.tasteNotes] : [...DEFAULT_TASTE_NOTES];
+        if (idx >= 0 && idx < current.length) {
+          current.splice(idx, 1);
+        }
+        data.tasteNotes = current;
+      });
+      showToast("Removed Taste Note");
     }
 
     function renderAll() {
@@ -3585,12 +5252,42 @@
     }
 
     elInfoBtn.addEventListener("click", () => {
-      const next = !elInfoPanel.classList.contains("open");
-      setInfoPanelOpen(next);
+      setInfoPanelOpen(!elInfoPanel.classList.contains("open"));
     });
 
-    elInfoClose.addEventListener("click", () => {
-      setInfoPanelOpen(false);
+    elInfoClose.addEventListener("click", () => setInfoPanelOpen(false));
+
+    elVetoedLogBtn.addEventListener("click", openVetoedModal);
+    elVetoedModalClose.addEventListener("click", closeVetoedModal);
+    elVetoedModal.addEventListener("click", (e) => {
+      if (e.target === elVetoedModal) closeVetoedModal();
+    });
+    elVetoLogList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const { action, id } = btn.dataset;
+      if (action === "undo-veto") undoVeto(id);
+      if (action === "open-from-log") {
+        closeVetoedModal();
+        openModal(id);
+      }
+    });
+
+    elNotesBtn.addEventListener("click", openNotesModal);
+    elNotesModalClose.addEventListener("click", closeNotesModal);
+    elNotesModal.addEventListener("click", (e) => {
+      if (e.target === elNotesModal) closeNotesModal();
+    });
+    elNotesList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action='delete-note']");
+      if (!btn) return;
+      deleteTasteNote(Number(btn.dataset.index));
+    });
+    elNoteForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (addTasteNote(elNoteInput.value)) {
+        elNoteInput.value = "";
+      }
     });
 
     elCollectionsPanel.addEventListener("click", (e) => {
@@ -3603,11 +5300,20 @@
     elGrid.addEventListener("click", (e) => {
       const target = e.target.closest("[data-action]");
       if (!target) return;
-      const { action, id } = target.dataset;
+      const { action, id, slotId } = target.dataset;
       if (action === "open") openModal(id);
       if (action === "watch") toggleWatched(id);
       if (action === "save") toggleSaved(id);
       if (action === "veto") toggleVetoed(id);
+      if (action === "undo-veto") undoVeto(id);
+      if (action === "retry-ai") {
+        if (!requireEditorAccess()) return;
+        const vetoedItem = findAnyItemById(id) || BASE_BY_ID.get(slotId);
+        const meta = getVetoMeta(id);
+        if (vetoedItem && slotId) {
+          generateReplacementForSlot(slotId, vetoedItem, (meta && meta.by) || getCurrentEditorName());
+        }
+      }
     });
 
     elGrid.addEventListener("error", (e) => replaceBrokenPoster(e.target), true);
@@ -3646,11 +5352,6 @@
       renderGrid();
     });
 
-    elToggleHideVetoed.addEventListener("change", (e) => {
-      state.hideVetoed = e.target.checked;
-      renderGrid();
-    });
-
     elToggleSaved.addEventListener("change", (e) => {
       state.savedOnly = e.target.checked;
       renderGrid();
@@ -3669,7 +5370,6 @@
       state.sort = "collection";
       state.search = "";
       state.hideWatched = false;
-      state.hideVetoed = false;
       state.savedOnly = false;
       elSearch.value = "";
       elPlatform.value = "all";
@@ -3677,15 +5377,14 @@
       elAward.value = "all";
       elSort.value = "collection";
       elToggleUnwatched.checked = false;
-      elToggleHideVetoed.checked = false;
       elToggleSaved.checked = false;
       renderAll();
     });
 
     document.getElementById("btn-surprise").addEventListener("click", () => {
-      const filtered = getFilteredItems().filter((i) => !state.vetoed.has(i.id));
+      const filtered = getFilteredItems();
       const unwatchedFiltered = filtered.filter((i) => !state.watched.has(i.id));
-      const allActive = WATCHLIST.filter((i) => !state.vetoed.has(i.id));
+      const allActive = getActiveItems();
       const allUnwatchedActive = allActive.filter((i) => !state.watched.has(i.id));
       const pool =
         unwatchedFiltered.length > 0 ? unwatchedFiltered :
@@ -3693,7 +5392,7 @@
         allUnwatchedActive.length > 0 ? allUnwatchedActive :
         allActive;
       if (pool.length === 0) {
-        showToast("All titles are vetoed — remove a veto to get a pick");
+        showToast("No active picks available right now");
         return;
       }
       const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -3718,7 +5417,7 @@
     });
 
     elModalCopyPlan.addEventListener("click", async () => {
-      const item = WATCHLIST.find((i) => i.id === state.activeModalId);
+      const item = findAnyItemById(state.activeModalId);
       if (!item) return;
       const planText = [
         `Tonight's Pick: ${item.title} (${item.year})`,
@@ -3741,6 +5440,17 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      const activeTag = document.activeElement && document.activeElement.tagName;
+      const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT";
+
+      if (elNotesModal.classList.contains("open")) {
+        if (e.key === "Escape") closeNotesModal();
+        return;
+      }
+      if (elVetoedModal.classList.contains("open")) {
+        if (e.key === "Escape") closeVetoedModal();
+        return;
+      }
       if (state.activeModalId) {
         if (e.key === "Escape") closeModal();
         if (e.key === "ArrowLeft") stepModal(-1);
@@ -3751,7 +5461,7 @@
         setInfoPanelOpen(false);
         return;
       }
-      if (e.key === "/" && document.activeElement !== elSearch) {
+      if (e.key === "/" && !isTyping) {
         e.preventDefault();
         elSearch.focus();
       }
@@ -3781,6 +5491,7 @@
         authState.justSignedIn = false;
         updateAuthUI();
         updateSyncStatus();
+        if (elNotesModal.classList.contains("open")) renderNotesModal();
         return;
       }
 
@@ -3798,15 +5509,13 @@
         if (auth.currentUser && auth.currentUser.uid === user.uid) {
           authState.canEdit = true;
           if (authState.justSignedIn) {
-            const firstName = (user.displayName || "").trim().split(/\s+/)[0];
-            showToast(firstName ? `Signed in as ${firstName} — editing enabled` : "Signed in — editing enabled");
+            showToast(`Signed in as ${getCurrentEditorName()} — editing enabled`);
           }
         }
       } catch (err) {
         if (auth.currentUser && auth.currentUser.uid === user.uid) {
           authState.canEdit = false;
           if (err && err.code === "permission-denied") {
-            // Distinguish missing rules vs non-allowlisted Google account
             let rulesMissing = syncMode === "rules-needed";
             if (!rulesMissing) {
               try {
@@ -3841,6 +5550,7 @@
           authState.justSignedIn = false;
           updateAuthUI();
           updateSyncStatus();
+          if (elNotesModal.classList.contains("open")) renderNotesModal();
         }
       }
     });
@@ -3850,13 +5560,13 @@
       (snap) => {
         syncMode = "synced";
         if (snap.exists()) {
-          const sets = normalizeSets(snap.data());
-          lastServerSets = cloneSets(sets);
+          const data = normalizeSharedData(snap.data());
+          lastServerData = cloneSharedData(data);
           if (pendingWrites === 0) {
-            applySetsToState(sets);
+            applySharedDataToState(data);
           }
         } else {
-          lastServerSets = null;
+          lastServerData = null;
         }
         updateSyncStatus();
       },

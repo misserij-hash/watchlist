@@ -1,0 +1,148 @@
+rules_version = '2';
+
+// =============================================================================
+// Assumed Data Model — Joe & Lauren's Watchlist (Firebase project: watchlist-414c9)
+// =============================================================================
+//
+// Document: /access/editor
+//   Purpose: Server-side editor authorization probe checked via `getDoc` after
+//            Google Sign-In. Does not need to exist in Firestore; an allowed
+//            `get` returns an empty snapshot and unlocks editing in the UI.
+//   Access:  `get` only for verified allowlisted editors; `list` and `write`
+//            are unconditionally denied.
+//
+// Document: /watchlist/shared
+//   Purpose: Single shared state document for the watchlist app.
+//   Access:  Public `get` so visitors and unsigned-in sessions can view the
+//            watchlist; `create` and `update` restricted to verified allowlisted
+//            editors with strict schema validation; `list` and `delete` denied.
+//   PII Invariant: Because this document is publicly readable (`allow get: if true`),
+//            NEVER store raw email addresses, UIDs, or other PII in any field.
+//            `vetoedBy` entries must store only first name (`"Joe"` or `"Lauren"`)
+//            alongside non-sensitive pick metadata (`at`, `title`, `year`, `collection`).
+//   Allowed Fields (7 total — extraneous top-level keys are rejected):
+//     - watched:      list (required, max 150 items) - IDs of watched titles
+//     - saved:        list (required, max 150 items) - IDs of saved titles
+//     - vetoed:       list (required, max 150 items) - IDs of vetoed titles
+//     - updatedAt:    timestamp (required, must equal `request.time` / serverTimestamp())
+//     - vetoedBy:     map (optional, max 150 entries) - Non-PII veto metadata keyed by item ID
+//                     (e.g., `{ by: "Joe" | "Lauren", at, title, year, collection }`)
+//     - replacements: map (optional, max 30 entries) - Keyed by the 30 base slot IDs
+//                     (`c1-1`..`c6-5`), values are lists of replacement item objects
+//     - tasteNotes:   list (optional, max 50 items) - Curated preference / taste notes
+//
+// All other documents, collections, and subcollections are denied by default.
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Helper Functions
+    // -------------------------------------------------------------------------
+
+    // Check if the request comes from an authenticated Firebase Auth user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user is a verified, allowlisted editor
+    function isEditor() {
+      return isAuthenticated()
+        && 'email_verified' in request.auth.token
+        && request.auth.token.email_verified == true
+        && 'email' in request.auth.token
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() in [
+          'misserij@gmail.com',
+          'lauren.misseri@gmail.com'
+        ];
+    }
+
+    // Ensure document contains only explicitly permitted top-level keys
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Ensure document contains all required top-level keys
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate a required list field and enforce a maximum length
+    function isValidList(val, maxSize) {
+      return val is list && val.size() <= maxSize;
+    }
+
+    // Validate an optional list field (if present, must be a list within maxSize)
+    function isValidOptionalList(data, field, maxSize) {
+      return !(field in data) || isValidList(data[field], maxSize);
+    }
+
+    // Validate an optional map field (if present, must be a map within maxSize)
+    function isValidOptionalMap(data, field, maxSize) {
+      return !(field in data) || (data[field] is map && data[field].size() <= maxSize);
+    }
+
+    // Validate that a timestamp was set via serverTimestamp() (equals request.time)
+    function isServerTimestamp(val) {
+      return val is timestamp && val == request.time;
+    }
+
+    // -------------------------------------------------------------------------
+    // Domain Validators (invoked on both create and update)
+    // -------------------------------------------------------------------------
+
+    function isValidWatchlistDoc(data) {
+      return hasOnlyAllowedFields(data, [
+          'watched',
+          'saved',
+          'vetoed',
+          'vetoedBy',
+          'replacements',
+          'tasteNotes',
+          'updatedAt'
+        ])
+        && hasRequiredFields(data, [
+          'watched',
+          'saved',
+          'vetoed',
+          'updatedAt'
+        ])
+        && isValidList(data.watched, 150)
+        && isValidList(data.saved, 150)
+        && isValidList(data.vetoed, 150)
+        && isServerTimestamp(data.updatedAt)
+        && isValidOptionalMap(data, 'vetoedBy', 150)
+        && isValidOptionalMap(data, 'replacements', 30)
+        && isValidOptionalList(data, 'tasteNotes', 50);
+    }
+
+    // -------------------------------------------------------------------------
+    // Document Rules
+    // -------------------------------------------------------------------------
+
+    // Editor authorization probe used by the frontend (`getDoc(doc(db, "access", "editor"))`)
+    match /access/editor {
+      allow get: if isEditor();
+      allow list, write: if false;
+    }
+
+    // Shared watchlist state document (public read; editor-only validated writes)
+    match /watchlist/shared {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isEditor() && isValidWatchlistDoc(request.resource.data);
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Default Deny (Catch-All)
+    // -------------------------------------------------------------------------
+
+    // Deny all reads and writes to every other document, collection, or subcollection
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
