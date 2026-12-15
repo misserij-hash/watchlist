@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Joe &amp; Lauren's Watchlist — Curated Movies &amp; TV</title>
   <meta name="description" content="Interactive movie and TV watchlist for Joe and Lauren with 30 verified free-with-subscription picks across 6 collections, runtime filters, spoiler-free notes, and themed wine, beer, and food pairings." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235F4B32'/%3E%3Cpath d='M16 6l2.4 7.4H26l-6.2 4.5 2.4 7.4L16 20.8 9.8 25.3l2.4-7.4L6 13.4h7.6z' fill='%23FFF8E1'/%3E%3C/svg%3E" />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235F4B32'/%3E%3Cpath d='M16 6l2.4 7.4H26l-6.2 4.5 2.4 7.4L16 20.8 9.8 25.3l2.4-7.4L6 13.4h7.6z' fill='%23FFF8E1'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -540,12 +540,17 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 10px 18px;
       padding: 14px 18px;
       border-radius: 10px;
       background-color: #FFFFFF;
       border: 1px solid #E3DDD3;
       margin-bottom: 18px;
+    }
+
+    .collection-banner > div {
+      flex: 1 1 320px;
+      min-width: 0;
     }
 
     .banner-title {
@@ -1926,6 +1931,18 @@
       }
     }
 
+    @media (max-width: 520px) {
+      .meta-col-sep {
+        display: none;
+      }
+      .meta-col-label {
+        flex-basis: 100%;
+        font-size: 11px;
+        line-height: 1.25;
+        opacity: 0.85;
+      }
+    }
+
     @media (max-width: 400px) {
       .card-poster-btn {
         width: 68px;
@@ -1933,6 +1950,745 @@
       .modal-poster-wrap {
         width: 84px;
       }
+    }
+
+    /* Mode Switcher (Parents / Kid Mode) */
+    .header-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-bottom: 4px;
+    }
+
+    .header-title-row .site-title {
+      margin: 0;
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background-color: #EFE9DF;
+      border: 1px solid #DDD4C7;
+      gap: 2px;
+      flex-shrink: 0;
+      transition: background 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+    }
+
+    .mode-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #65594B;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+    }
+
+    .mode-toggle-btn:hover {
+      color: #3E2F1C;
+    }
+
+    .mode-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    .mode-toggle-btn:focus-visible {
+      outline: 2px solid #7A2E3A;
+      outline-offset: 2px;
+    }
+
+    .mode-toggle-btn[data-mode="adult"].active {
+      background-color: #5F4B32;
+      color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(62, 47, 28, 0.22);
+    }
+
+    .mode-toggle-btn[data-mode="kids"]:not(.active) {
+      color: #7A3E78;
+    }
+
+    .mode-toggle-btn[data-mode="kids"]:not(.active):hover {
+      background-color: rgba(247, 214, 236, 0.55);
+      color: #6B2D6E;
+    }
+
+    .mode-toggle-btn[data-mode="kids"].active {
+      background: linear-gradient(135deg, #C84B8D 0%, #7E48A8 100%);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(155, 62, 138, 0.3);
+    }
+
+    .mode-toggle-btn svg {
+      flex-shrink: 0;
+    }
+
+    .adult-only-el[hidden] {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       Kid Mode Theme — Pastel Pink, Purple & Mint Green (Princesses, Unicorns & Rainbows)
+       Preserves exact layout geometry while transforming palette & storybook tone
+       ========================================================================= */
+    body {
+      transition: background-color 260ms ease, color 220ms ease;
+    }
+
+    body.kid-mode {
+      background-color: #FCF7FE;
+      background-image:
+        radial-gradient(ellipse 85% 320px at 10% 0%, rgba(248, 198, 228, 0.42), transparent 62%),
+        radial-gradient(ellipse 75% 300px at 52% 0%, rgba(220, 198, 249, 0.36), transparent 60%),
+        radial-gradient(ellipse 85% 320px at 92% 0%, rgba(186, 238, 212, 0.40), transparent 62%);
+      background-repeat: no-repeat;
+      color: #2B2038;
+    }
+
+    body.kid-mode::before {
+      content: "";
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      z-index: 1200;
+      background: linear-gradient(
+        90deg,
+        #F39DC9 0%,
+        #D6A8F6 26%,
+        #9BE2C3 52%,
+        #F8DA92 76%,
+        #F39DC9 100%
+      );
+      pointer-events: none;
+    }
+
+    body.kid-mode .font-editorial {
+      font-family: "Quicksand", "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    body.kid-mode .site-header {
+      border-bottom-color: #E7D6F2;
+    }
+
+    body.kid-mode .site-title {
+      color: #5C2F7D;
+    }
+
+    body.kid-mode .site-subtitle {
+      color: #665578;
+    }
+
+    body.kid-mode .site-subtitle em {
+      color: #B63B7E;
+    }
+
+    body.kid-mode .mode-toggle {
+      background: linear-gradient(135deg, #FCEAF4 0%, #F1E7FC 52%, #E5F8EE 100%);
+      border-color: #DFC6EE;
+      box-shadow: 0 2px 8px rgba(126, 72, 168, 0.09);
+    }
+
+    body.kid-mode .mode-toggle-btn:focus-visible {
+      outline-color: #B63B7E;
+    }
+
+    body.kid-mode .mode-toggle-btn[data-mode="adult"]:not(.active) {
+      color: #6A587B;
+    }
+
+    body.kid-mode .mode-toggle-btn[data-mode="adult"]:not(.active):hover {
+      background-color: rgba(255, 255, 255, 0.72);
+      color: #4A2866;
+    }
+
+    /* Buttons */
+    body.kid-mode .btn-claret {
+      background: linear-gradient(135deg, #C84B8D 0%, #A94596 100%);
+      border-color: #B84284;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(184, 66, 132, 0.22);
+    }
+
+    body.kid-mode .btn-claret:hover {
+      background: linear-gradient(135deg, #B53B7D 0%, #923784 100%);
+      border-color: #9E3470;
+    }
+
+    body.kid-mode .btn-walnut {
+      background-color: #6E4296;
+      border-color: #6E4296;
+      color: #FFFFFF;
+    }
+
+    body.kid-mode .btn-walnut:hover {
+      background-color: #5A337D;
+      border-color: #5A337D;
+    }
+
+    body.kid-mode .btn-outline {
+      background-color: #FFFFFF;
+      color: #4F2C6B;
+      border-color: #DFC9EE;
+    }
+
+    body.kid-mode .btn-outline:hover {
+      background-color: #F7EEFC;
+      border-color: #CCAEE4;
+    }
+
+    body.kid-mode .btn-watch-sm {
+      color: #1D6446;
+      background-color: #E7F7EF;
+      border-color: #B6E3CC;
+    }
+
+    body.kid-mode .btn-watch-sm:hover {
+      background-color: #D5F1E3;
+      border-color: #96D6B6;
+    }
+
+    /* Mint-Green Info Icon & Panel */
+    body.kid-mode .btn-info-icon {
+      background-color: #E8F8F0;
+      color: #216648;
+      border-color: #B2E2CA;
+    }
+
+    body.kid-mode .btn-info-icon:hover {
+      background-color: #D7F2E4;
+      border-color: #92D4B3;
+      color: #174E36;
+    }
+
+    body.kid-mode .btn-info-icon[aria-expanded="true"] {
+      background-color: #2A7B57;
+      border-color: #2A7B57;
+      color: #FFFFFF;
+    }
+
+    body.kid-mode .subscriptions-info-panel {
+      background: linear-gradient(135deg, #ECFBF3 0%, #F5F0FE 100%);
+      border-color: #BCE4D0;
+      color: #29413A;
+    }
+
+    body.kid-mode .subscriptions-info-panel strong {
+      color: #206346;
+    }
+
+    body.kid-mode .info-panel-award-key {
+      border-top-color: rgba(110, 66, 150, 0.14);
+    }
+
+    body.kid-mode .info-close-btn {
+      color: #366C55;
+    }
+
+    body.kid-mode .info-close-btn:hover {
+      background-color: rgba(42, 123, 87, 0.12);
+      color: #1A4E37;
+    }
+
+    /* Progress Bar with Pastel Rainbow Fill */
+    body.kid-mode .progress-bar-row {
+      color: #665578;
+    }
+
+    body.kid-mode .progress-count {
+      color: #5C2F7D;
+    }
+
+    body.kid-mode .progress-track {
+      background-color: #EDE0F7;
+    }
+
+    body.kid-mode .progress-fill {
+      background: linear-gradient(90deg, #E267A4 0%, #9E68D9 52%, #47B484 100%);
+    }
+
+    body.kid-mode .progress-sep {
+      color: #CDB7DC;
+    }
+
+    body.kid-mode .toggle-label {
+      color: #665578;
+    }
+
+    body.kid-mode .toggle-label:hover {
+      color: #4D276B;
+    }
+
+    body.kid-mode .toggle-label input {
+      accent-color: #C24689;
+    }
+
+    body.kid-mode .vetoed-pill-btn {
+      border-color: #DFC9EE;
+      color: #5E4B70;
+    }
+
+    body.kid-mode .vetoed-pill-btn:hover {
+      background-color: #F7EEFC;
+      border-color: #CCAEE4;
+      color: #4A2866;
+    }
+
+    body.kid-mode .vetoed-pill-btn.has-vetoes {
+      background-color: #FCECF4;
+      border-color: #EDBDD8;
+      color: #AD3574;
+    }
+
+    body.kid-mode .vetoed-pill-btn.has-vetoes:hover {
+      background-color: #F9DFEC;
+      border-color: #E2A2C6;
+    }
+
+    /* Collections Switcher (Pastel Pink, Lavender, Mint-Green Accents) */
+    body.kid-mode .collections-heading {
+      color: #795C91;
+    }
+
+    body.kid-mode .tab-all-btn {
+      color: #532E72;
+      border-color: #DFC9EE;
+    }
+
+    body.kid-mode .tab-all-btn:hover {
+      background-color: #F7EEFC;
+      border-color: #C8A9E2;
+    }
+
+    body.kid-mode .tab-all-btn.active {
+      background: linear-gradient(135deg, #6E4296 0%, #98469D 100%);
+      border-color: #6E4296;
+      color: #FFFFFF;
+    }
+
+    body.kid-mode .category-btn {
+      background-color: #FFFFFF;
+      color: #462661;
+      border-color: #E6D4F2;
+      box-shadow: 0 1px 3px rgba(92, 47, 125, 0.04);
+    }
+
+    body.kid-mode .category-btn:hover {
+      background-color: #FBF4FE;
+      border-color: #D4B2EC;
+    }
+
+    body.kid-mode .category-btn.active {
+      background: linear-gradient(135deg, #6E4296 0%, #9F4495 100%);
+      border-color: #6E4296;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(110, 66, 150, 0.24);
+    }
+
+    body.kid-mode .category-num {
+      background-color: #F2E7FC;
+      color: #673891;
+    }
+
+    body.kid-mode .category-btn:nth-child(3n+1):not(.active) .category-num {
+      background-color: #FCE6F2;
+      color: #AE3576;
+    }
+
+    body.kid-mode .category-btn:nth-child(3n+2):not(.active) .category-num {
+      background-color: #EFE6FC;
+      color: #663891;
+    }
+
+    body.kid-mode .category-btn:nth-child(3n+3):not(.active) .category-num {
+      background-color: #E2F6EC;
+      color: #1F6849;
+    }
+
+    body.kid-mode .category-btn.active .category-num {
+      background-color: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    body.kid-mode .category-meta {
+      color: #756288;
+    }
+
+    body.kid-mode .category-btn.active .category-meta {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Search & Filter Controls */
+    body.kid-mode .search-icon {
+      color: #886FA0;
+    }
+
+    body.kid-mode .search-input,
+    body.kid-mode .select-control,
+    body.kid-mode .mobile-filter-toggle {
+      border-color: #DFC9EE;
+      color: #462661;
+    }
+
+    body.kid-mode .search-input::placeholder {
+      color: #937FA6;
+    }
+
+    body.kid-mode .search-input:focus,
+    body.kid-mode .select-control:focus {
+      border-color: #9B54B8;
+      box-shadow: 0 0 0 2px rgba(155, 84, 184, 0.14);
+    }
+
+    /* Active Collection Banner */
+    body.kid-mode .collection-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF6FE 56%, #F1FBF6 100%);
+      border-color: #E6D5F2;
+    }
+
+    body.kid-mode .banner-title {
+      color: #5C2F7D;
+    }
+
+    body.kid-mode .banner-desc {
+      color: #635375;
+    }
+
+    body.kid-mode .results-count {
+      color: #B63B7E;
+    }
+
+    /* Watchlist Cards */
+    body.kid-mode .watch-card {
+      background-color: #FFFFFF;
+      border-color: #E8D9F3;
+      box-shadow: 0 2px 6px rgba(92, 47, 125, 0.045);
+    }
+
+    body.kid-mode .watch-card:hover {
+      border-color: #DDA3C6;
+      box-shadow: 0 8px 20px rgba(182, 59, 126, 0.10);
+    }
+
+    body.kid-mode .card-meta {
+      color: #6B5B7D;
+    }
+
+    body.kid-mode .platform-pill {
+      background-color: #E7F7EF;
+      color: #1D6446;
+      border-color: #B6E3CC;
+    }
+
+    body.kid-mode .meta-runtime {
+      color: #4E2B6B;
+    }
+
+    body.kid-mode .icon-btn {
+      border-color: #E5D4F1;
+      background-color: #FCF8FE;
+      color: #77608D;
+    }
+
+    body.kid-mode .icon-btn:hover {
+      background-color: #F4E9FC;
+      color: #4E2B6B;
+    }
+
+    body.kid-mode .icon-btn.saved-active {
+      background-color: #C84B8D;
+      border-color: #C84B8D;
+      color: #FFFFFF;
+    }
+
+    body.kid-mode .icon-btn.watched-active {
+      background-color: #2A855D;
+      border-color: #2A855D;
+      color: #FFFFFF;
+    }
+
+    body.kid-mode .card-poster-btn {
+      border-color: rgba(110, 66, 150, 0.16);
+      background-color: #F4ECFB;
+      box-shadow: 0 3px 10px rgba(92, 47, 125, 0.12);
+    }
+
+    body.kid-mode .watch-card:hover .card-poster-btn {
+      border-color: rgba(200, 75, 141, 0.4);
+      box-shadow: 0 6px 16px rgba(182, 59, 126, 0.18);
+    }
+
+    body.kid-mode .poster-fallback {
+      background: linear-gradient(160deg, #FCEBF4 0%, #EDE2FA 52%, #E3F6EC 100%);
+      color: #5C2F7D;
+    }
+
+    body.kid-mode .poster-fallback-title {
+      font-family: "Quicksand", "Lato", sans-serif;
+      color: #4B2568;
+    }
+
+    body.kid-mode .poster-fallback-year {
+      color: #B63B7E;
+    }
+
+    body.kid-mode .card-title {
+      color: #462362;
+    }
+
+    body.kid-mode .watch-card:hover .card-title {
+      color: #B63B7E;
+    }
+
+    body.kid-mode .card-year {
+      color: #756388;
+    }
+
+    body.kid-mode .card-tagline {
+      color: #6B5B7D;
+    }
+
+    body.kid-mode .card-tagline span {
+      color: #B63B7E;
+    }
+
+    body.kid-mode .card-why {
+      color: #3D314B;
+    }
+
+    /* Pastel Pink -> Lavender -> Mint Fun Plan Box */
+    body.kid-mode .card-pairing {
+      background: linear-gradient(135deg, #FEF2F8 0%, #F6EFFD 55%, #ECF9F2 100%);
+      border-color: #ECCFE5;
+      color: #43285C;
+    }
+
+    body.kid-mode .card-pairing strong {
+      color: #B63B7E;
+    }
+
+    body.kid-mode .card-footer {
+      border-top-color: #EFE3F7;
+    }
+
+    body.kid-mode .link-detail {
+      color: #6E4296;
+    }
+
+    /* Replacement Banner & AI Generating Cards */
+    body.kid-mode .replacement-banner {
+      background: linear-gradient(135deg, #F8EFFD 0%, #ECF9F2 100%);
+      border-color: #DCC6F0;
+      color: #552E75;
+    }
+
+    body.kid-mode .replacement-tag {
+      color: #B63B7E;
+    }
+
+    body.kid-mode .replacement-tag.is-ai {
+      color: #206A4B;
+    }
+
+    body.kid-mode .replacement-detail {
+      color: #6D5B80;
+    }
+
+    body.kid-mode .watch-card.is-generating {
+      background: linear-gradient(155deg, #FFFFFF 0%, #FAF2FE 60%, #EFFBF4 100%);
+      border-color: #D5B5EB;
+    }
+
+    body.kid-mode .ai-slot-kicker {
+      color: #B63B7E;
+    }
+
+    body.kid-mode .ai-spinner {
+      border-color: #E7CFF4;
+      border-top-color: #C84B8D;
+    }
+
+    body.kid-mode .ai-slot-title {
+      color: #4A2467;
+    }
+
+    body.kid-mode .ai-shimmer-bar {
+      background: linear-gradient(90deg, #F3E6FA 25%, #FCECF5 50%, #E7F7EF 75%);
+      background-size: 200% 100%;
+    }
+
+    /* Empty State & Footer */
+    body.kid-mode .empty-state {
+      border-color: #E6D5F2;
+    }
+
+    body.kid-mode .empty-state h3 {
+      color: #5C2F7D;
+    }
+
+    body.kid-mode .site-footer {
+      border-top-color: #E7D6F2;
+      color: #76648A;
+    }
+
+    body.kid-mode .sync-status {
+      color: #6E5B82;
+    }
+
+    /* Auth Button */
+    body.kid-mode .btn-auth.is-editor {
+      background-color: #E8F8F0;
+      border-color: #B5E3CC;
+      color: #1D6446;
+    }
+
+    body.kid-mode .btn-auth.is-editor:hover {
+      background-color: #D8F2E5;
+      border-color: #96D6B6;
+    }
+
+    body.kid-mode .auth-dot,
+    body.kid-mode .sync-status.is-synced .sync-dot {
+      background-color: #2A855D;
+    }
+
+    /* Modals in Kid Mode */
+    body.kid-mode .modal-overlay {
+      background-color: rgba(45, 24, 64, 0.50);
+    }
+
+    body.kid-mode .modal-sheet {
+      border-color: #E3CFF1;
+      box-shadow: 0 22px 54px rgba(66, 30, 96, 0.26);
+    }
+
+    body.kid-mode .modal-topbar {
+      background: linear-gradient(135deg, #FCF2FA 0%, #F5EEFC 55%, #EEFAF4 100%);
+      border-bottom-color: #E7D6F2;
+    }
+
+    body.kid-mode .modal-collection-label {
+      color: #5C2F7D;
+    }
+
+    body.kid-mode .modal-title {
+      color: #462362;
+    }
+
+    body.kid-mode .modal-tag-line {
+      color: #B63B7E;
+    }
+
+    body.kid-mode .modal-credits,
+    body.kid-mode .modal-platform-note,
+    body.kid-mode .modal-meta-badges,
+    body.kid-mode .modal-intro {
+      color: #69587B;
+    }
+
+    body.kid-mode .modal-actions {
+      border-bottom-color: #EFE3F7;
+    }
+
+    body.kid-mode .modal-section-label {
+      color: #6E4296;
+    }
+
+    body.kid-mode .modal-section p {
+      color: #2B2038;
+    }
+
+    body.kid-mode .modal-pairing-box {
+      background: linear-gradient(135deg, #FEF2F8 0%, #F6EFFD 52%, #ECF9F2 100%);
+      border-color: #E9CCE3;
+    }
+
+    body.kid-mode .modal-pairing-header {
+      border-bottom-color: #EAD3E7;
+    }
+
+    body.kid-mode .modal-pairing-header h3 {
+      color: #B63B7E;
+    }
+
+    body.kid-mode .modal-pairing-header span {
+      color: #6F5980;
+    }
+
+    body.kid-mode .pairing-item {
+      border-bottom-color: #EFE0F0;
+    }
+
+    body.kid-mode .pairing-item-label {
+      color: #5C2F7D;
+    }
+
+    body.kid-mode .pairing-item:nth-child(2) .pairing-item-label {
+      color: #B63B7E;
+    }
+
+    body.kid-mode .pairing-item:nth-child(3) .pairing-item-label {
+      color: #6E4296;
+    }
+
+    body.kid-mode .pairing-item:nth-child(4) .pairing-item-label {
+      color: #1F694A;
+    }
+
+    body.kid-mode .pairing-item p {
+      color: #2B2038;
+    }
+
+    body.kid-mode .veto-log-item,
+    body.kid-mode .note-item {
+      background-color: #FCF7FE;
+      border-color: #E7D6F2;
+    }
+
+    body.kid-mode .veto-log-title {
+      color: #462362;
+    }
+
+    body.kid-mode .veto-author-badge {
+      background-color: #FCEAF4;
+      border-color: #EBBBD6;
+      color: #B03576;
+    }
+
+    body.kid-mode .veto-log-replaced button {
+      color: #6E4296;
+    }
+
+    body.kid-mode .note-textarea {
+      border-color: #DFC9EE;
+    }
+
+    body.kid-mode .note-textarea:focus {
+      border-color: #8D4AB0;
+      box-shadow: 0 0 0 2px rgba(141, 74, 176, 0.14);
+    }
+
+    body.kid-mode .modal-footer-row {
+      border-top-color: #EFE3F7;
+      color: #6F5D82;
+    }
+
+    body.kid-mode .toast {
+      background: linear-gradient(135deg, #542C75 0%, #8E3776 100%);
+      box-shadow: 0 8px 24px rgba(84, 44, 117, 0.30);
     }
   </style>
 </head>
@@ -1943,8 +2699,40 @@
     <header class="site-header">
       <div class="header-top">
         <div>
-          <h1 class="font-editorial site-title">Joe &amp; Lauren's Watchlist</h1>
-          <p class="site-subtitle">
+          <div class="header-title-row">
+            <h1 id="site-title" class="font-editorial site-title">Joe &amp; Lauren's Watchlist</h1>
+            <div id="mode-toggle" class="mode-toggle" role="group" aria-label="Watchlist mode">
+              <button
+                type="button"
+                class="mode-toggle-btn active"
+                data-mode="adult"
+                aria-pressed="true"
+                title="Switch to Joe & Lauren's Watchlist"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="M7 4v16" />
+                  <path d="M17 4v16" />
+                  <path d="M2 12h20" />
+                </svg>
+                <span>Parents</span>
+              </button>
+              <button
+                type="button"
+                class="mode-toggle-btn"
+                data-mode="kids"
+                aria-pressed="false"
+                title="Switch to Emilia & Clara's Kid Mode"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 18h18" />
+                  <path d="M5 15L3 7l5 4 4-6 4 6 5-4-2 8H5z" />
+                </svg>
+                <span>Kid Mode</span>
+              </button>
+            </div>
+          </div>
+          <p id="site-subtitle" class="site-subtitle">
             <em>Curated Movies &amp; TV for Free-Time Viewing</em> &middot; 30&nbsp;Recommendations Across 6&nbsp;Collections &middot; Updated&nbsp;Dec&nbsp;15,&nbsp;2026
           </p>
         </div>
@@ -1969,7 +2757,7 @@
               <line x1="16" y1="13" x2="8" y2="13" />
               <line x1="16" y1="17" x2="8" y2="17" />
             </svg>
-            <span>Taste Notes</span>
+            <span id="btn-notes-label">Taste Notes</span>
           </button>
 
           <button
@@ -2011,13 +2799,13 @@
         aria-label="Included subscriptions information"
       >
         <div>
-          <div>
+          <div id="subscriptions-info-copy">
             <strong>Included Subscriptions Only (Zero Rentals or Add-Ons):</strong>
             Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video. Unsubscribed services (Netflix, Max, Paramount+) are excluded. Vetoing any pick automatically asks Gemini AI (via Firebase AI Logic) for a tailored replacement using your Taste Notes.
           </div>
           <div class="info-panel-award-key">
             <strong>Major Awards Key:</strong>
-            <span class="award-badge award-winner"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(217, 161, 38, 0.25)"/></svg>Winner</span>
+            <span class="award-badge award-winner"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(217, 161, 38, 0.25)"/></svg>Winner</span>
             <span class="award-badge award-nominee"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6" fill="rgba(122, 105, 85, 0.14)"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Nominee</span>
             <span>(Oscars, Emmys, Golden Globes &amp; BAFTAs)</span>
           </div>
@@ -2072,7 +2860,7 @@
     <nav aria-label="Collections" class="nav-controls">
       <div id="collections-panel" class="collections-panel">
         <div class="collections-bar">
-          <span class="collections-heading">6 Collections</span>
+          <span id="collections-heading" class="collections-heading">6 Collections</span>
           <button
             id="btn-collection-all"
             type="button"
@@ -2171,7 +2959,7 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-meta">
-        <span>Joe &amp; Lauren's Watchlist &middot; 30 Picks Verified Free on Active US Subscriptions as of Dec 15, 2026</span>
+        <span id="footer-summary">Joe &amp; Lauren's Watchlist &middot; 30 Picks Verified Free on Active US Subscriptions as of Dec 15, 2026</span>
         <span id="sync-status" class="sync-status">
           <span class="sync-dot" aria-hidden="true"></span>
           <span id="sync-status-text">Connecting to shared watchlist&hellip;</span>
@@ -2184,7 +2972,7 @@
           href="https://docs.google.com/document/d/1whFL8uKHER8hUd7erPPow0ICma5K9bYdQ6lfA-Y-QjI/edit"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-outline"
+          class="btn btn-outline adult-only-el"
         >
           <span>Google Doc</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2263,25 +3051,25 @@
         </div>
 
         <div class="modal-section">
-          <h3 class="modal-section-label">Why It Works for Joe &amp; Lauren</h3>
+          <h3 id="modal-why-label" class="modal-section-label">Why It Works for Joe &amp; Lauren</h3>
           <p id="modal-why"></p>
         </div>
 
         <div class="modal-pairing-box">
           <div class="modal-pairing-header">
-            <h3 class="font-editorial">Themed Pairing Menu</h3>
-            <span>Matched to the title's setting &amp; mood</span>
+            <h3 id="modal-pairing-title" class="font-editorial">Themed Pairing Menu</h3>
+            <span id="modal-pairing-subtitle">Matched to the title's setting &amp; mood</span>
           </div>
           <div class="pairing-item">
-            <div class="pairing-item-label">Wine</div>
+            <div id="modal-pairing-label-1" class="pairing-item-label">Wine</div>
             <p id="modal-wine"></p>
           </div>
           <div class="pairing-item">
-            <div class="pairing-item-label">Beer</div>
+            <div id="modal-pairing-label-2" class="pairing-item-label">Beer</div>
             <p id="modal-beer"></p>
           </div>
           <div class="pairing-item">
-            <div class="pairing-item-label">Food</div>
+            <div id="modal-pairing-label-3" class="pairing-item-label">Food</div>
             <p id="modal-food"></p>
           </div>
         </div>
@@ -2305,17 +3093,18 @@
         </button>
       </div>
       <div class="modal-body">
-        <p class="modal-intro">
+        <p id="vetoed-modal-intro" class="modal-intro">
           When Joe or Lauren vetoes a title, it moves here and a fresh recommendation takes its place automatically. Click <strong>Undo Veto</strong> to restore a title to its original slot.
         </p>
         <div id="veto-log-list" class="veto-log-list"></div>
         <div class="modal-footer-row">
           <span>Tracked live in Firestore by signed-in editor</span>
           <a
+            id="vetoed-doc-link"
             href="https://docs.google.com/document/d/1whFL8uKHER8hUd7erPPow0ICma5K9bYdQ6lfA-Y-QjI/edit?tab=t.6nkka1127f2i"
             target="_blank"
             rel="noopener noreferrer"
-            class="link-detail"
+            class="link-detail adult-only-el"
           >Open Vetoed Picks tab in Google Doc &rarr;</a>
         </div>
       </div>
@@ -2332,7 +3121,7 @@
         </button>
       </div>
       <div class="modal-body">
-        <p class="modal-intro">
+        <p id="notes-modal-intro" class="modal-intro">
           Seeded from the <strong>Notes and feedback</strong> tab of your Google Doc. Gemini reads every note below when generating a live replacement for a vetoed pick.
         </p>
         <div id="notes-list" class="notes-list"></div>
@@ -2351,10 +3140,11 @@
         <div class="modal-footer-row">
           <span>Synced live to Firestore for Gemini recommendations</span>
           <a
+            id="notes-doc-link"
             href="https://docs.google.com/document/d/1whFL8uKHER8hUd7erPPow0ICma5K9bYdQ6lfA-Y-QjI/edit?tab=t.dl537k8vkxpl"
             target="_blank"
             rel="noopener noreferrer"
-            class="link-detail"
+            class="link-detail adult-only-el"
           >Open Notes tab in Google Doc &rarr;</a>
         </div>
       </div>
@@ -3417,6 +4207,785 @@
       ]
     };
 
+    const KID_COLLECTIONS = [
+      {
+        id: "all",
+        shortLabel: "All Kids Picks",
+        title: "All 25 Kid-Safe Picks for Emilia & Clara",
+        description: "Family movies, under-1-hour specials, quick shows, and educational picks for ages 3 & 5 — princesses, unicorns, rainbows, and nothing too scary."
+      },
+      {
+        id: "k1",
+        num: "1",
+        name: "Family Movie Classics",
+        unit: "movies",
+        vibe: "All-ages gems",
+        shortLabel: "1. Family Movie Classics",
+        title: "Collection 1: Family Movie Classics (Good for Everyone)",
+        description: "Timeless musicals, fairy-tale princesses, and cozy storybook adventures that enchant Emilia (5) and Clara (3) while delighting Joe & Lauren too."
+      },
+      {
+        id: "k2",
+        num: "2",
+        name: "Modern Animated Classics",
+        unit: "movies",
+        vibe: "Sing-alongs",
+        shortLabel: "2. Modern Animated Classics",
+        title: "Collection 2: Modern Animated Family Classics",
+        description: "Sweeping Disney favorites filled with brave princesses, pastel flowers, ocean voyages, and soaring songs — inspired by The Lion King, The Little Mermaid, and Moana."
+      },
+      {
+        id: "k3",
+        num: "3",
+        name: "Kids TV · Under 1 Hr",
+        unit: "specials",
+        vibe: "35–55m stories",
+        shortLabel: "3. Kids TV · Under 1 Hr",
+        title: "Collection 3: Kids TV Shows & Specials (Under 1 Hour)",
+        description: "Story-length 38–55 minute specials and royal TV adventures — longer than a quick cartoon, shorter than a movie, and ideal for cozy afternoons."
+      },
+      {
+        id: "k4",
+        num: "4",
+        name: "Kids TV · Under 35m",
+        unit: "shows",
+        vibe: "7–24m eps",
+        shortLabel: "4. Kids TV · Under 35m",
+        title: "Collection 4: Kids TV Shows (Under 35 Min)",
+        description: "Bite-size everyday favorites brimming with princesses, glitter rainbows, wish-magic fairies, and sweet sister adventures — zero nightmare fuel."
+      },
+      {
+        id: "k5",
+        num: "5",
+        name: "Educational Shows",
+        unit: "shows",
+        vibe: "Gentle learning",
+        shortLabel: "5. Educational Shows",
+        title: "Collection 5: Playful Educational Shows",
+        description: "Warm, low-stimulation learning series that spark early science, empathy, mindfulness, music, and curiosity without frantic overstimulation."
+      }
+    ];
+
+    const KID_WATCHLIST = [
+      // KID COLLECTION 1: FAMILY MOVIE CLASSICS
+      {
+        id: "k1-1",
+        collection: "k1",
+        collectionName: "Collection 1: Family Movie Classics (Good for Everyone)",
+        title: "Mary Poppins",
+        year: "1964",
+        sortYear: 1964,
+        type: "movie",
+        rating: "G",
+        runtimeShort: "2h 19m",
+        runtimeFull: "2h 19m (139 min)",
+        runtimeMins: 139,
+        tagLabel: "Magic Moment",
+        tagValue: "Chalk-Drawing Carousel & Penguin Waiters",
+        mood: "Musical London storybook magic",
+        credits: "Directed by Robert Stevenson | Starring Julie Andrews, Dick Van Dyke, David Tomlinson, Glynis Johns",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Walt Disney Pictures Classic)",
+        awards: { tier: "winner", badge: "5× Oscar Winner", detail: "Won 5 Academy Awards including Best Actress (Julie Andrews) and Best Original Song ('Chim Chim Cher-ee')." },
+        url: "https://www.disneyplus.com/browse/entity-f63db666-b097-4c61-99c1-b778de2d4ae1",
+        poster: "https://m.media-amazon.com/images/M/MV5BNThiNjgzMTYtZjUzMC00YTVlLTg4MDItMmFjMDIwYjg4ZDAwXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "When a practically perfect magical nanny floats down from the London clouds with a talking parrot umbrella, she sweeps young Jane and Michael Banks into chalk-drawing wonderlands, ceiling tea parties, and rooftop dances. Along the way, her playful magic reminds the whole family how wonderful it is to slow down and fly a kite together.",
+        why: "Pure joy for every single person on the couch: Clara (3) will be mesmerized by the animated carousel horses, dancing penguins, and snapping-fingers tidy-up song, while Emilia (5) will sing 'Supercalifragilisticexpialidocious' all week — and zero scary villains anywhere. Easy to split into two cozy halves if Clara gets antsy after the 'Jolly Holiday' sequence.",
+        pairingPreview: "Rainbow sugar cookies · Pink strawberry milk tea · Living-room chalk-drawing & umbrella parade",
+        snack: "Pastel frosted sugar cookies cut into clouds and stars alongside sliced strawberries and mini cucumber tea sandwiches.",
+        drink: "Chilled pink strawberry milk (or warm honey-steamed milk with a tiny pinch of cinnamon) served in 'fancy' teacup mugs.",
+        activity: "Tape a big sheet of butcher paper to the floor for a 'Jolly Holiday' chalk/crayon drawing world — then twirl through the living room with play umbrellas!"
+      },
+      {
+        id: "k1-2",
+        collection: "k1",
+        collectionName: "Collection 1: Family Movie Classics (Good for Everyone)",
+        title: "Cinderella",
+        year: "1950",
+        sortYear: 1950,
+        type: "movie",
+        rating: "G",
+        runtimeShort: "1h 14m",
+        runtimeFull: "1h 14m (74 min)",
+        runtimeMins: 74,
+        tagLabel: "Princess Classic",
+        tagValue: "Fairy Godmother & Bibbidi-Bobbidi-Boo",
+        mood: "Sparkling fairy-tale princess magic",
+        credits: "Directed by Clyde Geronimi, Wilfred Jackson & Hamilton Luske | Voices of Ilene Woods, Eleanor Audley, Verna Felton",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Walt Disney Signature Collection)",
+        awards: { tier: "nominee", badge: "3× Oscar Nominee", detail: "Nominated for 3 Academy Awards including Best Original Song ('Bibbidi-Bobbidi-Boo') and Best Musical Score." },
+        url: "https://www.disneyplus.com/browse/entity-f7272318-0b08-46f5-b89e-284b3e8a7234",
+        poster: "https://m.media-amazon.com/images/M/MV5BZWY3ZTM4YTUtZjg1OC00NjM2LTllMTItZjA4MGU0MzcwNjhkXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Kindhearted Cinderella dreams of attending the Royal Ball despite her bossy stepmother and stepsisters. With help from her silly animal friends — singing birds, plump little mouse Gus-Gus, and a twinkle-filled wave of her Fairy Godmother's wand — a pumpkin turns into a sparkling carriage for one unforgettable night.",
+        why: "The quintessential princess fairy tale at a wonderfully toddler-friendly 74 minutes! Unlike darker early fairy tales, Cinderella keeps the tone light and musical with hilarious mouse-and-cat slapstick for Clara (3) and the ultimate sparkling ballgown transformation for Emilia (5).",
+        pairingPreview: "Cheddar 'Gus-Gus' crackers & berries · Sparkling lavender lemonade · Paper wand & royal ball dance",
+        snack: "Mini cheddar crackers and cubed mild cheese ('Gus-Gus mouse snacks') paired with sweet grapes and pink yogurt-covered pretzels.",
+        drink: "Sparkling 'Fairy Godmother' lemonade tinted pastel purple with a splash of blueberry or grape juice and a star straw.",
+        activity: "Make magic wands from paper stars taped to wooden spoons or craft sticks, wave them to shout 'Bibbidi-Bobbidi-Boo!', and host a living-room royal waltz."
+      },
+      {
+        id: "k1-3",
+        collection: "k1",
+        collectionName: "Collection 1: Family Movie Classics (Good for Everyone)",
+        title: "The Many Adventures of Winnie the Pooh",
+        year: "1977",
+        sortYear: 1977,
+        type: "movie",
+        rating: "G",
+        runtimeShort: "1h 14m",
+        runtimeFull: "1h 14m (74 min)",
+        runtimeMins: 74,
+        tagLabel: "Storybook Classic",
+        tagValue: "Hundred Acre Wood Chapter Tales",
+        mood: "Warm, gentle watercolor calm",
+        credits: "Directed by John Lounsbery & Wolfgang Reitherman | Voices of Sterling Holloway, Paul Winchell, John Fiedler, Sebastian Cabot",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Walt Disney Animation Classic)",
+        awards: null,
+        url: "https://www.disneyplus.com/browse/entity-921fe2fd-2b3b-42c0-8f80-67239d866a2e",
+        poster: "https://m.media-amazon.com/images/M/MV5BYzkwMmI1YjktNDM4Ni00MmU5LWEyYWQtNTgyNjcxOTQ2OWJhXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Step directly inside a turning storybook for three beloved adventures in the Hundred Acre Wood — from Pooh floating up to a honey tree with a blue balloon, to a blustery windy day, to Tigger's bouncy arrival. Told at an unhurried, soothing pace with charming hand-painted backgrounds and gentle songs.",
+        why: "Zero villains, zero jump scares, and 100% cozy magic — this is the gold standard for watching with a 3-year-old and 5-year-old together (plus it includes the Oscar-winning 'Blustery Day' chapter!). Because it's structured like three picture-book chapters, you can easily watch one chapter or the whole gentle 74 minutes.",
+        pairingPreview: "Honey-drizzle apple slices & graham bears · Warm vanilla 'hunny' milk · Blanket fort & Tigger bounce",
+        snack: "Crisp apple slices with a tiny drizzle of honey, graham-cracker bears, and soft pretzel bites.",
+        drink: "Warm vanilla 'Hunny Pot' milk (or chilled apple-chamomile juice) in favorite spill-proof cups.",
+        activity: "Build a cozy Hundred Acre Wood blanket fort with favorite stuffed animals and practice gentle 'Tigger bounces' onto living-room pillows."
+      },
+      {
+        id: "k1-4",
+        collection: "k1",
+        collectionName: "Collection 1: Family Movie Classics (Good for Everyone)",
+        title: "The Muppet Movie",
+        year: "1979",
+        sortYear: 1979,
+        type: "movie",
+        rating: "G",
+        runtimeShort: "1h 35m",
+        runtimeFull: "1h 35m (95 min)",
+        runtimeMins: 95,
+        tagLabel: "Rainbow Classic",
+        tagValue: "Rainbow Connection Road Trip",
+        mood: "Joyful, rainbow-filled musical comedy",
+        credits: "Directed by James Frawley | Featuring Jim Henson, Frank Oz, Dave Goelz, Steve Martin, Mel Brooks",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Muppets Library Classic)",
+        awards: { tier: "nominee", badge: "2× Oscar Nominee", detail: "Nominated for 2 Academy Awards for Best Original Song ('Rainbow Connection') and Best Original Song Score." },
+        url: "https://www.disneyplus.com/browse/entity-c85dff30-a964-4cab-bd7d-37873454a411",
+        poster: "https://m.media-amazon.com/images/M/MV5BMTE0ODE3N2ItYjRiOS00ZGU4LThjZTgtOGY5ZTFhMTNlZTNlXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Strumming his banjo on a quiet swamp log, Kermit the Frog dreams of heading to Hollywood to make millions of people happy. Along the cross-country road trip he picks up Fozzie Bear, glamorous Miss Piggy, Gonzo, and a psychedelic rainbow bus full of groovy musicians.",
+        why: "It literally opens with 'Rainbow Connection' and ends in a burst of rainbow sparkles — pure magic for rainbow-loving Emilia & Clara! The girls will giggle at Miss Piggy's princess-diva flair and colorful puppets, while Joe & Lauren get a genuinely witty classic packed with clever puns and cameos.",
+        pairingPreview: "Rainbow fruit skewers & popcorn · Green 'Kermit' mint-apple spritz · Sock-puppet rainbow show",
+        snack: "Rainbow fruit skewers (strawberries, mandarin oranges, pineapple, green grapes, blueberries) plus lightly salted movie popcorn.",
+        drink: "Pastel green 'Kermit Spritz' — sparkling water with a splash of green apple juice or a kiwi-banana smoothie.",
+        activity: "Slip clean colorful socks onto hands to put on a silly 5-minute living-room puppet show, singing along to 'Rainbow Connection' at the end."
+      },
+      {
+        id: "k1-5",
+        collection: "k1",
+        collectionName: "Collection 1: Family Movie Classics (Good for Everyone)",
+        title: "The Princess Diaries",
+        year: "2001",
+        sortYear: 2001,
+        type: "movie",
+        rating: "G",
+        runtimeShort: "1h 55m",
+        runtimeFull: "1h 55m (115 min)",
+        runtimeMins: 115,
+        tagLabel: "Royal Makeover",
+        tagValue: "San Francisco Girl Discovers She's a Princess",
+        mood: "Warm, sparkling royal comedy",
+        credits: "Directed by Garry Marshall | Starring Anne Hathaway, Julie Andrews, Hector Elizondo, Mandy Moore, Sandra Oh",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Walt Disney Pictures Film)",
+        awards: null,
+        url: "https://www.disneyplus.com/browse/entity-8bc7dd86-3b1c-4630-a095-7efadbc47579",
+        poster: "https://m.media-amazon.com/images/M/MV5BMzNiYWQ4NjUtZjliMS00MTllLWIxNDItNGU1MjBkMTE3ODg1XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Shy San Francisco teenager Mia Thermopolis gets the surprise of a lifetime when her poised grandmother arrives with dazzling news: Mia is actually the crown princess of the tiny European kingdom of Genovia. Between hilarious princess lessons, sparkling tiaras, and a fluffy cat named Fat Louie, Mia learns that real royalty starts with kindness and courage.",
+        why: "Completely G-rated with zero scary villains, sparkling tiaras, ballgowns, and Julie Andrews teaching hilarious 'princess wave' etiquette — Emilia (5) will adore the princess lessons and makeover montage, Clara (3) will love the goofy slapstick and Fat Louie the cat, and Joe & Lauren get a genuinely charming nostalgic rewatch.",
+        pairingPreview: "Pear & mini tea-party scones · Pink raspberry 'Genovia' fizz · Princess wave & tiara craft",
+        snack: "Royal tea-party plate: sliced sweet pears (Genovia's signature!), mini vanilla scones or biscuits with jam, and pink frosted animal crackers.",
+        drink: "Bubbly pink raspberry-lemonade 'Genovia Fizz' served in fancy plastic flutes or cups with pastel paper umbrellas.",
+        activity: "Practice Queen Clarisse's signature royal wave ('elbow, elbow, wrist, wrist!'), balance a soft paperback book on your head for 5 steps, and decorate paper crowns."
+      },
+
+      // KID COLLECTION 2: MODERN ANIMATED CLASSICS
+      {
+        id: "k2-1",
+        collection: "k2",
+        collectionName: "Collection 2: Modern Animated Family Classics",
+        title: "Moana",
+        year: "2016",
+        sortYear: 2016,
+        type: "movie",
+        rating: "PG",
+        runtimeShort: "1h 47m",
+        runtimeFull: "1h 47m (107 min)",
+        runtimeMins: 107,
+        tagLabel: "Ocean Wayfinder",
+        tagValue: "Brave Island Princess & Singing Seas",
+        mood: "Sunlit ocean adventure & soaring songs",
+        credits: "Directed by Ron Clements & John Musker | Voices of Auliʻi Cravalho, Dwayne Johnson, Rachel House, Alan Tudyk",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Walt Disney Animation Film)",
+        awards: { tier: "nominee", badge: "2× Oscar Nominee", detail: "Nominated for 2 Academy Awards for Best Animated Feature and Best Original Song ('How Far I'll Go')." },
+        url: "https://www.disneyplus.com/browse/entity-e8896bfa-1052-41f7-ae2e-00255d77cf05",
+        poster: "https://m.media-amazon.com/images/M/MV5BMjI4MzU5NTExNF5BMl5BanBnXkFtZTgwNzY1MTEwMDI@._V1_QL75_UX360_.jpg",
+        synopsis: "Drawn to the sparkling ocean since she was a toddler, spirited chief's daughter Moana sets sail past her island reef with a hilariously clumsy rooster named Heihei and the shapeshifting demigod Maui to restore a glowing green heart to the island goddess Te Fiti. Powered by Lin-Manuel Miranda's irresistible songs, every wave feels alive.",
+        why: "Right in the sweet spot you described! Baby Moana playing with the ocean at the start instantly hooks 3-year-old Clara, Emilia (5) will love Moana's brave princess-wayfinder heart and funny animal sidekicks, and the lava monster Te Kā transforms into a lush green flower-covered goddess — ending on pure pastel-green beauty.",
+        pairingPreview: "Pineapple stars & coconut-yogurt dip · Tropical pastel-green island smoothie · Cushion-boat sail & song dance",
+        snack: "Fresh pineapple chunks, mandarin 'island suns,' and goldfish crackers with a small bowl of vanilla-coconut yogurt dip.",
+        drink: "Pastel green 'Heart of Te Fiti' smoothie blended with banana, pineapple, a handful of baby spinach, and milk or coconut water.",
+        activity: "Build a living-room 'wayfinder canoe' out of sofa cushions and blankets, grab wooden-spoon paddles, and dance along to 'You're Welcome' and 'How Far I'll Go.'"
+      },
+      {
+        id: "k2-2",
+        collection: "k2",
+        collectionName: "Collection 2: Modern Animated Family Classics",
+        title: "The Little Mermaid",
+        year: "1989",
+        sortYear: 1989,
+        type: "movie",
+        rating: "G",
+        runtimeShort: "1h 23m",
+        runtimeFull: "1h 23m (83 min)",
+        runtimeMins: 83,
+        tagLabel: "Mermaid Princess",
+        tagValue: "Ariel, Flounder & Under the Sea",
+        mood: "Sparkling ocean princess musical",
+        credits: "Directed by Ron Clements & John Musker | Voices of Jodi Benson, Samuel E. Wright, Christopher Daniel Barnes, Pat Carroll",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Walt Disney Animation Classic)",
+        awards: { tier: "winner", badge: "2× Oscar Winner", detail: "Won 2 Academy Awards for Best Original Score (Alan Menken) and Best Original Song ('Under the Sea')." },
+        url: "https://www.disneyplus.com/browse/entity-f7643452-fe64-4b05-8f09-c8bea9b2dd60",
+        poster: "https://m.media-amazon.com/images/M/MV5BOWMwYjFjMjUtODlhZS00NWNhLThhOTItNGRiYzgxNGQzMmE1XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Curiosity-filled mermaid princess Ariel collects glittering treasures from the world above while her cheerful best friend Flounder and musical crab Sebastian try to keep her out of trouble. With unforgettable showstoppers like 'Part of Your World' and 'Under the Sea,' Ariel follows her heart toward land.",
+        why: "At a crisp 83 minutes, this Disney Renaissance masterpiece is a guaranteed princess-and-mermaid triumph for Emilia (5) and Clara (3) — vibrant purple shells, seafoam-green tail, and joyful calypso songs! Parent tip: Ursula's big storm finale lasts only a couple of minutes, so keep a cozy cuddle handy for Clara right at the end.",
+        pairingPreview: "Rainbow goldfish & purple grapes · Mermaid mint-berry punch · 'Thingamabob' treasure hunt",
+        snack: "Rainbow Goldfish crackers, purple grapes (halved for Clara), and cucumber 'seaweed ribbons' or pastel meringue 'seashells.'",
+        drink: "Sparkling 'Mermaid Lagoon' punch — pastel berry-pink lemonade layered with a tiny splash of butterfly-pea or grape juice.",
+        activity: "Play a 5-minute 'Thingamabob Treasure Hunt' around the living room collecting shiny safe household treasures (a shiny spoon, hairbrush 'dinglehopper,' colorful ribbon) in a basket."
+      },
+      {
+        id: "k2-3",
+        collection: "k2",
+        collectionName: "Collection 2: Modern Animated Family Classics",
+        title: "The Lion King",
+        year: "1994",
+        sortYear: 1994,
+        type: "movie",
+        rating: "G",
+        runtimeShort: "1h 28m",
+        runtimeFull: "1h 28m (88 min)",
+        runtimeMins: 88,
+        tagLabel: "Animated Landmark",
+        tagValue: "Simba, Nala & Hakuna Matata",
+        mood: "Sweeping musical animal adventure",
+        credits: "Directed by Roger Allers & Rob Minkoff | Voices of Matthew Broderick, James Earl Jones, Nathan Lane, Ernie Sabella",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Original 1994 Animated Classic)",
+        awards: { tier: "winner", badge: "2× Oscar · 2× Globe Winner", detail: "Won 2 Academy Awards (Best Original Score & 'Can You Feel the Love Tonight') and 2 Golden Globes including Best Musical/Comedy." },
+        url: "https://www.disneyplus.com/browse/entity-a3ae7371-39a5-4c0b-a1f2-29a70b372848",
+        poster: "https://m.media-amazon.com/images/M/MV5BZGRiZDZhZjItM2M3ZC00Y2IyLTk3Y2MtMWY5YjliNDFkZTJlXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Playful lion cub Simba can't wait to grow up and explore the golden Pride Lands alongside his best friend Nala. After a tough turn sends him far from home, two goofy, big-hearted pals — Timon the meerkat and Pumbaa the warthog — teach him the carefree joy of 'Hakuna Matata' until he's ready to find his courage again.",
+        why: "One of the greatest animated musicals ever made, clocking in at a snappy 88 minutes with dazzling rainbow-bright colors during 'I Just Can't Wait to Be King' and nonstop Timon & Pumbaa giggles. Parent tip: the stampede scene midway can feel intense for a 3-year-old, so snuggle Clara close (or pause for a quick snack refill) before Timon & Pumbaa brighten everything right back up!",
+        pairingPreview: "Animal crackers & 'grub' fruit gummies · Sunny mango-orange smoothie · Living-room safari parade",
+        snack: "Animal crackers, sweet green grapes, and fruity gummy worms (Timon & Pumbaa's silly 'slimy yet satisfying' jungle treats!).",
+        drink: "Sunny 'Pride Rock' smoothie blended with mango, banana, vanilla yogurt, and a splash of orange juice.",
+        activity: "March around the house in a silly 'I Just Can't Wait to Be King' animal parade — taking turns pretending to stomp like elephants, stretch like giraffes, and bounce like playful cubs."
+      },
+      {
+        id: "k2-4",
+        collection: "k2",
+        collectionName: "Collection 2: Modern Animated Family Classics",
+        title: "Tangled",
+        year: "2010",
+        sortYear: 2010,
+        type: "movie",
+        rating: "PG",
+        runtimeShort: "1h 40m",
+        runtimeFull: "1h 40m (100 min)",
+        runtimeMins: 100,
+        tagLabel: "Princess Favorite",
+        tagValue: "Rapunzel, Floating Lanterns & Pascal",
+        mood: "Glowing pastel fairy-tale joy",
+        credits: "Directed by Nathan Greno & Byron Howard | Voices of Mandy Moore, Zachary Levi, Donna Murphy, Brad Garrett",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Walt Disney Animation Film)",
+        awards: { tier: "nominee", badge: "Oscar · 2× Globe Nominee", detail: "Nominated for an Academy Award ('I See the Light') and 2 Golden Globes including Best Animated Feature." },
+        url: "https://www.disneyplus.com/browse/entity-197d29a0-7a57-4eca-afa9-da1c050c5abe",
+        poster: "https://m.media-amazon.com/images/M/MV5BMTAxNDYxMjg0MjNeQTJeQWpwZ15BbWU3MDcyNTk2OTM@._V1_QL75_UX360_.jpg",
+        synopsis: "Creative, big-dreaming Princess Rapunzel has spent her whole life painting murals in a cozy hidden tower with her adorable tiny green chameleon, Pascal — longing to see the glowing lanterns that float across the sky every year on her birthday. When a charming rogue stumbles into her tower, she embarks on a laugh-out-loud journey alongside Maximus, the funniest royal horse in animation.",
+        why: "Literally built in Emilia & Clara's favorite palette — Rapunzel's pastel pink-and-purple gown, cute pastel-green Pascal, a hilarious white horse who practically thinks he's a unicorn, braided flowers, and the breathtaking floating-lantern boat scene! Bright, funny, musical, and genuinely delightful for Joe & Lauren too.",
+        pairingPreview: "Golden braided pretzel sticks & berries · Sparkling purple 'Corona' berry fizz · Flower-braid & lantern craft",
+        snack: "Golden braided honey-wheat pretzels ('Rapunzel's hair!'), fresh raspberries, and purple seedless grapes.",
+        drink: "Pastel purple 'Kingdom of Corona' fizz — sparkling water with a splash of grape-berry juice and frozen blueberries.",
+        activity: "Decorate paper cups with pastel stickers and drop in battery-operated LED tea lights to make glowing 'floating lanterns' for a magical dim-lights dance!"
+      },
+      {
+        id: "k2-5",
+        collection: "k2",
+        collectionName: "Collection 2: Modern Animated Family Classics",
+        title: "Encanto",
+        year: "2021",
+        sortYear: 2021,
+        type: "movie",
+        rating: "PG",
+        runtimeShort: "1h 42m",
+        runtimeFull: "1h 42m (102 min)",
+        runtimeMins: 102,
+        tagLabel: "Pastel Flower Magic",
+        tagValue: "Magical House, Flowers & Sister Love",
+        mood: "Bursting with pastel flowers & music",
+        credits: "Directed by Jared Bush & Byron Howard | Voices of Stephanie Beatriz, María Cecilia Botero, John Leguizamo, Diane Guerrero",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Walt Disney Animation Film)",
+        awards: { tier: "winner", badge: "Oscar · Globe · BAFTA Winner", detail: "Won the Academy Award, Golden Globe, and BAFTA for Best Animated Feature, plus 2 additional Oscar nominations." },
+        url: "https://www.disneyplus.com/browse/entity-328b0ec7-6e50-4ead-aa7f-c8bb92e6f08a",
+        poster: "https://m.media-amazon.com/images/M/MV5BNGEyNzk2M2MtNjBhZS00MzYwLWI0Y2YtYjc5ZWE2MjM0YWE5XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "In a vibrant mountain village in Colombia, every member of the Madrigal family receives a magical gift from their playful living house, Casita — blooming pastel flowers, talking to animals, super strength — except warmhearted Mirabel. When Casita's magic flickers, Mirabel discovers that love and understanding between sisters are the strongest magic of all.",
+        why: "One of the very best zero-scare modern animated classics for ages 3 and 5: there is NO scary villain or monster battle! Instead you get Isabela's explosion of pastel pink and purple flowers, Antonio's adorable rainforest animals, glowing butterflies, and wall-to-wall Lin-Manuel Miranda sing-alongs.",
+        pairingPreview: "Warm mini cheese arepas or quesadillas · Pastel pink hibiscus-berry agua fresca · 'What's Your Magic Door?' drawing",
+        snack: "Warm mini cheese quesadilla triangles (or mini corn arepas with melted mozzarella) paired with sliced mango and pastel pink strawberries.",
+        drink: "Chilled pink strawberry-watermelon 'Casita' agua fresca (blended fruit, water, and a tiny squeeze of lime).",
+        activity: "Fold sheets of paper into 'magic doors' and let Emilia & Clara draw what magical gift lives behind their door (unicorn power, rainbow flowers, talking to puppies!)."
+      },
+
+      // KID COLLECTION 3: KIDS TV SHOWS (UNDER 1 HOUR)
+      {
+        id: "k3-1",
+        collection: "k3",
+        collectionName: "Collection 3: Kids TV Shows & Specials (Under 1 Hour)",
+        title: "Sofia the First: Once Upon a Princess",
+        year: "2012",
+        sortYear: 2012,
+        type: "special",
+        rating: "TV-Y",
+        runtimeShort: "48m",
+        runtimeFull: "48 min (TV Special)",
+        runtimeMins: 48,
+        tagLabel: "Princess Special",
+        tagValue: "Royal Academy, Flying Horse & Cinderella",
+        mood: "Dreamy lavender princess storybook",
+        credits: "Directed by Jamie Mitchell | Voices of Ariel Winter, Sara Ramirez, Darcy Rose Byrnes, Jennifer Hale, Tim Gunn",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Disney Jr. Special)",
+        awards: null,
+        url: "https://www.disneyplus.com/browse/entity-90b48dd9-027e-4429-98ba-80249722bd5d",
+        poster: "https://m.media-amazon.com/images/M/MV5BZGU0ZmQ5YjktOWI5Ny00OWIyLWE1ZTYtMjhmYzE1ZTc5ZWI2XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "When ordinary village girl Sofia's mom marries the kind King of Enchancia, Sofia moves into a pastel castle overnight and receives a glowing purple amulet that lets her talk to woodland animals. Before her first Royal Ball, she learns flying-horse riding, navigates big-sister feelings with Princess Amber, and even gets a surprise visit from Cinderella!",
+        why: "Practically custom-made for Emilia (5) & Clara (3)! It's wrapped in pastel purple and pink, stars a sweet little princess with animal friends and a flying winged horse, focuses on sister kindness with zero scary danger, and wraps up neatly in 48 minutes.",
+        pairingPreview: "Purple berry yogurt bark & vanilla wafers · Pastel lavender berry milk · Make a sparkling 'Amulet' necklace",
+        snack: "Frozen yogurt bark swirled with pink raspberries and purple blueberries alongside crunchy vanilla star cookies.",
+        drink: "Pastel purple 'Enchancia Berry Milk' — milk blended with a handful of blueberries and a splash of vanilla.",
+        activity: "Thread pastel pink, purple, and green cereal loops or big plastic beads onto yarn to create sparkling 'Royal Amulets' that let you talk to stuffed animals."
+      },
+      {
+        id: "k3-2",
+        collection: "k3",
+        collectionName: "Collection 3: Kids TV Shows & Specials (Under 1 Hour)",
+        title: "Tangled: Before Ever After",
+        year: "2017",
+        sortYear: 2017,
+        type: "special",
+        rating: "TV-Y7",
+        runtimeShort: "55m",
+        runtimeFull: "55 min (TV Special)",
+        runtimeMins: 55,
+        tagLabel: "Princess Return",
+        tagValue: "Rapunzel's Storybook Coronation Adventure",
+        mood: "Painted fairy-tale joy & sisterly fun",
+        credits: "Directed by Tom Caulfield & Stephen Sandoval | Voices of Mandy Moore, Zachary Levi, Eden Espinosa, Clancy Brown",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Disney Television Animation Special)",
+        awards: null,
+        url: "https://www.disneyplus.com/browse/entity-350bdda6-ff97-48da-bc34-8a67b43a10c4",
+        poster: "https://m.media-amazon.com/images/M/MV5BZjRlMjEzMDMtMWVmMS00Mjk2LTlhMmMtMzJhOThlZTAyZGM1XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Picking up right after the movie Tangled, spirited Rapunzel prepares for her royal coronation in colorful, storybook-painted Corona while sneaking off for one last carefree adventure outside the castle walls with her trusty lady-in-waiting Cassandra, Pascal, and Maximus — triggering a sparkling new mystery with her golden hair.",
+        why: "The original movie's voice cast (Mandy Moore & Zachary Levi!) and Alan Menken's joyful songs return in a gorgeous hand-painted 2D picture-book style that feels even brighter and gentler than the feature film. At 55 minutes, it's the ultimate 'almost-a-movie' princess treat.",
+        pairingPreview: "Mini pastel cupcakes & sliced peaches · Sparkling golden apple cider · Ribbon-braid & sticker crowns",
+        snack: "Mini vanilla cupcakes with pastel purple frosting (or golden sliced peaches and honey oat bites).",
+        drink: "Chilled sparkling apple cider ('Golden Sun Drop Fizz') poured into cups with fun pastel swirly straws.",
+        activity: "Tie pastel pink, purple, and green yarn ribbons onto a hair clip or headband so Emilia & Clara can twirl with 'magic flowing ribbons' during the songs."
+      },
+      {
+        id: "k3-3",
+        collection: "k3",
+        collectionName: "Collection 3: Kids TV Shows & Specials (Under 1 Hour)",
+        title: "The Velveteen Rabbit",
+        year: "2023",
+        sortYear: 2023,
+        type: "special",
+        rating: "TV-G",
+        runtimeShort: "44m",
+        runtimeFull: "44 min (Apple Original Special)",
+        runtimeMins: 44,
+        tagLabel: "Storybook Gem",
+        tagValue: "Beloved Plush Bunny & Playroom Magic",
+        mood: "Tender, luminous picture-book magic",
+        credits: "Directed by Jennifer Perrott & Rick Thiele | Starring Phoenix Laroche; Voices of Alex Lawther, Helena Bonham Carter, Nicola Coughlan",
+        platform: "Apple TV+",
+        platformNote: "Apple Original — Permanently Included Free with Apple TV+",
+        awards: { tier: "winner", badge: "Emmy & BAFTA Winner", detail: "Winner of the Children's & Family Emmy Award (Phoenix Laroche) and the inaugural 2025 BAFTA TV Craft Award for Children's Craft." },
+        url: "https://tv.apple.com/us/movie/the-velveteen-rabbit/umc.cmc.7kjdwwm5m1cnk7t080steajqz",
+        poster: "https://m.media-amazon.com/images/M/MV5BYTkxNjRjZmQtMDlkMi00MTI0LWExNTEtMDkzN2FhNjI5MWM5XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "When seven-year-old William receives a soft stuffed bunny for Christmas, his love brings the playroom to life in gorgeous hand-drawn 2D animation — complete with a wise old rocking horse and a sparkling Playroom Fairy who reveals the gentle magic of becoming truly 'real.'",
+        why: "A breathtaking, soothing 44-minute gem that feels like curling up with a treasured picture book. Clara (3) will clutch her favorite plushie extra tight, Emilia (5) will adore Nicola Coughlan's shimmering Playroom Fairy, and Joe & Lauren will marvel at the warm craftsmanship (and note: this adaptation keeps the ending extra comforting and gentle).",
+        pairingPreview: "Bunny-ear apple slices & pastel crackers · Warm chamomile-vanilla steamer · Plushie tea party",
+        snack: "Sweet baby carrots (or crisp apple wedges arranged like bunny ears!) with vanilla yogurt dip and bunny-shaped graham crackers.",
+        drink: "Warm 'Cozy Nursery' vanilla milk steamer topped with a gentle dusting of cinnamon.",
+        activity: "Invite Emilia & Clara's favorite stuffed animals onto the couch for a cozy 'Velveteen Plushie Watch Party' with tiny washcloth blankets."
+      },
+      {
+        id: "k3-4",
+        collection: "k3",
+        collectionName: "Collection 3: Kids TV Shows & Specials (Under 1 Hour)",
+        title: "The Snowy Day",
+        year: "2016",
+        sortYear: 2016,
+        type: "special",
+        rating: "TV-Y",
+        runtimeShort: "38m",
+        runtimeFull: "38 min (Amazon Original Special)",
+        runtimeMins: 38,
+        tagLabel: "Caldecott Classic",
+        tagValue: "Ezra Jack Keats's Winter Walk",
+        mood: "Warm, musical snowy-day wonder",
+        credits: "Directed by Jamie Badminton & Rufus Blacklock | Voices of Laurence Fishburne, Regina King, Angela Bassett, Jamie-Lynn Sigler",
+        platform: "Prime Video",
+        platformNote: "Amazon Original — Permanently Included Free with Prime",
+        awards: { tier: "winner", badge: "2× Daytime Emmy Winner", detail: "Won 2 Daytime Emmy Awards including Outstanding Preschool Children's Animated Program." },
+        url: "https://www.primevideo.com/detail/0LTR0KZ63VAUWNQOO7032QYSC0",
+        poster: "https://m.media-amazon.com/images/M/MV5BMmJlODAwZGEtZTM5OS00ZDVkLWIxZmEtMzMwNjU3ZDg1MzEzXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Adapted from Ezra Jack Keats's beloved picture book, little Peter wakes up to a freshly blanketed snowy morning and sets off through his friendly neighborhood to pick up Nana's special holiday macaroni-and-cheese. Along the way he crunches footprints, makes snow angels, and spreads neighborly cheer to a silky soundtrack.",
+        why: "Cozy, low-stimulation, 100% scare-free, and only 38 minutes long — a dreamy winter-afternoon pick in December! The collage-style pastel skies, gentle narrator voice (Laurence Fishburne), and joyful neighborhood warmth charm toddlers, five-year-olds, and parents equally.",
+        pairingPreview: "Mini mac-and-cheese cups & marshmallow 'snowballs' · Warm cocoa with pink marshmallows · Indoor paper-snowflake cutting",
+        snack: "Warm mini cups of creamy mac and cheese (a direct nod to Nana's famous dish!) plus mini marshmallows and white cheddar puffs as edible 'snowballs.'",
+        drink: "Warm kid-temp hot cocoa topped with pastel pink mini marshmallows or a swirl of whipped cream.",
+        activity: "Fold pastel pink, purple, and white coffee filters and snip simple shapes together to tape magical indoor snowflakes onto the window!"
+      },
+      {
+        id: "k3-5",
+        collection: "k3",
+        collectionName: "Collection 3: Kids TV Shows & Specials (Under 1 Hour)",
+        title: "Snoopy Presents: A Summer Musical",
+        year: "2025",
+        sortYear: 2025,
+        type: "special",
+        rating: "G",
+        runtimeShort: "40m",
+        runtimeFull: "40 min (Apple Original Special)",
+        runtimeMins: 40,
+        tagLabel: "Peanuts Musical",
+        tagValue: "Snoopy, Woodstock & Camp Sing-Alongs",
+        mood: "Sunny, toe-tapping Peanuts charm",
+        credits: "Directed by Erik Wiese | Music by Ben Folds, Jeff Morrow & Alan Zachary | Apple TV+ & WildBrain",
+        platform: "Apple TV+",
+        platformNote: "Apple Original — Permanently Included Free with Apple TV+",
+        awards: null,
+        url: "https://tv.apple.com/us/movie/a-summer-musical/umc.cmc.xesgxj0bt8yrrkrunae0wke7",
+        poster: "https://m.media-amazon.com/images/M/MV5BOTk0N2YzYmEtMTA5OC00OGViLThjYWQtMjJiNzAxNzVkNDNmXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Charlie Brown and the Peanuts gang head off to summer camp where first-timer Sally isn't quite sure about nature — until Snoopy and Woodstock uncover a whimsical treasure map and the kids rally together with joyful original songs to celebrate the camp they love.",
+        why: "The first Peanuts musical special in decades (with genuinely catchy Ben Folds songs parents will love too!). At a breezy 40 minutes with zero scary scenes, pastel camp-sky animation, and silly Snoopy & Woodstock beagle-bird antics, it's pure sunshine for both Emilia (5) and Clara (3).",
+        pairingPreview: "Indoor s'mores dip & green grapes · Berry-pink camp lemonade · Living-room 'campfire' sing-along",
+        snack: "Kid-friendly 'Indoor S'mores' trail mix: golden graham cereal squares, mini pastel marshmallows, and sweet berries.",
+        drink: "Fresh pink strawberry lemonade served in camp-style reusable tumblers.",
+        activity: "Make a pretend living-room campfire out of rolled towels and tissue paper, pass a toy flashlight, and dance like Snoopy to the finale song!"
+      },
+
+      // KID COLLECTION 4: KIDS TV SHOWS (UNDER 35 MIN)
+      {
+        id: "k4-1",
+        collection: "k4",
+        collectionName: "Collection 4: Kids TV Shows (Under 35 Min)",
+        title: "Bluey",
+        year: "2018–Present",
+        sortYear: 2018,
+        type: "tv",
+        rating: "TV-Y",
+        runtimeShort: "~7m/ep",
+        runtimeFull: "TV Series · ~7 min/ep (3 Seasons)",
+        runtimeMins: 7,
+        tagLabel: "Sister Favorite",
+        tagValue: "Two Playful Sisters, Fairies & Unicorse",
+        mood: "Hilarious, heartwarming imaginative play",
+        credits: "Created by Joe Brumm | Voices of David McCormack, Melanie Zanetti | Ludo Studio",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (US Streaming Home)",
+        awards: { tier: "winner", badge: "Int'l Emmy & BAFTA Winner", detail: "Winner of the International Emmy Kids Award, BAFTA Children's Award, and Peabody Award for Preschool Programming." },
+        url: "https://www.disneyplus.com/browse/entity-fa6973b9-e7cf-49fb-81a2-d4908e4bf694",
+        poster: "https://m.media-amazon.com/images/M/MV5BYWU1YmQzMjEtMDNjOS00MGIyLWExY2ItZDAzNmU5NWViMGZmXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Boundlessly imaginative blue heeler puppy Bluey and her sweet little sister Bingo turn everyday family moments — bedtime, trips to the park, making breakfast — into hilarious pretend games, pulling Mum and Dad right into the silliness. Every 7-minute episode bursts with pastel Australian sunshine, wit, and heart.",
+        why: "Literally mirrors Emilia (5) and Clara (3)'s exact big-sister / little-sister dynamic! Don't miss the pastel-magical 'Fairies' episode, 'Featherwand,' and the laugh-out-loud unicorn-puppet episode 'Unicorse' — plus Joe & Lauren will laugh (and occasionally tear up!) just as much as the girls.",
+        pairingPreview: "Rainbow fruit 'Pavlova' yogurt cups · Pink berry smoothie · Play 'Keepy Uppy' with a pastel balloon",
+        snack: "Mini 'Pavlova' parfaits — vanilla yogurt topped with strawberries, kiwi, blueberries, and crushed meringue cookies (a playful nod to Bandit's famous episode!).",
+        drink: "Chilled pink raspberry-banana smoothie with a tiny paper umbrella.",
+        activity: "Blow up a pastel pink or purple balloon for a 5-minute living-room game of 'Keepy Uppy' — don't let the balloon touch the floor!"
+      },
+      {
+        id: "k4-2",
+        collection: "k4",
+        collectionName: "Collection 4: Kids TV Shows (Under 35 Min)",
+        title: "Sofia the First",
+        year: "2013–2018",
+        sortYear: 2013,
+        type: "tv",
+        rating: "TV-Y",
+        runtimeShort: "~22m/ep",
+        runtimeFull: "TV Series · ~22 min/ep (4 Seasons)",
+        runtimeMins: 22,
+        tagLabel: "Princess Series",
+        tagValue: "Royal Prep, Minimus & Princess Guests",
+        mood: "Sweet lavender princess adventures",
+        credits: "Created by Craig Gerber | Voices of Ariel Winter, Sara Ramirez, Wayne Brady, Tim Gunn",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Plus 2026 Sequel 'Royal Magic')",
+        awards: { tier: "winner", badge: "3× Daytime Emmy Winner", detail: "Won 3 Daytime Emmy Awards (11 nominations) and the Annie Award for Best Preschool Animated Production." },
+        url: "https://www.disneyplus.com/browse/entity-bc455c45-a11d-43fe-ac7d-3afdfc264909",
+        poster: "https://m.media-amazon.com/images/M/MV5BMjQ2NjI5MDk0Nl5BMl5BanBnXkFtZTgwOTk5MjE0MDE@._V1_QL75_UX360_.jpg",
+        synopsis: "Follow young Princess Sofia at Royal Prep Academy — where Flora, Fauna, and Merryweather are her teachers! Each gentle 22-minute musical episode explores kindness, sharing, and bravery alongside her rabbit best friend Clover, her flying purple-winged horse Minimus, and regular surprise visits from classic Disney Princesses.",
+        why: "Peak princess-and-magical-horse joy built specifically for ages 3–5, with soft pastel purples, catchy gentle songs, and zero frightening scares. Bonus: if Emilia & Clara blaze through these 4 seasons, the brand-new 2026 sequel series 'Sofia the First: Royal Magic' is waiting right next to it on Disney+!",
+        pairingPreview: "Star-shaped PB&J tea sandwiches · Pink 'Clover' berry cooler · Royal Prep sticker-crown decorating",
+        snack: "Mini star-cut sunbutter-or-cream-cheese & berry jam tea sandwiches with crisp green cucumber rounds.",
+        drink: "Chilled pink strawberry-infused water (or diluted cranberry-apple juice) in royal 'goblet' cups.",
+        activity: "Cut simple paper crowns from pastel pink, purple, and mint construction paper and let the girls decorate them with star and unicorn stickers."
+      },
+      {
+        id: "k4-3",
+        collection: "k4",
+        collectionName: "Collection 4: Kids TV Shows (Under 35 Min)",
+        title: "Trolls: TrollsTopia",
+        year: "2020–2022",
+        sortYear: 2020,
+        type: "tv",
+        rating: "TV-Y7",
+        runtimeShort: "~23m/ep",
+        runtimeFull: "TV Series · ~23 min/ep (Two 11m Stories)",
+        runtimeMins: 23,
+        tagLabel: "Rainbow Glitter Pop",
+        tagValue: "Queen Poppy's Pastel Musical Village",
+        mood: "Glittery pastel rainbows & upbeat songs",
+        credits: "Developed by Matthew Beans | Voices of Amanda Leighton, Skylar Astin, Ron Funches | DreamWorks Animation",
+        platform: "Hulu",
+        platformNote: "Hulu & Peacock Original — Included Free via Spotify + Hulu",
+        awards: null,
+        url: "https://www.hulu.com/series/trolls-trollstopia-a5f2363f-ecc2-494e-9cf9-b896f6d7e574",
+        poster: "https://m.media-amazon.com/images/M/MV5BNWRjYzI1MzQtM2Q1ZS00NGM2LWE3OTUtMjAyYTQxMTA4YTJiXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Ever-optimistic pink-haired Queen Poppy invites Trolls from every musical tribe — Classical, Funk, Country, Techno, and Rock — to live together in one sparkling rainbow neighborhood called TrollsTopia. Each episode delivers two breezy 11-minute tales of friendship, glitter cupcakes, and joyful dance breaks.",
+        why: "It's literally a pastel pink, purple, green, and rainbow explosion starring a cheerful pink queen who solves every problem with hugs, songs, and creativity! Zero scary villains, easy 11-minute half-episodes if Clara wants a shorter watch, and nonstop giggles for Emilia.",
+        pairingPreview: "Rainbow sprinkle yogurt dip & fruit · Pastel pink berry fizz · Living-room 'Hug Time' freeze dance",
+        snack: "Rainbow-sprinkle vanilla yogurt bowl for dipping strawberries, banana slices, and pastel animal crackers.",
+        drink: "Sparkling pink strawberry-mint 'TrollsTopia Fizz' with colorful paper straws.",
+        activity: "Put on your favorite upbeat song for a 5-minute 'Trolls Freeze Dance' — every time the music pauses, shout 'HUG TIME!' for a giant family group hug."
+      },
+      {
+        id: "k4-4",
+        collection: "k4",
+        collectionName: "Collection 4: Kids TV Shows (Under 35 Min)",
+        title: "Wishenpoof!",
+        year: "2015–2019",
+        sortYear: 2015,
+        type: "tv",
+        rating: "TV-Y",
+        runtimeShort: "~23m/ep",
+        runtimeFull: "TV Series · ~23 min/ep (2 Seasons)",
+        runtimeMins: 23,
+        tagLabel: "Fairy Wish Magic",
+        tagValue: "Sparkly Fairy Girl & Teddy Bear Sidekick",
+        mood: "Whimsical pastel fairy sparkles",
+        credits: "Created by Angela C. Santomero (Blue's Clues, Daniel Tiger) | Voices of Addison Holley, Scott McCord | Amazon Studios",
+        platform: "Prime Video",
+        platformNote: "Amazon Original — Permanently Included Free with Prime",
+        awards: null,
+        url: "https://www.primevideo.com/detail/0FV2UWTZFYSNC8SIMX2CCZ9DSA",
+        poster: "https://m.media-amazon.com/images/M/MV5BNTgxNjQ0NTItZTA5OC00ZGZhLWJjZWMtZWIyZDMyMDUzZTIzXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Sweet little fairy girl Bianca lives in sparkling Wish World with her mom, baby brother, and talkative teddy bear Bob — and she has 'Wish Magic' to make imaginative wishes come true! When her big wishes create funny preschool mix-ups, Bianca learns how to think creatively and make kind choices.",
+        why: "Created by the genius behind Blue's Clues and Daniel Tiger's Neighborhood, this hidden Prime Original gem is wrapped in soft pastel pinks, purples, and fairy wings! Gentle pacing, zero scares, and magical wish-wand sparkles tailor-made for a 3-year-old and 5-year-old watching side by side.",
+        pairingPreview: "Star-shaped watermelon & cheddar stars · Pastel pink & mint 'Wish Potion' · Magic wish-jar drawing",
+        snack: "Star-shaped slices of sweet watermelon or cantaloupe alongside mild cheddar stars and crisp rice cakes.",
+        drink: "Sparkling 'Wish Potion' — cold water with muddled strawberries and a fresh mint leaf that shimmers when stirred.",
+        activity: "Create a 'Family Wish Jar' where Emilia & Clara each draw or tell one silly wish (like 'ride a rainbow unicorn to ice cream land!') to share at dinner."
+      },
+      {
+        id: "k4-5",
+        collection: "k4",
+        collectionName: "Collection 4: Kids TV Shows (Under 35 Min)",
+        title: "Frog and Toad",
+        year: "2023–2024",
+        sortYear: 2023,
+        type: "tv",
+        rating: "TV-G",
+        runtimeShort: "~24m/ep",
+        runtimeFull: "TV Series · ~24 min/ep (Two 11m Tales)",
+        runtimeMins: 24,
+        tagLabel: "Cozy Storybook",
+        tagValue: "Arnold Lobel's Classic Best Friends",
+        mood: "Peaceful pastel-green storybook charm",
+        credits: "Developed by Rob Hoegee | Voices of Nat Faxon, Kevin Michael Richardson, Ron Funches, Fortune Feimster",
+        platform: "Apple TV+",
+        platformNote: "Apple Original — Permanently Included Free with Apple TV+",
+        awards: { tier: "nominee", badge: "Emmy Nominee", detail: "Nominated at the Children's & Family Emmy Awards for Animated Preschool Storytelling & Voice Craft." },
+        url: "https://tv.apple.com/us/show/frog-and-toad/umc.cmc.xvcgt6ied9s3atejpk92tv1h",
+        poster: "https://m.media-amazon.com/images/M/MV5BY2M3NzE1NTYtZGJjMS00NTVjLWI5YTktMDM5ZDRjZGJmMWY0XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Based on Arnold Lobel's cherished Caldecott-honored books, adventurous Frog and cozy homebody Toad spend their pastel-green meadow days flying kites, baking far too many cookies, hunting for a lost button, and looking out for one another in every season.",
+        why: "The ultimate calm wind-down show before naps or dinner: soft watercolor greens, zero villains, genuinely witty gentle humor that Joe & Lauren will chuckle at, and two crisp 11-minute stories per episode that work effortlessly for both Clara (3) and Emilia (5).",
+        pairingPreview: "Warm mini chocolate-chip cookies & apple slices · Mint-honey iced herbal tea · 'Lost Button' scavenger hunt",
+        snack: "Two warm mini chocolate-chip cookies (a nod to Toad's famous 'Willpower' cookie episode!) paired with crisp green apple slices.",
+        drink: "Chilled mild apple-mint 'Meadow Tea' (or cold milk for cookie dunking!).",
+        activity: "Hide 5 colorful big craft buttons (or pastel pom-poms) in plain sight around the living room for a gentle 'Find Toad's Lost Button!' treasure hunt."
+      },
+
+      // KID COLLECTION 5: EDUCATIONAL SHOWS
+      {
+        id: "k5-1",
+        collection: "k5",
+        collectionName: "Collection 5: Playful Educational Shows",
+        title: "Tumble Leaf",
+        year: "2014–2019",
+        sortYear: 2014,
+        type: "tv",
+        rating: "TV-Y",
+        runtimeShort: "~24m/ep",
+        runtimeFull: "TV Series · ~24 min/ep (4 Seasons)",
+        runtimeMins: 24,
+        tagLabel: "Early Science & Play",
+        tagValue: "Fig the Fox's Stop-Motion Discovery",
+        mood: "Soothing, tactile curiosity & wonder",
+        credits: "Created by Drew Hodges | Bix Pix Entertainment | Amazon Studios",
+        platform: "Prime Video",
+        platformNote: "Amazon Original — Permanently Included Free with Prime",
+        awards: { tier: "winner", badge: "6× Daytime Emmy Winner", detail: "Winner of 6 Daytime Emmy Awards including Outstanding Preschool Children's Animated Program and Individual Achievement in Animation." },
+        url: "https://www.primevideo.com/detail/0M4X5PMBHAPF9G1VNG2W3T77M5",
+        poster: "https://m.media-amazon.com/images/M/MV5BNzMwODVmMDgtMWJmNC00ZGU4LTgxNGYtYThkYTM1YjZjZmE1XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "In a whimsical handmade stop-motion world, a curious little blue fox named Fig and his caterpillar pal Stick open their 'Finding Place' chest each morning to discover an everyday object — a mirror, a ribbon, a shadow, a seashell — and playfully experiment to learn how the world works.",
+        why: "Widely praised by early-childhood educators as one of the finest preschool science shows ever made! Completely gentle and low-stimulation for Clara (3), full of clever cause-and-effect discovery for Emilia (5), and visually gorgeous handmade stop-motion that feels calming for parents too.",
+        pairingPreview: "Rainbow veggie & fruit 'Finding Tray' · Pastel berry-banana milk · Mystery 'Finding Box' touch game",
+        snack: "A colorful 'Finding Tray' bento: snap peas, purple berries, pink strawberries, cheddar cubes, and pretzel sticks.",
+        drink: "Creamy pink berry-banana milk in easy-grip cups.",
+        activity: "Put 3 safe everyday household items (a fuzzy pom-pom, a smooth spoon, a crinkled ribbon) inside a shoebox and let Emilia & Clara guess what's in their 'Finding Place' by touch!"
+      },
+      {
+        id: "k5-2",
+        collection: "k5",
+        collectionName: "Collection 5: Playful Educational Shows",
+        title: "Curious George",
+        year: "2006–2022",
+        sortYear: 2006,
+        type: "tv",
+        rating: "TV-Y",
+        runtimeShort: "~24m/ep",
+        runtimeFull: "TV Series · ~24 min/ep (15 Seasons)",
+        runtimeMins: 24,
+        tagLabel: "Early STEM & Math",
+        tagValue: "Counting, Engineering & Playful Curiosity",
+        mood: "Cheerful, classic storybook STEM",
+        credits: "Developed by Joe Fallon | Voices of Frank Welker, Jeff Bennett, Rino Romano | Universal Animation",
+        platform: "Peacock",
+        platformNote: "Included Free with Peacock Premium (Permanent Universal Home)",
+        awards: { tier: "winner", badge: "2× Daytime Emmy Winner", detail: "Won 2 Daytime Emmy Awards for Outstanding Children's Animated Program, praised for early math, science, and engineering concepts." },
+        url: "https://www.peacocktv.com/watch-online/tv/curious-george/8456220604370545112",
+        poster: "https://m.media-amazon.com/images/M/MV5BNTJjNDNlMmUtNzkxNi00ZDMwLThlMjItNDIyZGY5Y2U4MTk3XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Everyone's favorite mischievous little monkey explores the city and the country with the ever-patient Man with the Yellow Hat — turning simple questions like 'How do sailboats float?' or 'How do you measure pancakes?' into gentle, laugh-out-loud adventures in early math, science, and engineering.",
+        why: "Timeless, gentle, and brilliantly educational without ever feeling like a lecture! Clara (3) adores George's expressive monkey antics and soothing narration, while Emilia (5) loves predicting how George will solve each counting or building puzzle.",
+        pairingPreview: "Banana-slice coins & peanut-butter toast · Sunny banana-honey smoothie · Sink-or-float kitchen science",
+        snack: "Sliced banana 'counting coins' with whole-grain mini crackers and a dollop of sunbutter or peanut butter for dipping.",
+        drink: "Creamy banana-vanilla smoothie (tinted lightly green with a tiny spinach leaf or pink with two strawberries!).",
+        activity: "Fill a mixing bowl with water for a 5-minute Curious George 'Sink or Float?' experiment using safe toys, a plastic spoon, a grape, and a cork."
+      },
+      {
+        id: "k5-3",
+        collection: "k5",
+        collectionName: "Collection 5: Playful Educational Shows",
+        title: "Stillwater",
+        year: "2020–Present",
+        sortYear: 2020,
+        type: "tv",
+        rating: "TV-Y",
+        runtimeShort: "~24m/ep",
+        runtimeFull: "TV Series · ~24 min/ep (4 Seasons)",
+        runtimeMins: 24,
+        tagLabel: "Mindfulness & Empathy",
+        tagValue: "Wise Panda Neighbor & Big Feelings",
+        mood: "Serene watercolor calm & kindness",
+        credits: "Developed by Rob Hoegee (Based on 'Zen Shorts' by Jon J Muth) | Voices of James Sie, Eva Ariel Binder, Tucker Chandler",
+        platform: "Apple TV+",
+        platformNote: "Apple Original — Permanently Included Free with Apple TV+",
+        awards: { tier: "winner", badge: "Emmy & Peabody Winner", detail: "Winner of the Peabody Award, Daytime Emmy Award, and Children's & Family Emmy Award for inspiring empathy and mindfulness." },
+        url: "https://tv.apple.com/us/show/stillwater/umc.cmc.3czcagetjq31vvbgkkyp1xiao",
+        poster: "https://m.media-amazon.com/images/M/MV5BMmVkZDZhNWMtYzZmNC00MGY1LWJiMTYtMzgxMDgwNTY0ZjcwXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Siblings Karl, Addy, and Michael live next door to Stillwater, a gentle, tea-loving giant panda with a serene bamboo garden. Whenever someone feels frustrated, jealous, or impatient, Stillwater shares a shimmering watercolor fable that helps the kids take a deep breath and see things with kindness.",
+        why: "Parents swear by Stillwater for good reason — it actually lowers the energy in the room! Each episode teaches real emotional regulation tools (like 'flower breath' and patience between siblings) in a soothing, zero-scare tone that helps both Emilia (5) and Clara (3) wind down peacefully.",
+        pairingPreview: "Crisp cucumber stars & sweet mandarin segments · Warm honey-apple 'panda tea' · Rainbow deep-breath stretch",
+        snack: "Crisp cucumber slices, sweet mandarin orange segments, and light puffed rice snacks served in a serene 'garden bowl.'",
+        drink: "Warm diluted apple juice with a drop of honey ('Stillwater's Cozy Garden Tea').",
+        activity: "Try 'Rainbow Breathing' together: trace an imaginary rainbow over your head as you breathe in slowly, then float your hands down like soft pastel clouds as you breathe out."
+      },
+      {
+        id: "k5-4",
+        collection: "k5",
+        collectionName: "Collection 5: Playful Educational Shows",
+        title: "Doc McStuffins",
+        year: "2012–2020",
+        sortYear: 2012,
+        type: "tv",
+        rating: "TV-Y",
+        runtimeShort: "~24m/ep",
+        runtimeFull: "TV Series · ~24 min/ep (5 Seasons)",
+        runtimeMins: 24,
+        tagLabel: "Health & Empathy",
+        tagValue: "Backyard Toy Clinic & Purple Dragon Pal",
+        mood: "Warm, reassuring pastel toy-clinic fun",
+        credits: "Created by Chris Nee | Voices of Kiara Muhammad, Loretta Devine, Robbie Rist, Lara Jill Miller",
+        platform: "Disney+",
+        platformNote: "Included Free with Disney+ Premium (Permanent Disney Jr. Series)",
+        awards: { tier: "nominee", badge: "Daytime Emmy Nominee", detail: "Multiple Daytime Emmy Award Nominee and Peabody Award Winner celebrated for teaching empathy, health, and wellness." },
+        url: "https://www.disneyplus.com/browse/entity-e6d3337a-4efc-4143-97e1-afc505a40a48",
+        poster: "https://m.media-amazon.com/images/M/MV5BYmZkZDlkYjAtOGY1Ny00OTQ3LTgyOGItYzdjMWQ1MjYzZGY3XkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "Six-year-old Dottie 'Doc' McStuffins puts on her sparkling purple stethoscope and brings her stuffed animals to life inside her backyard playhouse clinic. Together with cuddly Lambie, purple dragon Stuffy, and hippo nurse Hallie, Doc gently diagnoses every toy's 'boo-boo' while singing cheerful checkup songs.",
+        why: "Wrapped in pink and purple sparkles with adorable plush companions, Doc McStuffins teaches real-world empathy, handwashing, nutrition, and takes the fear completely out of doctor checkups — huge win for both 3-year-old Clara and 5-year-old Emilia!",
+        pairingPreview: "Rainbow fruit 'Checkup Skewers' · Pink berry vitamin smoothie · Stuffed-animal clinic checkup",
+        snack: "Bright 'Time for Your Checkup' fruit cup — strawberries, green grapes, and blueberries with crunchy whole-grain heart crackers.",
+        drink: "Pastel pink 'Super Healthy' strawberry-yogurt smoothie in colorful cups.",
+        activity: "Set up a 5-minute stuffed-animal clinic on the rug — let Emilia & Clara take turns giving favorite plushies pretend heartbeats, cozy Band-Aid stickers, and big 'Lambie cuddles!'"
+      },
+      {
+        id: "k5-5",
+        collection: "k5",
+        collectionName: "Collection 5: Playful Educational Shows",
+        title: "Wonder Pets: In the City",
+        year: "2024–Present",
+        sortYear: 2024,
+        type: "tv",
+        rating: "TV-Y",
+        runtimeShort: "~24m/ep",
+        runtimeFull: "TV Series · ~24 min/ep (2 Seasons)",
+        runtimeMins: 24,
+        tagLabel: "Music & Teamwork",
+        tagValue: "Opera-Singing Pets Rescuing Baby Animals",
+        mood: "Joyful musical teamwork & cute animals",
+        credits: "Developed by Jennifer Oxley | Voices of Victoria Scola-Giampapa, Vanessa Huszar, Christopher Sean Cooper Jr.",
+        platform: "Apple TV+",
+        platformNote: "Apple Original — Permanently Included Free with Apple TV+",
+        awards: { tier: "winner", badge: "Children's Emmy Winner", detail: "Winner at the 4th Children's & Family Emmy Awards for Preschool Musical Storytelling and Animation." },
+        url: "https://tv.apple.com/us/show/wonder-pets-in-the-city/umc.cmc.dsa24wciry96i1e8dcq0b9sm",
+        poster: "https://m.media-amazon.com/images/M/MV5BYTYyNTJiYmMtYTk4OC00NDQzLWIzN2YtNGMwYWVjZjQwNzkxXkEyXkFqcGc@._V1_QL75_UX360_.jpg",
+        synopsis: "After the kids leave their New York City kindergarten classroom, three adorable classroom pets — Izzy the guinea pig, Zuri the fluffy bunny, and Tate the friendly snake — hop into their handmade Jetcar and sing miniature operas as they travel the globe helping baby animals through teamwork.",
+        why: "Bursting with adorable baby animals, gentle sung-through music (every episode introduces kids to real orchestral & global music styles!), and a rock-solid message that 'What's gonna work? Teamwork!' — sweet, gentle, and super engaging for both 3- and 5-year-old sisters.",
+        pairingPreview: "Crisp celery & sweet-pepper 'bunny crunch' · Pastel green melon-apple cooler · Build a pillow 'Jetcar' rescue",
+        snack: "Sweet red-bell-pepper strips, crisp cucumber coins, and apple slices with creamy hummus or ranch ('Zuri the Bunny's Crunchy Garden Plate').",
+        drink: "Refreshing pastel green honeydew-apple (or pear-mint) cooler in fun straws.",
+        activity: "Team up to build a 'Jetcar' from a laundry basket and pillows, then rescue a stranded stuffed animal from across the living room together!"
+      }
+    ];
+
+    const KID_DEFAULT_TASTE_NOTES = [
+      "Emilia (age 5) and Clara (age 3) love princesses, unicorns, rainbows, pastel magic, cute animals, and sing-along songs.",
+      "Nothing too scary — keep villains gentle, stories warm, and pacing cozy enough for a 3-year-old."
+    ];
+
+    const KID_DEFAULT_VETOED_BY = {};
+    const KID_DEFAULT_REPLACEMENTS = {};
+
     const EDITOR_NAMES_BY_EMAIL = {
       "misserij@gmail.com": "Joe",
       "lauren.misseri@gmail.com": "Lauren"
@@ -3482,11 +5051,110 @@
     const AI_PRIMARY_MODEL = "gemini-4-hydrogen";
     const AI_FALLBACK_MODEL = "gemini-3.8-flash";
 
-    const sharedDocRef = doc(db, "watchlist", "shared");
+    const MODE_STORAGE_KEY = "watchlist_active_mode_v1";
+    const ADULT_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235F4B32'/%3E%3Cpath d='M16 6l2.4 7.4H26l-6.2 4.5 2.4 7.4L16 20.8 9.8 25.3l2.4-7.4L6 13.4h7.6z' fill='%23FFF8E1'/%3E%3C/svg%3E";
+    const KID_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D66BA8'/%3E%3Cstop offset='55%25' stop-color='%238F5CC2'/%3E%3Cstop offset='100%25' stop-color='%2363C196'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M7 22h18M9 19L7 11l5 4 4-6 4 6 5-4-2 8H9z' fill='none' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+
+    const MODE_CONFIGS = {
+      adult: {
+        mode: "adult",
+        collections: COLLECTIONS,
+        watchlist: WATCHLIST,
+        baseSlotIds: new Set(WATCHLIST.map((i) => i.id)),
+        baseById: new Map(WATCHLIST.map((i) => [i.id, i])),
+        defaultTasteNotes: DEFAULT_TASTE_NOTES,
+        defaultVetoedBy: DEFAULT_VETOED_BY,
+        defaultReplacements: DEFAULT_REPLACEMENTS,
+        docRef: doc(db, "watchlist", "shared"),
+        storageKey: "joe_lauren_watchlist_state_v2",
+        legacyStorageKey: "joe_lauren_watchlist_state_v1",
+        favicon: ADULT_FAVICON,
+        pageTitle: "Joe & Lauren's Watchlist — Curated Movies & TV",
+        siteTitle: "Joe & Lauren's Watchlist",
+        subtitleHtml: "<em>Curated Movies &amp; TV for Free-Time Viewing</em> &middot; 30&nbsp;Recommendations Across 6&nbsp;Collections &middot; Updated&nbsp;Dec&nbsp;15,&nbsp;2026",
+        infoHtml: "<strong>Included Subscriptions Only (Zero Rentals or Add-Ons):</strong> Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video. Unsubscribed services (Netflix, Max, Paramount+) are excluded. Vetoing any pick automatically asks Gemini AI (via Firebase AI Logic) for a tailored replacement using your Taste Notes.",
+        collectionsHeading: "6 Collections",
+        notesBtnLabel: "Taste Notes",
+        searchPlaceholder: "Search titles, awards, actors, wines, moods... (press /)",
+        footerSummary: "Joe & Lauren's Watchlist · 30 Picks Verified Free on Active US Subscriptions as of Dec 15, 2026",
+        whyLabel: "Why It Works for Joe & Lauren",
+        pairingTitle: "Themed Pairing Menu",
+        pairingSubtitle: "Matched to the title's setting & mood",
+        pairingLabels: ["Wine", "Beer", "Food"],
+        cardPairingLabel: "Pairing",
+        cardDetailLabel: "Full guide & pairings →",
+        copyLabel: "Copy Date-Night Plan",
+        copyToast: "Date-night plan copied to clipboard",
+        saveToast: "Saved for an upcoming date night",
+        saveAria: "Save for next date night",
+        vetoedModalTitle: "Vetoed Picks & Replacements",
+        vetoedModalIntro: "When Joe or Lauren vetoes a title, it moves here and a fresh recommendation takes its place automatically. Click <strong>Undo Veto</strong> to restore a title to its original slot.",
+        notesModalTitle: "Taste Notes & Feedback (Used by Gemini AI)",
+        notesModalIntro: "Seeded from the <strong>Notes and feedback</strong> tab of your Google Doc. Gemini reads every note below when generating a live replacement for a vetoed pick.",
+        notesPlaceholder: 'Add feedback on a show or movie (e.g., "Loved Slow Horses — want more sharp British spy banter")…',
+        runtimeOptions: [
+          { value: "all", label: "Any Runtime", short: "Any Runtime" },
+          { value: "tv", label: "Weeknight TV (25–55m/ep)", short: "TV Series" },
+          { value: "limited", label: "Limited Series (6–8 eps)", short: "Limited Series" },
+          { value: "under2h", label: "Movies Under 2 Hours", short: "Under 2h" },
+          { value: "2hplus", label: "Weekend Movies (2h+)", short: "2h+ Movies" }
+        ]
+      },
+      kids: {
+        mode: "kids",
+        collections: KID_COLLECTIONS,
+        watchlist: KID_WATCHLIST,
+        baseSlotIds: new Set(KID_WATCHLIST.map((i) => i.id)),
+        baseById: new Map(KID_WATCHLIST.map((i) => [i.id, i])),
+        defaultTasteNotes: KID_DEFAULT_TASTE_NOTES,
+        defaultVetoedBy: KID_DEFAULT_VETOED_BY,
+        defaultReplacements: KID_DEFAULT_REPLACEMENTS,
+        docRef: doc(db, "watchlist", "kids"),
+        storageKey: "emilia_clara_watchlist_state_v1",
+        legacyStorageKey: null,
+        favicon: KID_FAVICON,
+        pageTitle: "Emilia & Clara's Watchlist — Kid Mode",
+        siteTitle: "Emilia & Clara's Watchlist",
+        subtitleHtml: "<em>Magical Movies &amp; Shows for Emilia (5) &amp; Clara (3)</em> &middot; 25&nbsp;Kid-Safe Picks Across 5&nbsp;Collections &middot; Updated&nbsp;Dec&nbsp;15,&nbsp;2026",
+        infoHtml: "<strong>Kid-Safe Subscriptions Only (Ages 3 &amp; 5, Nothing Too Scary):</strong> Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video — tailored for princess, unicorn, and rainbow fans with snack, drink, and activity ideas. Vetoing any pick automatically asks Gemini AI for a fresh kid-safe replacement using Emilia &amp; Clara's Notes.",
+        collectionsHeading: "5 Kid Collections",
+        notesBtnLabel: "Kids Notes",
+        searchPlaceholder: "Search princesses, unicorns, snacks… (press /)",
+        footerSummary: "Emilia & Clara's Watchlist · 25 Kid-Safe Picks Verified Free on Active US Subscriptions as of Dec 15, 2026",
+        whyLabel: "Why It Works for Emilia & Clara",
+        pairingTitle: "Movie-Time Magic Menu",
+        pairingSubtitle: "Kid-friendly snack, drink & tie-in activity",
+        pairingLabels: ["Snack", "Drink", "Activity"],
+        cardPairingLabel: "Fun Plan",
+        cardDetailLabel: "Full guide & fun plan →",
+        copyLabel: "Copy Movie-Time Plan",
+        copyToast: "Movie-time plan copied to clipboard",
+        saveToast: "Saved for Emilia & Clara's next movie time",
+        saveAria: "Save for next movie time",
+        vetoedModalTitle: "Kid Mode — Vetoed Picks & Replacements",
+        vetoedModalIntro: "When Joe or Lauren vetoes a kid pick, it moves here and Gemini finds a fresh kid-safe replacement for Emilia &amp; Clara automatically. Click <strong>Undo Veto</strong> to restore a title.",
+        notesModalTitle: "Emilia & Clara's Taste Notes (Used by Gemini AI)",
+        notesModalIntro: "Notes on what Emilia (5) &amp; Clara (3) love or find too scary. Gemini reads every note below when generating a live kid-safe replacement for a vetoed pick.",
+        notesPlaceholder: 'Add kid feedback (e.g., "Clara loved Sofia the First — more sparkly princesses & unicorns, no storms")…',
+        runtimeOptions: [
+          { value: "all", label: "Any Runtime", short: "Any Runtime" },
+          { value: "under35", label: "Quick Shows (Under 35m)", short: "Under 35m" },
+          { value: "under1h", label: "Specials & Shows (35–55m)", short: "Under 1h" },
+          { value: "movie", label: "Family Movies (1h+)", short: "Movies" },
+          { value: "educational", label: "Educational Shows", short: "Educational" }
+        ]
+      }
+    };
+
     const editorProbeRef = doc(db, "access", "editor");
 
-    const BASE_SLOT_IDS = new Set(WATCHLIST.map((i) => i.id));
-    const BASE_BY_ID = new Map(WATCHLIST.map((i) => [i.id, i]));
+    function getModeConfig(mode = state.mode) {
+      return MODE_CONFIGS[mode === "kids" ? "kids" : "adult"];
+    }
+
+    function isKidMode(mode = state.mode) {
+      return mode === "kids";
+    }
 
     function sanitizeHttpsUrl(raw, allowedHosts = null) {
       if (typeof raw !== "string" || !raw.trim()) return "";
@@ -3514,15 +5182,17 @@
       return `https://www.primevideo.com/search/ref=atv_nb_sr?phrase=${q}`;
     }
 
-    function sanitizeReplacementItem(raw, slotId) {
-      if (!raw || typeof raw !== "object" || !BASE_SLOT_IDS.has(slotId)) return null;
-      const base = BASE_BY_ID.get(slotId);
+    function sanitizeReplacementItem(raw, slotId, mode = state.mode) {
+      const cfg = getModeConfig(mode);
+      if (!raw || typeof raw !== "object" || !cfg.baseSlotIds.has(slotId)) return null;
+      const base = cfg.baseById.get(slotId);
       const id = typeof raw.id === "string" && raw.id.trim() ? raw.id.trim().slice(0, 60) : "";
       const title = typeof raw.title === "string" && raw.title.trim() ? raw.title.trim().slice(0, 140) : "";
       if (!id || !title) return null;
 
       const platform = ALLOWED_PLATFORMS.includes(raw.platform) ? raw.platform : base.platform;
-      const type = ["movie", "tv", "limited"].includes(raw.type) ? raw.type : base.type;
+      const allowedTypes = mode === "kids" ? ["movie", "special", "tv"] : ["movie", "tv", "limited"];
+      const type = allowedTypes.includes(raw.type) ? raw.type : base.type;
       const year = String(raw.year || "").trim().slice(0, 24) || "2024";
       const parsedYear = parseInt(year.match(/\d{4}/)?.[0] || String(raw.sortYear || "2024"), 10);
       const sortYear = Number.isFinite(parsedYear) ? parsedYear : 2024;
@@ -3556,6 +5226,19 @@
         ? raw.searchQueries.filter((q) => typeof q === "string" && q.trim()).map((q) => q.trim().slice(0, 120)).slice(0, 3)
         : [];
 
+      const defaultRating = mode === "kids" ? (type === "movie" ? "G" : "TV-Y") : "PG-13";
+      const pairingFields = mode === "kids"
+        ? {
+            snack: String(raw.snack || raw.wine || "").trim().slice(0, 400),
+            drink: String(raw.drink || raw.beer || "").trim().slice(0, 400),
+            activity: String(raw.activity || raw.food || "").trim().slice(0, 450)
+          }
+        : {
+            wine: String(raw.wine || "").trim().slice(0, 400),
+            beer: String(raw.beer || "").trim().slice(0, 400),
+            food: String(raw.food || "").trim().slice(0, 450)
+          };
+
       return {
         id,
         slotId,
@@ -3565,8 +5248,8 @@
         year,
         sortYear,
         type,
-        rating: String(raw.rating || "PG-13").trim().slice(0, 16),
-        runtimeShort: String(raw.runtimeShort || `${Math.floor(runtimeMins / 60)}h ${runtimeMins % 60}m`).trim().slice(0, 40),
+        rating: String(raw.rating || defaultRating).trim().slice(0, 16),
+        runtimeShort: String(raw.runtimeShort || (runtimeMins >= 60 ? `${Math.floor(runtimeMins / 60)}h ${runtimeMins % 60}m` : `${runtimeMins}m`)).trim().slice(0, 40),
         runtimeFull: String(raw.runtimeFull || raw.runtimeShort || `${runtimeMins} min`).trim().slice(0, 60),
         runtimeMins,
         tagLabel: String(raw.tagLabel || base.tagLabel).trim().slice(0, 40),
@@ -3581,9 +5264,7 @@
         synopsis: String(raw.synopsis || "").trim().slice(0, 800),
         why: String(raw.why || "").trim().slice(0, 900),
         pairingPreview: String(raw.pairingPreview || "").trim().slice(0, 180),
-        wine: String(raw.wine || "").trim().slice(0, 400),
-        beer: String(raw.beer || "").trim().slice(0, 400),
-        food: String(raw.food || "").trim().slice(0, 450),
+        ...pairingFields,
         replacesId: String(raw.replacesId || slotId).trim().slice(0, 60),
         replacesTitle: String(raw.replacesTitle || base.title).trim().slice(0, 140),
         generatedBy: raw.generatedBy === "gemini" ? "gemini" : "curated",
@@ -3593,7 +5274,8 @@
       };
     }
 
-    function normalizeSharedData(raw) {
+    function normalizeSharedData(raw, mode = "adult") {
+      const cfg = getModeConfig(mode);
       const cleanSet = (arr) =>
         new Set(
           Array.isArray(arr)
@@ -3630,9 +5312,9 @@
       const replacements = {};
       if (raw && raw.replacements && typeof raw.replacements === "object" && !Array.isArray(raw.replacements)) {
         for (const [slotId, arr] of Object.entries(raw.replacements)) {
-          if (!BASE_SLOT_IDS.has(slotId) || !Array.isArray(arr)) continue;
+          if (!cfg.baseSlotIds.has(slotId) || !Array.isArray(arr)) continue;
           const cleaned = arr
-            .map((item) => sanitizeReplacementItem(item, slotId))
+            .map((item) => sanitizeReplacementItem(item, slotId, mode))
             .filter(Boolean)
             .slice(0, 10);
           if (cleaned.length > 0) {
@@ -3671,13 +5353,11 @@
       };
     }
 
-    const STORAGE_KEY = "joe_lauren_watchlist_state_v2";
-    const LEGACY_STORAGE_KEY = "joe_lauren_watchlist_state_v1";
-
-    function loadLocalCache() {
+    function loadLocalCache(mode) {
+      const cfg = getModeConfig(mode);
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
-        if (raw) return normalizeSharedData(JSON.parse(raw));
+        const raw = localStorage.getItem(cfg.storageKey) || (cfg.legacyStorageKey ? localStorage.getItem(cfg.legacyStorageKey) : null);
+        if (raw) return normalizeSharedData(JSON.parse(raw), mode);
       } catch (e) {}
       return {
         watched: new Set(),
@@ -3689,21 +5369,51 @@
       };
     }
 
-    function saveLocalCache() {
+    function saveLocalCache(mode = state.mode) {
+      const cfg = getModeConfig(mode);
+      const data = stores[mode].data;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          watched: Array.from(state.watched),
-          saved: Array.from(state.saved),
-          vetoed: Array.from(state.vetoed),
-          vetoedBy: state.vetoedBy,
-          replacements: state.replacements,
-          tasteNotes: state.tasteNotes
+        localStorage.setItem(cfg.storageKey, JSON.stringify({
+          watched: Array.from(data.watched),
+          saved: Array.from(data.saved),
+          vetoed: Array.from(data.vetoed),
+          vetoedBy: data.vetoedBy,
+          replacements: data.replacements,
+          tasteNotes: data.tasteNotes
         }));
       } catch (e) {}
     }
 
+    function createModeStore(mode) {
+      return {
+        data: loadLocalCache(mode),
+        pendingReplacements: new Map(),
+        syncMode: "connecting", // connecting | synced | rules-needed | offline
+        pendingWrites: 0,
+        lastServerData: null,
+        writeQueue: Promise.resolve(),
+        warnedLegacyRules: false
+      };
+    }
+
+    const stores = {
+      adult: createModeStore("adult"),
+      kids: createModeStore("kids")
+    };
+
+    function resolveInitialMode() {
+      const paramMode = (urlParams.get("mode") || "").toLowerCase();
+      if (paramMode === "kids" || paramMode === "kid") return "kids";
+      if (paramMode === "adult" || paramMode === "parents") return "adult";
+      try {
+        const savedMode = localStorage.getItem(MODE_STORAGE_KEY);
+        if (savedMode === "kids" || savedMode === "adult") return savedMode;
+      } catch (e) {}
+      return "adult";
+    }
+
     const state = {
-      ...loadLocalCache(),
+      mode: resolveInitialMode(),
       collection: "all",
       platform: "all",
       runtime: "all",
@@ -3715,6 +5425,14 @@
       activeModalId: null
     };
 
+    function getStore(mode = state.mode) {
+      return stores[mode === "kids" ? "kids" : "adult"];
+    }
+
+    function getData(mode = state.mode) {
+      return getStore(mode).data;
+    }
+
     const authState = {
       user: null,
       canEdit: false,
@@ -3722,17 +5440,18 @@
       justSignedIn: false
     };
 
-    // Tracks in-flight or failed live Gemini replacements per slotId
-    const pendingReplacements = new Map();
-
-    let syncMode = "connecting"; // connecting | synced | rules-needed | offline
-    let pendingWrites = 0;
-    let lastServerData = null;
-    let writeQueue = Promise.resolve();
-    let warnedLegacyRules = false;
-
+    const elFavicon = document.getElementById("site-favicon");
+    const elSiteTitle = document.getElementById("site-title");
+    const elSiteSubtitle = document.getElementById("site-subtitle");
+    const elModeToggle = document.getElementById("mode-toggle");
+    const elModeBtns = Array.from(elModeToggle.querySelectorAll("button[data-mode]"));
     const elAuthBtn = document.getElementById("btn-auth");
     const elNotesBtn = document.getElementById("btn-notes");
+    const elNotesBtnLabel = document.getElementById("btn-notes-label");
+    const elInfoCopy = document.getElementById("subscriptions-info-copy");
+    const elCollectionsHeading = document.getElementById("collections-heading");
+    const elFooterSummary = document.getElementById("footer-summary");
+    const elAdultOnlyEls = Array.from(document.querySelectorAll(".adult-only-el"));
     const elSyncStatus = document.getElementById("sync-status");
     const elSyncStatusText = document.getElementById("sync-status-text");
     const elCollectionsPanel = document.getElementById("collections-panel");
@@ -3790,7 +5509,13 @@
     const elModalCopyPlan = document.getElementById("modal-copy-plan");
     const elModalCopyLabel = document.getElementById("modal-copy-label");
     const elModalSynopsis = document.getElementById("modal-synopsis");
+    const elModalWhyLabel = document.getElementById("modal-why-label");
     const elModalWhy = document.getElementById("modal-why");
+    const elModalPairingTitle = document.getElementById("modal-pairing-title");
+    const elModalPairingSubtitle = document.getElementById("modal-pairing-subtitle");
+    const elModalPairingLabel1 = document.getElementById("modal-pairing-label-1");
+    const elModalPairingLabel2 = document.getElementById("modal-pairing-label-2");
+    const elModalPairingLabel3 = document.getElementById("modal-pairing-label-3");
     const elModalWine = document.getElementById("modal-wine");
     const elModalBeer = document.getElementById("modal-beer");
     const elModalFood = document.getElementById("modal-food");
@@ -3799,10 +5524,14 @@
     const elModalSearchChips = document.getElementById("modal-search-chips");
 
     const elVetoedModal = document.getElementById("vetoed-modal");
+    const elVetoedModalTitle = document.getElementById("vetoed-modal-title");
+    const elVetoedModalIntro = document.getElementById("vetoed-modal-intro");
     const elVetoedModalClose = document.getElementById("vetoed-modal-close");
     const elVetoLogList = document.getElementById("veto-log-list");
 
     const elNotesModal = document.getElementById("notes-modal");
+    const elNotesModalTitle = document.getElementById("notes-modal-title");
+    const elNotesModalIntro = document.getElementById("notes-modal-intro");
     const elNotesModalClose = document.getElementById("notes-modal-close");
     const elNotesList = document.getElementById("notes-list");
     const elNoteForm = document.getElementById("note-form");
@@ -3854,68 +5583,79 @@
       return first || "Editor";
     }
 
-    function getEffectiveTasteNotes() {
-      if (Array.isArray(state.tasteNotes)) return state.tasteNotes;
-      return DEFAULT_TASTE_NOTES;
+    function getEffectiveTasteNotes(mode = state.mode) {
+      const data = getData(mode);
+      if (Array.isArray(data.tasteNotes)) return data.tasteNotes;
+      return getModeConfig(mode).defaultTasteNotes;
     }
 
-    function getVetoMeta(id) {
-      if (state.vetoedBy && state.vetoedBy[id]) return state.vetoedBy[id];
-      if (DEFAULT_VETOED_BY[id]) return DEFAULT_VETOED_BY[id];
+    function getVetoMeta(id, mode = state.mode) {
+      const data = getData(mode);
+      if (data.vetoedBy && data.vetoedBy[id]) return data.vetoedBy[id];
+      const def = getModeConfig(mode).defaultVetoedBy;
+      if (def && def[id]) return def[id];
       return null;
     }
 
-    function getSlotIdForItem(id) {
-      if (BASE_SLOT_IDS.has(id)) return id;
-      for (const [slotId, list] of Object.entries(DEFAULT_REPLACEMENTS)) {
+    function getSlotIdForItem(id, mode = state.mode) {
+      const cfg = getModeConfig(mode);
+      const data = getData(mode);
+      if (cfg.baseSlotIds.has(id)) return id;
+      for (const [slotId, list] of Object.entries(cfg.defaultReplacements)) {
         if (list.some((item) => item.id === id)) return slotId;
       }
-      for (const [slotId, list] of Object.entries(state.replacements || {})) {
+      for (const [slotId, list] of Object.entries(data.replacements || {})) {
         if (list.some((item) => item.id === id)) return slotId;
       }
       const prefix = String(id || "").split("-r")[0];
-      return BASE_SLOT_IDS.has(prefix) ? prefix : null;
+      return cfg.baseSlotIds.has(prefix) ? prefix : null;
     }
 
-    function getSlotChain(slotId) {
-      const base = BASE_BY_ID.get(slotId);
+    function getSlotChain(slotId, mode = state.mode) {
+      const cfg = getModeConfig(mode);
+      const data = getData(mode);
+      const base = cfg.baseById.get(slotId);
       if (!base) return [];
       const merged = new Map();
       merged.set(base.id, base);
-      for (const defItem of DEFAULT_REPLACEMENTS[slotId] || []) {
+      for (const defItem of cfg.defaultReplacements[slotId] || []) {
         merged.set(defItem.id, defItem);
       }
-      for (const srvItem of (state.replacements && state.replacements[slotId]) || []) {
+      for (const srvItem of (data.replacements && data.replacements[slotId]) || []) {
         merged.set(srvItem.id, srvItem);
       }
       return Array.from(merged.values());
     }
 
-    function getAllKnownItems() {
+    function getAllKnownItems(mode = state.mode) {
+      const cfg = getModeConfig(mode);
       const all = [];
-      for (const base of WATCHLIST) {
-        for (const item of getSlotChain(base.id)) {
+      for (const base of cfg.watchlist) {
+        for (const item of getSlotChain(base.id, mode)) {
           all.push(item);
         }
       }
       return all;
     }
 
-    function findAnyItemById(id) {
-      for (const item of getAllKnownItems()) {
+    function findAnyItemById(id, mode = state.mode) {
+      for (const item of getAllKnownItems(mode)) {
         if (item.id === id) return item;
       }
       return null;
     }
 
-    function getActiveSlotEntries() {
+    function getActiveSlotEntries(mode = state.mode) {
+      const cfg = getModeConfig(mode);
+      const store = getStore(mode);
+      const data = store.data;
       const entries = [];
-      for (const base of WATCHLIST) {
+      for (const base of cfg.watchlist) {
         const slotId = base.id;
-        const chain = getSlotChain(slotId);
+        const chain = getSlotChain(slotId, mode);
         let activeIdx = -1;
         for (let i = 0; i < chain.length; i++) {
-          if (!state.vetoed.has(chain[i].id)) {
+          if (!data.vetoed.has(chain[i].id)) {
             activeIdx = i;
             break;
           }
@@ -3924,7 +5664,7 @@
           const item = chain[activeIdx];
           const isReplacement = activeIdx > 0;
           const prev = isReplacement ? chain[activeIdx - 1] : null;
-          const prevVetoMeta = prev ? getVetoMeta(prev.id) : null;
+          const prevVetoMeta = prev ? getVetoMeta(prev.id, mode) : null;
           entries.push({
             kind: "item",
             slotId,
@@ -3937,8 +5677,8 @@
           });
         } else {
           const lastVetoed = chain[chain.length - 1];
-          const meta = getVetoMeta(lastVetoed.id);
-          const pending = pendingReplacements.get(slotId) || {
+          const meta = getVetoMeta(lastVetoed.id, mode);
+          const pending = store.pendingReplacements.get(slotId) || {
             status: "needs-retry",
             error: null,
             vetoedItem: lastVetoed,
@@ -3958,10 +5698,25 @@
       return entries;
     }
 
-    function getActiveItems() {
-      return getActiveSlotEntries()
+    function getActiveItems(mode = state.mode) {
+      return getActiveSlotEntries(mode)
         .filter((e) => e.kind === "item")
         .map((e) => e.item);
+    }
+
+    function getPairingTriple(item, mode = state.mode) {
+      if (mode === "kids") {
+        return [
+          item.snack || item.wine || "",
+          item.drink || item.beer || "",
+          item.activity || item.food || ""
+        ];
+      }
+      return [
+        item.wine || "",
+        item.beer || "",
+        item.food || ""
+      ];
     }
 
     function getModalPosterUrl(url) {
@@ -3984,12 +5739,111 @@
 
     function awardIconSvg(tier, size = 12) {
       if (tier === "winner") {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(217, 161, 38, 0.25)"/></svg>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(217, 161, 38, 0.25)"/></svg>`;
       }
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6" fill="rgba(122, 105, 85, 0.14)"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
     }
 
+    function renderRuntimeSelectOptions() {
+      const cfg = getModeConfig();
+      elRuntime.innerHTML = cfg.runtimeOptions
+        .map((opt) => `<option value="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</option>`)
+        .join("");
+      if (!cfg.runtimeOptions.some((opt) => opt.value === state.runtime)) {
+        state.runtime = "all";
+      }
+      elRuntime.value = state.runtime;
+    }
+
+    function applyModeChrome() {
+      const cfg = getModeConfig();
+      const kid = isKidMode();
+
+      document.body.classList.toggle("kid-mode", kid);
+      document.title = cfg.pageTitle;
+      if (elFavicon) elFavicon.setAttribute("href", cfg.favicon);
+
+      for (const btn of elModeBtns) {
+        const active = btn.dataset.mode === state.mode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      }
+
+      elSiteTitle.textContent = cfg.siteTitle;
+      elSiteSubtitle.innerHTML = cfg.subtitleHtml;
+      elNotesBtnLabel.textContent = cfg.notesBtnLabel;
+      elInfoCopy.innerHTML = cfg.infoHtml;
+      elCollectionsHeading.textContent = cfg.collectionsHeading;
+      elSearch.placeholder = cfg.searchPlaceholder;
+      elFooterSummary.textContent = cfg.footerSummary;
+
+      elModalWhyLabel.textContent = cfg.whyLabel;
+      elModalPairingTitle.textContent = cfg.pairingTitle;
+      elModalPairingSubtitle.textContent = cfg.pairingSubtitle;
+      elModalPairingLabel1.textContent = cfg.pairingLabels[0];
+      elModalPairingLabel2.textContent = cfg.pairingLabels[1];
+      elModalPairingLabel3.textContent = cfg.pairingLabels[2];
+
+      elVetoedModalTitle.textContent = cfg.vetoedModalTitle;
+      elVetoedModalIntro.innerHTML = cfg.vetoedModalIntro;
+      elNotesModalTitle.textContent = cfg.notesModalTitle;
+      elNotesModalIntro.innerHTML = cfg.notesModalIntro;
+      elNoteInput.placeholder = cfg.notesPlaceholder;
+
+      for (const el of elAdultOnlyEls) {
+        el.hidden = kid;
+      }
+
+      renderRuntimeSelectOptions();
+      updateSyncStatus();
+    }
+
+    function setMode(nextMode, opts = {}) {
+      const normalized = nextMode === "kids" ? "kids" : "adult";
+      const { announce = true } = opts;
+      if (state.mode === normalized) return;
+
+      closeModal();
+      closeVetoedModal();
+      closeNotesModal();
+
+      state.mode = normalized;
+      state.collection = "all";
+      state.platform = "all";
+      state.runtime = "all";
+      state.award = "all";
+      state.sort = "collection";
+      state.search = "";
+      state.hideWatched = false;
+      state.savedOnly = false;
+
+      elSearch.value = "";
+      elPlatform.value = "all";
+      elAward.value = "all";
+      elSort.value = "collection";
+      elToggleUnwatched.checked = false;
+      elToggleSaved.checked = false;
+
+      try {
+        localStorage.setItem(MODE_STORAGE_KEY, normalized);
+      } catch (e) {}
+
+      applyModeChrome();
+      renderAll();
+
+      if (announce) {
+        showToast(
+          normalized === "kids"
+            ? "Switched to Emilia & Clara's Kid Mode (25 kid-safe picks)"
+            : "Switched to Joe & Lauren's Watchlist",
+          { duration: 2600 }
+        );
+      }
+    }
+
     function getFilteredEntries() {
+      const data = getData();
+      const kid = isKidMode();
       const q = state.search.trim().toLowerCase();
       const hasNarrowFilters =
         state.platform !== "all" ||
@@ -4005,18 +5859,26 @@
         }
         const item = entry.item;
         if (state.platform !== "all" && item.platform !== state.platform) return false;
-        if (state.runtime === "tv" && item.type !== "tv") return false;
-        if (state.runtime === "limited" && item.type !== "limited") return false;
-        if (state.runtime === "under2h" && (item.type !== "movie" || item.runtimeMins >= 120)) return false;
-        if (state.runtime === "2hplus" && (item.type !== "movie" || item.runtimeMins < 120)) return false;
+        if (kid) {
+          if (state.runtime === "under35" && !(item.type === "tv" && item.runtimeMins < 35)) return false;
+          if (state.runtime === "under1h" && !((item.type === "special" || item.type === "tv") && item.runtimeMins >= 35 && item.runtimeMins <= 60)) return false;
+          if (state.runtime === "movie" && item.type !== "movie") return false;
+          if (state.runtime === "educational" && item.collection !== "k5") return false;
+        } else {
+          if (state.runtime === "tv" && item.type !== "tv") return false;
+          if (state.runtime === "limited" && item.type !== "limited") return false;
+          if (state.runtime === "under2h" && (item.type !== "movie" || item.runtimeMins >= 120)) return false;
+          if (state.runtime === "2hplus" && (item.type !== "movie" || item.runtimeMins < 120)) return false;
+        }
         if (state.award === "winner" && (!item.awards || item.awards.tier !== "winner")) return false;
         if (state.award === "any" && !item.awards) return false;
-        if (state.hideWatched && state.watched.has(item.id)) return false;
-        if (state.savedOnly && !state.saved.has(item.id)) return false;
+        if (state.hideWatched && data.watched.has(item.id)) return false;
+        if (state.savedOnly && !data.saved.has(item.id)) return false;
         if (q) {
+          const [p1, p2, p3] = getPairingTriple(item);
           const haystack = [
             item.title, item.year, item.platform, item.tagValue, item.mood,
-            item.credits, item.synopsis, item.why, item.wine, item.beer, item.food,
+            item.credits, item.synopsis, item.why, item.pairingPreview, p1, p2, p3,
             entry.replacedTitle || "", entry.replacedBy || "",
             item.awards ? `${item.awards.tier} ${item.awards.badge} ${item.awards.detail}` : ""
           ].join(" ").toLowerCase();
@@ -4048,14 +5910,15 @@
     }
 
     function renderTabs() {
+      const cfg = getModeConfig();
       const isAllActive = state.collection === "all";
       elBtnAll.classList.toggle("active", isAllActive);
       elBtnAll.setAttribute("aria-pressed", String(isAllActive));
-      elCountAll.textContent = String(WATCHLIST.length);
+      elCountAll.textContent = String(cfg.watchlist.length);
 
-      elTabs.innerHTML = COLLECTIONS.filter((col) => col.id !== "all").map((col) => {
+      elTabs.innerHTML = cfg.collections.filter((col) => col.id !== "all").map((col) => {
         const active = state.collection === col.id;
-        const count = WATCHLIST.filter((i) => i.collection === col.id).length;
+        const count = cfg.watchlist.filter((i) => i.collection === col.id).length;
         return `
           <button
             type="button"
@@ -4074,17 +5937,19 @@
     }
 
     function updateProgress() {
+      const cfg = getModeConfig();
+      const data = getData();
       const activeItems = getActiveItems();
       const activeIdSet = new Set(activeItems.map((i) => i.id));
       let watchedActiveCount = 0;
-      for (const id of state.watched) {
+      for (const id of data.watched) {
         if (activeIdSet.has(id)) watchedActiveCount++;
       }
       let savedActiveCount = 0;
-      for (const id of state.saved) {
+      for (const id of data.saved) {
         if (activeIdSet.has(id)) savedActiveCount++;
       }
-      const vetoedCount = state.vetoed.size;
+      const vetoedCount = data.vetoed.size;
       const activeTotal = Math.max(1, activeItems.length);
       const pct = Math.min(100, Math.round((watchedActiveCount / activeTotal) * 100));
       elWatchedSummary.textContent = `${watchedActiveCount} / ${activeItems.length} watched`;
@@ -4094,9 +5959,9 @@
       elVetoedLogBtn.classList.toggle("has-vetoes", vetoedCount > 0);
 
       const pLabel = state.platform === "all" ? "All Services" : state.platform;
-      const rMap = { all: "Any Runtime", tv: "TV Series", limited: "Limited Series", under2h: "Under 2h", "2hplus": "2h+ Movies" };
+      const runtimeOpt = cfg.runtimeOptions.find((o) => o.value === state.runtime) || cfg.runtimeOptions[0];
       const aMap = { all: "", winner: " · Winners", any: " · Awarded" };
-      elMobileFilterLabel.textContent = `Filters: ${pLabel} · ${rMap[state.runtime]}${aMap[state.award] || ""}`;
+      elMobileFilterLabel.textContent = `Filters: ${pLabel} · ${runtimeOpt.short}${aMap[state.award] || ""}`;
     }
 
     function replacementBannerHtml(entry) {
@@ -4118,6 +5983,7 @@
       const isLoading = pending && pending.status === "loading";
       const byLabel = vetoedBy ? ` by ${vetoedBy}` : "";
       const shortColLabel = entry.collectionName.split(":")[0];
+      const kid = isKidMode();
 
       if (isLoading) {
         return `
@@ -4125,11 +5991,11 @@
             <div class="ai-slot-box">
               <div class="ai-slot-kicker">
                 <span class="ai-spinner" aria-hidden="true"></span>
-                <span>Finding replacement with Gemini&hellip;</span>
+                <span>Finding ${kid ? "kid-safe " : ""}replacement with Gemini&hellip;</span>
               </div>
               <h3 class="font-editorial ai-slot-title">Replacing ${escapeHtml(lastVetoed.title)}</h3>
               <p class="ai-slot-desc">
-                Vetoed${escapeHtml(byLabel)} &middot; ${escapeHtml(shortColLabel)}. Checking your Taste Notes and active streaming subscriptions for a tailored match.
+                Vetoed${escapeHtml(byLabel)} &middot; ${escapeHtml(shortColLabel)}. Checking ${kid ? "Emilia & Clara's Notes" : "your Taste Notes"} and active streaming subscriptions for a tailored match.
               </p>
               <div class="ai-shimmer-lines" aria-hidden="true">
                 <div class="ai-shimmer-bar" style="width:88%;"></div>
@@ -4143,7 +6009,7 @@
 
       const errorHtml = pending && pending.error
         ? `<div class="ai-slot-error">${escapeHtml(pending.error)}</div>`
-        : `<p class="ai-slot-desc">Click below to ask Gemini AI for a fresh free-to-stream pick in ${escapeHtml(shortColLabel)} using your Taste Notes, or undo the veto.</p>`;
+        : `<p class="ai-slot-desc">Click below to ask Gemini AI for a fresh ${kid ? "kid-safe " : ""}free-to-stream pick in ${escapeHtml(shortColLabel)} using ${kid ? "Emilia & Clara's Notes" : "your Taste Notes"}, or undo the veto.</p>`;
 
       return `
         <article data-slot-id="${escapeHtml(slotId)}" class="watch-card is-generating">
@@ -4167,7 +6033,9 @@
     }
 
     function renderGrid() {
-      const col = COLLECTIONS.find((c) => c.id === state.collection) || COLLECTIONS[0];
+      const cfg = getModeConfig();
+      const data = getData();
+      const col = cfg.collections.find((c) => c.id === state.collection) || cfg.collections[0];
       elBannerTitle.textContent = col.title;
       elBannerDesc.textContent = col.description;
 
@@ -4190,8 +6058,8 @@
           return renderPendingCard(entry);
         }
         const item = entry.item;
-        const isWatched = state.watched.has(item.id);
-        const isSaved = state.saved.has(item.id);
+        const isWatched = data.watched.has(item.id);
+        const isSaved = data.saved.has(item.id);
         const shortColLabel = item.collectionName.split(":")[0];
         const awardHtml = item.awards
           ? `<div class="card-award-row"><span class="award-badge award-${item.awards.tier}" title="${escapeHtml(item.awards.detail)}">${awardIconSvg(item.awards.tier, 12)}<span>${escapeHtml(item.awards.badge)}</span></span></div>`
@@ -4211,7 +6079,7 @@
                   <span class="meta-runtime">${escapeHtml(item.runtimeShort)}</span>
                   <span>&middot;</span>
                   <span>${escapeHtml(item.rating)}</span>
-                  ${state.collection === "all" ? `<span>&middot; ${escapeHtml(shortColLabel)}</span>` : ""}
+                  ${state.collection === "all" ? `<span class="meta-col-sep">&middot;</span><span class="meta-col-label">${escapeHtml(shortColLabel)}</span>` : ""}
                 </div>
 
                 <div class="card-icon-actions">
@@ -4219,8 +6087,8 @@
                     type="button"
                     data-action="save"
                     data-id="${escapeHtml(item.id)}"
-                    title="${isSaved ? "Remove from Saved" : "Save for next date night"}"
-                    aria-label="${isSaved ? "Remove from Saved" : "Save for next date night"}"
+                    title="${isSaved ? "Remove from Saved" : escapeHtml(cfg.saveAria)}"
+                    aria-label="${isSaved ? "Remove from Saved" : escapeHtml(cfg.saveAria)}"
                     aria-pressed="${isSaved}"
                     class="icon-btn${isSaved ? " saved-active" : ""}"
                   >
@@ -4273,13 +6141,13 @@
               </div>
 
               <div class="card-pairing">
-                <strong>Pairing</strong> ${escapeHtml(item.pairingPreview)}
+                <strong>${escapeHtml(cfg.cardPairingLabel)}</strong> ${escapeHtml(item.pairingPreview)}
               </div>
             </div>
 
             <div class="card-footer">
               <button type="button" data-action="open" data-id="${escapeHtml(item.id)}" class="link-detail">
-                Full guide &amp; pairings &rarr;
+                ${escapeHtml(cfg.cardDetailLabel)}
               </button>
 
               <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-watch-sm">
@@ -4305,6 +6173,7 @@
     }
 
     function openModal(id) {
+      const cfg = getModeConfig();
       const item = findAnyItemById(id);
       if (!item) return;
       state.activeModalId = id;
@@ -4343,14 +6212,15 @@
         elModalAwardsDetail.textContent = "";
       }
 
+      const [p1, p2, p3] = getPairingTriple(item);
       elModalWatchLink.href = item.url;
       elModalWatchText.textContent = `Watch Free on ${item.platform}`;
       elModalSynopsis.textContent = item.synopsis;
       elModalWhy.textContent = item.why;
-      elModalWine.textContent = item.wine;
-      elModalBeer.textContent = item.beer;
-      elModalFood.textContent = item.food;
-      elModalCopyLabel.textContent = "Copy Date-Night Plan";
+      elModalWine.textContent = p1;
+      elModalBeer.textContent = p2;
+      elModalFood.textContent = p3;
+      elModalCopyLabel.textContent = cfg.copyLabel;
 
       const hasSources = Array.isArray(item.groundingSources) && item.groundingSources.length > 0;
       const hasQueries = Array.isArray(item.searchQueries) && item.searchQueries.length > 0;
@@ -4372,26 +6242,33 @@
 
       updateModalButtons();
 
-      elModalSheet.scrollTop = 0;
       elModal.classList.add("open");
+      elModalSheet.scrollTop = 0;
+      requestAnimationFrame(() => {
+        elModalSheet.scrollTop = 0;
+      });
       document.body.style.overflow = "hidden";
     }
 
     function updateModalButtons() {
       const id = state.activeModalId;
       if (!id) return;
-      const isWatched = state.watched.has(id);
-      const isSaved = state.saved.has(id);
-      const isVetoed = state.vetoed.has(id);
+      const data = getData();
+      const kid = isKidMode();
+      const isWatched = data.watched.has(id);
+      const isSaved = data.saved.has(id);
+      const isVetoed = data.vetoed.has(id);
+      const watchColor = kid ? "#2A855D" : "#2E6B4E";
+      const saveColor = kid ? "#C84B8D" : "#7A2E3A";
 
       elModalToggleWatched.setAttribute("aria-pressed", String(isWatched));
       elModalToggleWatched.innerHTML = isWatched
-        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E6B4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>Watched</span>`
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${watchColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>Watched</span>`
         : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg><span>Mark Watched</span>`;
 
       elModalToggleSaved.setAttribute("aria-pressed", String(isSaved));
       elModalToggleSaved.innerHTML = isSaved
-        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="#7A2E3A" stroke="#7A2E3A" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg><span>Saved</span>`
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="${saveColor}" stroke="${saveColor}" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg><span>Saved</span>`
         : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg><span>Save for Later</span>`;
 
       elModalToggleVetoed.classList.toggle("btn-vetoed-active", isVetoed);
@@ -4437,9 +6314,11 @@
     }
 
     function renderVetoedModal() {
-      const vetoedIds = Array.from(state.vetoed);
+      const cfg = getModeConfig();
+      const data = getData();
+      const vetoedIds = Array.from(data.vetoed);
       if (vetoedIds.length === 0) {
-        elVetoLogList.innerHTML = `<div class="note-item" style="justify-content:center;color:#6B655D;">No vetoed picks yet — click &times; on any title to swap it for a fresh Gemini recommendation.</div>`;
+        elVetoLogList.innerHTML = `<div class="note-item" style="justify-content:center;color:#6B655D;">No vetoed picks yet — click &times; on any title to swap it for a fresh ${isKidMode() ? "kid-safe " : ""}Gemini recommendation.</div>`;
         return;
       }
 
@@ -4455,7 +6334,7 @@
         const slotId = getSlotIdForItem(id);
         const title = (item && item.title) || (meta && meta.title) || id;
         const year = (item && item.year) || (meta && meta.year) || "";
-        const colName = (item && item.collectionName) || (COLLECTIONS.find((c) => c.id === (meta && meta.collection))?.title) || "";
+        const colName = (item && item.collectionName) || (cfg.collections.find((c) => c.id === (meta && meta.collection))?.title) || "";
         const shortCol = colName ? colName.split(":")[0] : "";
         const by = (meta && meta.by) || "Editor";
         const dateStr = formatShortDate(meta && meta.at);
@@ -4489,6 +6368,11 @@
     function openVetoedModal() {
       renderVetoedModal();
       elVetoedModal.classList.add("open");
+      const sheet = elVetoedModal.querySelector(".modal-sheet");
+      if (sheet) {
+        sheet.scrollTop = 0;
+        requestAnimationFrame(() => { sheet.scrollTop = 0; });
+      }
       document.body.style.overflow = "hidden";
     }
 
@@ -4502,7 +6386,7 @@
     function renderNotesModal() {
       const notes = getEffectiveTasteNotes();
       if (notes.length === 0) {
-        elNotesList.innerHTML = `<div class="note-item" style="justify-content:center;color:#6B655D;">No taste notes yet. Add feedback on a show or movie you watched below!</div>`;
+        elNotesList.innerHTML = `<div class="note-item" style="justify-content:center;color:#6B655D;">No taste notes yet. Add feedback on a show or movie below!</div>`;
       } else {
         elNotesList.innerHTML = notes.map((note, idx) => `
           <div class="note-item">
@@ -4519,6 +6403,11 @@
     function openNotesModal() {
       renderNotesModal();
       elNotesModal.classList.add("open");
+      const sheet = elNotesModal.querySelector(".modal-sheet");
+      if (sheet) {
+        sheet.scrollTop = 0;
+        requestAnimationFrame(() => { sheet.scrollTop = 0; });
+      }
       document.body.style.overflow = "hidden";
     }
 
@@ -4529,25 +6418,17 @@
       }
     }
 
-    function applySharedDataToState(data) {
-      state.watched = new Set(data.watched);
-      state.saved = new Set(data.saved);
-      state.vetoed = new Set(data.vetoed);
-      state.vetoedBy = {};
-      for (const [k, v] of Object.entries(data.vetoedBy || {})) {
-        state.vetoedBy[k] = { ...v };
+    function applySharedDataToState(data, mode = state.mode) {
+      const target = getStore(mode);
+      target.data = cloneSharedData(data);
+      saveLocalCache(mode);
+      if (mode === state.mode) {
+        updateProgress();
+        renderGrid();
+        updateModalButtons();
+        if (elVetoedModal.classList.contains("open")) renderVetoedModal();
+        if (elNotesModal.classList.contains("open")) renderNotesModal();
       }
-      state.replacements = {};
-      for (const [slotId, list] of Object.entries(data.replacements || {})) {
-        state.replacements[slotId] = list.map((item) => ({ ...item }));
-      }
-      state.tasteNotes = Array.isArray(data.tasteNotes) ? [...data.tasteNotes] : null;
-      saveLocalCache();
-      updateProgress();
-      renderGrid();
-      updateModalButtons();
-      if (elVetoedModal.classList.contains("open")) renderVetoedModal();
-      if (elNotesModal.classList.contains("open")) renderNotesModal();
     }
 
     function updateAuthUI() {
@@ -4580,12 +6461,14 @@
     }
 
     function updateSyncStatus() {
-      if (pendingWrites > 0) {
+      const store = getStore();
+      const labelName = isKidMode() ? "Kid Mode watchlist" : "shared watchlist";
+      if (store.pendingWrites > 0) {
         elSyncStatus.className = "sync-status is-saving";
-        elSyncStatusText.textContent = "Saving to shared watchlist…";
+        elSyncStatusText.textContent = `Saving to ${labelName}…`;
         return;
       }
-      if (syncMode === "synced") {
+      if (store.syncMode === "synced") {
         elSyncStatus.className = "sync-status is-synced";
         const roleNote = authState.canEdit
           ? `Editing as ${getCurrentEditorName()}`
@@ -4593,18 +6476,20 @@
         elSyncStatusText.textContent = `Synced live across devices · ${roleNote}`;
         return;
       }
-      if (syncMode === "rules-needed") {
+      if (store.syncMode === "rules-needed") {
         elSyncStatus.className = "sync-status is-warning";
-        elSyncStatusText.textContent = "Waiting for Firestore security rules — showing local cache";
+        elSyncStatusText.textContent = isKidMode()
+          ? "Publish updated firestore.rules to sync Kid Mode — showing local cache"
+          : "Waiting for Firestore security rules — showing local cache";
         return;
       }
-      if (syncMode === "offline") {
+      if (store.syncMode === "offline") {
         elSyncStatus.className = "sync-status is-offline";
         elSyncStatusText.textContent = "Offline — showing cached watchlist";
         return;
       }
       elSyncStatus.className = "sync-status";
-      elSyncStatusText.textContent = "Connecting to shared watchlist…";
+      elSyncStatusText.textContent = `Connecting to ${labelName}…`;
     }
 
     async function handleSignIn() {
@@ -4657,7 +6542,7 @@
         return false;
       }
       if (!authState.canEdit) {
-        if (syncMode === "rules-needed") {
+        if (getStore().syncMode === "rules-needed") {
           showToast("Publish the Firestore security rules in Firebase Console to enable editing", { duration: 4200 });
         } else {
           showToast("View-only account — only Joe & Lauren can edit", { duration: 3500 });
@@ -4667,7 +6552,8 @@
       return true;
     }
 
-    function buildFirestorePayload(txData, includeExtended = true) {
+    function buildFirestorePayload(txData, includeExtended = true, mode = state.mode) {
+      const cfg = getModeConfig(mode);
       const basePayload = {
         watched: Array.from(txData.watched),
         saved: Array.from(txData.saved),
@@ -4679,12 +6565,12 @@
       // Ensure already-vetoed default authors/replacements are persisted cleanly
       const vetoedBy = { ...txData.vetoedBy };
       for (const id of txData.vetoed) {
-        if (!vetoedBy[id] && DEFAULT_VETOED_BY[id]) {
-          vetoedBy[id] = { ...DEFAULT_VETOED_BY[id] };
+        if (!vetoedBy[id] && cfg.defaultVetoedBy[id]) {
+          vetoedBy[id] = { ...cfg.defaultVetoedBy[id] };
         }
       }
       const replacements = { ...txData.replacements };
-      for (const [slotId, defList] of Object.entries(DEFAULT_REPLACEMENTS)) {
+      for (const [slotId, defList] of Object.entries(cfg.defaultReplacements)) {
         if (txData.vetoed.has(slotId) && (!replacements[slotId] || replacements[slotId].length === 0)) {
           replacements[slotId] = defList.map((item) => ({ ...item }));
         }
@@ -4694,46 +6580,50 @@
         ...basePayload,
         vetoedBy,
         replacements,
-        tasteNotes: Array.isArray(txData.tasteNotes) ? txData.tasteNotes : [...DEFAULT_TASTE_NOTES]
+        tasteNotes: Array.isArray(txData.tasteNotes) ? txData.tasteNotes : [...cfg.defaultTasteNotes]
       };
     }
 
     function commitSharedMutation(mutatorFn, opts = {}) {
-      const { allowLegacyFallback = false } = opts;
-      const prevData = cloneSharedData(state);
-      mutatorFn(state);
-      saveLocalCache();
-      updateProgress();
-      renderGrid();
-      updateModalButtons();
-      if (elVetoedModal.classList.contains("open")) renderVetoedModal();
-      if (elNotesModal.classList.contains("open")) renderNotesModal();
+      const { allowLegacyFallback = false, mode = state.mode } = opts;
+      const cfg = getModeConfig(mode);
+      const store = getStore(mode);
+      const prevData = cloneSharedData(store.data);
+      mutatorFn(store.data);
+      saveLocalCache(mode);
+      if (mode === state.mode) {
+        updateProgress();
+        renderGrid();
+        updateModalButtons();
+        if (elVetoedModal.classList.contains("open")) renderVetoedModal();
+        if (elNotesModal.classList.contains("open")) renderNotesModal();
+      }
 
-      pendingWrites += 1;
-      updateSyncStatus();
+      store.pendingWrites += 1;
+      if (mode === state.mode) updateSyncStatus();
 
-      const runPromise = writeQueue.then(async () => {
+      const runPromise = store.writeQueue.then(async () => {
         try {
           let committed = null;
           try {
             await runTransaction(db, async (tx) => {
-              const snap = await tx.get(sharedDocRef);
-              const txData = snap.exists() ? normalizeSharedData(snap.data()) : cloneSharedData(prevData);
+              const snap = await tx.get(cfg.docRef);
+              const txData = snap.exists() ? normalizeSharedData(snap.data(), mode) : cloneSharedData(prevData);
               mutatorFn(txData);
-              tx.set(sharedDocRef, buildFirestorePayload(txData, true));
+              tx.set(cfg.docRef, buildFirestorePayload(txData, true, mode));
               committed = txData;
             });
           } catch (err) {
-            if (err && err.code === "permission-denied" && allowLegacyFallback) {
+            if (err && err.code === "permission-denied" && allowLegacyFallback && mode === "adult") {
               await runTransaction(db, async (tx) => {
-                const snap = await tx.get(sharedDocRef);
-                const txData = snap.exists() ? normalizeSharedData(snap.data()) : cloneSharedData(prevData);
+                const snap = await tx.get(cfg.docRef);
+                const txData = snap.exists() ? normalizeSharedData(snap.data(), mode) : cloneSharedData(prevData);
                 mutatorFn(txData);
-                tx.set(sharedDocRef, buildFirestorePayload(txData, false));
+                tx.set(cfg.docRef, buildFirestorePayload(txData, false, mode));
                 committed = txData;
               });
-              if (!warnedLegacyRules) {
-                warnedLegacyRules = true;
+              if (!store.warnedLegacyRules) {
+                store.warnedLegacyRules = true;
                 showToast("Saved basic change — update Firestore rules (firestore.rules) to sync veto authors & AI picks", { duration: 5500 });
               }
             } else {
@@ -4741,29 +6631,34 @@
             }
           }
           if (committed) {
-            lastServerData = cloneSharedData(committed);
-            syncMode = "synced";
+            store.lastServerData = cloneSharedData(committed);
+            store.syncMode = "synced";
           }
           return true;
         } catch (err) {
-          const fallback = lastServerData || prevData;
-          applySharedDataToState(fallback);
+          const fallback = store.lastServerData || prevData;
+          applySharedDataToState(fallback, mode);
           if (err && err.code === "permission-denied") {
-            showToast("Publish updated firestore.rules in Firebase Console to save veto authors, notes & AI picks", { duration: 5200 });
+            showToast(
+              mode === "kids"
+                ? "Publish updated firestore.rules in Firebase Console to save Kid Mode changes"
+                : "Publish updated firestore.rules in Firebase Console to save veto authors, notes & AI picks",
+              { duration: 5200 }
+            );
           } else {
             showToast("Couldn't save to cloud — check your connection", { duration: 3500 });
           }
           return false;
         } finally {
-          pendingWrites = Math.max(0, pendingWrites - 1);
-          if (pendingWrites === 0 && lastServerData) {
-            applySharedDataToState(lastServerData);
+          store.pendingWrites = Math.max(0, store.pendingWrites - 1);
+          if (store.pendingWrites === 0 && store.lastServerData) {
+            applySharedDataToState(store.lastServerData, mode);
           }
-          updateSyncStatus();
+          if (mode === state.mode) updateSyncStatus();
         }
       });
 
-      writeQueue = runPromise.catch(() => {});
+      store.writeQueue = runPromise.catch(() => {});
       return runPromise;
     }
 
@@ -4857,24 +6752,90 @@
       }
     });
 
-    function buildGeminiPrompt(slotId, vetoedItem, vetoedByName) {
-      const base = BASE_BY_ID.get(slotId);
-      const col = COLLECTIONS.find((c) => c.id === base.collection);
-      const allKnown = getAllKnownItems();
+    const KID_AI_REPLACEMENT_SCHEMA = Schema.object({
+      properties: {
+        title: Schema.string({ description: "Exact official kid-safe movie, TV special, or TV series title." }),
+        year: Schema.string({ description: "Release year or year range, e.g. '2021' or '2022–Present'." }),
+        sortYear: Schema.integer({ description: "4-digit initial release year as an integer." }),
+        type: Schema.enumString({ enum: ["movie", "special", "tv"], description: "Match the kid collection format." }),
+        rating: Schema.enumString({ enum: ["G", "PG", "TV-Y", "TV-G", "TV-Y7"], description: "Strictly kid-appropriate rating (G, gentle PG, TV-Y, TV-G, or gentle TV-Y7 only)." }),
+        runtimeShort: Schema.string({ description: "Short runtime like '1h 32m', '44m', or '~22m/ep'." }),
+        runtimeFull: Schema.string({ description: "Full runtime like '1h 32m (92 min)', '44 min (TV Special)', or 'TV Series · ~22 min/ep'." }),
+        runtimeMins: Schema.integer({ description: "Runtime in minutes (per episode for TV, total for specials/movies)." }),
+        tagLabel: Schema.string({ description: "Short kid-friendly label (e.g. 'Princess Classic', 'Rainbow Magic', 'Early Science')." }),
+        tagValue: Schema.string({ description: "Concise kid-friendly hook (3–8 words)." }),
+        mood: Schema.string({ description: "3–6 word joyful, gentle mood phrase." }),
+        credits: Schema.string({ description: "'Directed by ... | Voices of ...' or 'Created by ... | Voices of ...'." }),
+        platform: Schema.enumString({ enum: ALLOWED_PLATFORMS, description: "Must be one of the 5 subscribed US platforms." }),
+        platformNote: Schema.string({ description: "Short note such as 'Included Free with Disney+ Premium' or 'Apple Original — Included Free with Apple TV+'." }),
+        awardTier: Schema.enumString({ enum: ["none", "winner", "nominee"], description: "Major awards status (Oscars, Emmys, Golden Globes, BAFTAs only)." }),
+        awardBadge: Schema.string({ description: "Short award badge if winner/nominee (e.g. 'Emmy Winner'), or empty string if none." }),
+        awardDetail: Schema.string({ description: "One-sentence award detail if winner/nominee, or empty string if none." }),
+        watchUrl: Schema.string({ description: "Official US watch URL on the chosen platform if verified, or empty string." }),
+        synopsis: Schema.string({ description: "2–3 warm, spoiler-free sentences describing the premise." }),
+        why: Schema.string({ description: "2–3 warm sentences explaining why Emilia (5) and Clara (3) will love this pick (plus parents), noting why it's gentle and not too scary." }),
+        pairingPreview: Schema.string({ description: "Short kid-friendly summary: 'Snack · Drink · Activity'." }),
+        snack: Schema.string({ description: "Easy, fun toddler- and preschooler-safe themed snack." }),
+        drink: Schema.string({ description: "Fun non-alcoholic kid drink (smoothie, milk, sparkling fruit water, cocoa)." }),
+        activity: Schema.string({ description: "Simple 5-minute living-room craft, pretend-play game, or dance tied to the title." })
+      }
+    });
+
+    function buildGeminiPrompt(slotId, vetoedItem, vetoedByName, mode = state.mode) {
+      const cfg = getModeConfig(mode);
+      const data = getData(mode);
+      const base = cfg.baseById.get(slotId);
+      const col = cfg.collections.find((c) => c.id === base.collection);
+      const allKnown = getAllKnownItems(mode);
       const allTitles = Array.from(new Set([
         ...allKnown.map((i) => `${i.title} (${i.year})`),
-        "Cruella (2021)"
+        ...(mode === "adult" ? ["Cruella (2021)"] : [])
       ]));
-      const watchedTitles = allKnown.filter((i) => state.watched.has(i.id)).map((i) => i.title);
-      const savedTitles = allKnown.filter((i) => state.saved.has(i.id)).map((i) => i.title);
-      const vetoedSummaryList = Array.from(state.vetoed).map((id) => {
-        const it = findAnyItemById(id);
-        const m = getVetoMeta(id);
+      const watchedTitles = allKnown.filter((i) => data.watched.has(i.id)).map((i) => i.title);
+      const savedTitles = allKnown.filter((i) => data.saved.has(i.id)).map((i) => i.title);
+      const vetoedSummaryList = Array.from(data.vetoed).map((id) => {
+        const it = findAnyItemById(id, mode);
+        const m = getVetoMeta(id, mode);
         const t = (it && it.title) || (m && m.title) || id;
         const who = (m && m.by) || "Editor";
         return `${t} (vetoed by ${who})`;
       });
-      const notes = getEffectiveTasteNotes();
+      const notes = getEffectiveTasteNotes(mode);
+
+      if (mode === "kids") {
+        const formatRule =
+          base.collection === "k1" ? "a timeless all-ages classic family movie (good for both young kids and parents)" :
+          base.collection === "k2" ? "a modern animated family movie classic (musical, magical, high-craft)" :
+          base.collection === "k3" ? "a kid-friendly TV special or story-length episode strictly between 30 and 58 minutes (type='special')" :
+          base.collection === "k4" ? "a gentle kids TV series with episodes strictly under 35 minutes (type='tv', runtimeMins < 35)" :
+          "a warm, low-stimulation educational kids TV series (type='tv', early science, art, empathy, music, or curiosity)";
+
+        return [
+          `You are curating a replacement KID-SAFE recommendation for Emilia (age 5) and Clara (age 3)'s private family watchlist (current date: December 2026).`,
+          ``,
+          `TASK:`,
+          `${vetoedByName || "Joe/Lauren"} just VETOED "${vetoedItem.title} (${vetoedItem.year})" from "${col ? col.title : base.collectionName}".`,
+          `Recommend ONE brand-new replacement that is ${formatRule} and fits "${col ? col.title : base.collectionName}" (${col ? col.description : ""}).`,
+          ``,
+          `HARD CONSTRAINTS:`,
+          `1. STRICTLY KID-APPROPRIATE for a 3-year-old and 5-year-old: rating MUST be G, TV-Y, TV-G, gentle PG, or gentle TV-Y7 ONLY. NEVER PG-13, R, TV-14, or TV-MA.`,
+          `2. NOTHING TOO SCARY — avoid dark villains, peril-heavy action, spooky monsters, or intense heartbreak.`,
+          `3. MUST be included FREE with a US subscription on ONLY ONE of these 5 services as of December 2026: Disney+, Hulu, Apple TV+, Peacock, or Prime Video.`,
+          `4. NEVER pick a title that is only on Netflix, HBO Max, Paramount+, PBS Kids paid add-on, or requires paid rent/buy.`,
+          `5. Prefer permanent originals or long-standing catalog titles on those 5 services so availability is reliable.`,
+          `6. NEVER recommend ANY title already on their Kid Mode list or previously vetoed:`,
+          `   Excluded titles: ${allTitles.join("; ")}`,
+          `7. Match type = "${base.type}" (movie for k1/k2, special for k3, tv for k4/k5).`,
+          ``,
+          `EMILIA (5) & CLARA (3)'S TASTE PROFILE & NOTES:`,
+          ...notes.map((n) => `- ${n}`),
+          `- Watched & enjoyed: ${watchedTitles.length ? watchedTitles.join(", ") : "None marked yet"}`,
+          `- Saved for movie time: ${savedTitles.length ? savedTitles.join(", ") : "None yet"}`,
+          `- Vetoed (avoid similar flaws/tones): ${vetoedSummaryList.join(", ")}`,
+          ``,
+          `Return ONLY a valid JSON object matching the schema with warm, parent-helpful, spoiler-free copy and kid-friendly Snack, Drink (non-alcoholic!), and Activity pairings.`
+        ].join("\n");
+      }
 
       return [
         `You are curating a replacement recommendation for Joe & Lauren's private couple's watchlist (current date: December 2026).`,
@@ -4934,10 +6895,45 @@
       return `Gemini couldn't generate a replacement yet (${detail || code || "unknown error"}). Click Generate Replacement to try again.`;
     }
 
-    async function callGeminiForReplacement(prompt, slotId, vetoedItem) {
+    async function callGeminiForReplacement(prompt, slotId, vetoedItem, mode = state.mode) {
+      const cfg = getModeConfig(mode);
       if (useMockAI) {
         await new Promise((r) => setTimeout(r, 350));
-        const base = BASE_BY_ID.get(slotId);
+        const base = cfg.baseById.get(slotId);
+        if (mode === "kids") {
+          return {
+            parsed: {
+              title: base.type === "tv" ? "Elena of Avalor" : (base.type === "special" ? "The Boy, the Mole, the Fox and the Horse" : "Frozen"),
+              year: base.type === "tv" ? "2016–2020" : (base.type === "special" ? "2022" : "2013"),
+              sortYear: base.type === "tv" ? 2016 : (base.type === "special" ? 2022 : 2013),
+              type: base.type,
+              rating: base.type === "tv" ? "TV-Y" : "PG",
+              runtimeShort: base.type === "tv" ? "~22m/ep" : (base.type === "special" ? "34m" : "1h 42m"),
+              runtimeFull: base.type === "tv" ? "TV Series · ~22 min/ep" : (base.type === "special" ? "34 min (Apple Original Special)" : "1h 42m (102 min)"),
+              runtimeMins: base.type === "tv" ? 22 : (base.type === "special" ? 34 : 102),
+              tagLabel: base.tagLabel,
+              tagValue: base.type === "tv" ? "Magical Crown Princess & Flying Jaquins" : "Sisters, Sparkly Snow Magic & Olaf",
+              mood: "Sparkling sisterhood & fairy-tale joy",
+              credits: base.type === "tv"
+                ? "Created by Craig Gerber | Voices of Aimee Carrero, Jenna Ortega, Chris Parnell"
+                : "Directed by Chris Buck & Jennifer Lee | Voices of Kristen Bell, Idina Menzel, Josh Gad",
+              platform: base.type === "special" ? "Apple TV+" : "Disney+",
+              platformNote: base.type === "special" ? "Apple Original — Included Free with Apple TV+" : "Included Free with Disney+ Premium",
+              awardTier: "winner",
+              awardBadge: base.type === "tv" ? "Daytime Emmy Winner" : "Oscar Winner",
+              awardDetail: base.type === "tv" ? "Daytime Emmy Award Winner for Preschool Animated Storytelling." : "Academy Award Winner for Best Animated Feature.",
+              watchUrl: "",
+              synopsis: "A joyful, gentle fairy-tale adventure celebrating sister love, sparkling magic, and upbeat sing-along songs.",
+              why: "Tailored directly from Emilia & Clara's Notes: bright princess magic, heartwarming sister teamwork, and cozy pacing safe for a 3-year-old.",
+              pairingPreview: "Pastel snowflake crackers & berries · Sparkling lavender milk · Living-room sing-along dance",
+              snack: "Star-cut apple slices, pastel yogurt-covered pretzels, and sweet purple berries.",
+              drink: "Chilled lavender-vanilla milk or sparkling pink berry water with fun straws.",
+              activity: "Put on paper crowns and dance around the living room together during the biggest musical number!"
+            },
+            groundingSources: [],
+            searchQueries: []
+          };
+        }
         return {
           parsed: {
             title: base.type === "tv" ? "The Outlaws" : "See How They Run",
@@ -4974,6 +6970,7 @@
         };
       }
 
+      const activeSchema = mode === "kids" ? KID_AI_REPLACEMENT_SCHEMA : AI_REPLACEMENT_SCHEMA;
       const attempts = [
         { model: AI_PRIMARY_MODEL, useSchema: true, thinkingLevel: "LOW" },
         { model: AI_FALLBACK_MODEL, useSchema: true, thinkingLevel: null },
@@ -4988,7 +6985,7 @@
             temperature: 0.75,
             maxOutputTokens: 4096,
             responseMimeType: "application/json",
-            ...(attempt.useSchema ? { responseSchema: AI_REPLACEMENT_SCHEMA } : {}),
+            ...(attempt.useSchema ? { responseSchema: activeSchema } : {}),
             ...(attempt.thinkingLevel ? { thinkingConfig: { thinkingLevel: attempt.thinkingLevel } } : {})
           };
           const modelParams = {
@@ -5020,7 +7017,6 @@
           lastErr = err;
           const code = String((err && err.code) || "");
           const lower = `${code} ${String((err && err.message) || err || "")}`.toLowerCase();
-          // Don't waste retries on hard auth/App Check/disabled API errors (do still try other models on 429 per-model quota)
           if (
             code === "ai/api-not-enabled" ||
             lower.includes("service_disabled") ||
@@ -5038,28 +7034,30 @@
       throw lastErr || new Error("No Gemini model responded");
     }
 
-    async function generateReplacementForSlot(slotId, vetoedItem, vetoedByName) {
-      if (!BASE_SLOT_IDS.has(slotId)) return;
-      if (pendingReplacements.get(slotId)?.status === "loading") return;
+    async function generateReplacementForSlot(slotId, vetoedItem, vetoedByName, mode = state.mode) {
+      const cfg = getModeConfig(mode);
+      const store = getStore(mode);
+      if (!cfg.baseSlotIds.has(slotId)) return;
+      if (store.pendingReplacements.get(slotId)?.status === "loading") return;
 
-      pendingReplacements.set(slotId, {
+      store.pendingReplacements.set(slotId, {
         status: "loading",
         error: null,
         vetoedItem,
         vetoedBy: vetoedByName
       });
-      renderGrid();
+      if (mode === state.mode) renderGrid();
 
       try {
-        const prompt = buildGeminiPrompt(slotId, vetoedItem, vetoedByName);
-        const { parsed, groundingSources, searchQueries } = await callGeminiForReplacement(prompt, slotId, vetoedItem);
+        const prompt = buildGeminiPrompt(slotId, vetoedItem, vetoedByName, mode);
+        const { parsed, groundingSources, searchQueries } = await callGeminiForReplacement(prompt, slotId, vetoedItem, mode);
 
-        const existingTitles = new Set(getAllKnownItems().map((i) => i.title.toLowerCase().trim()));
+        const existingTitles = new Set(getAllKnownItems(mode).map((i) => i.title.toLowerCase().trim()));
         if (!parsed || !parsed.title || existingTitles.has(parsed.title.toLowerCase().trim())) {
           throw new Error("Gemini suggested a title already on the watchlist — click Retry for another pick.");
         }
 
-        const existingChain = getSlotChain(slotId);
+        const existingChain = getSlotChain(slotId, mode);
         const nextNum = existingChain.length;
         const newId = `${slotId}-r${nextNum}-${Date.now().toString(36).slice(-3)}`;
 
@@ -5091,50 +7089,49 @@
           synopsis: parsed.synopsis,
           why: parsed.why,
           pairingPreview: parsed.pairingPreview,
-          wine: parsed.wine,
-          beer: parsed.beer,
-          food: parsed.food,
+          ...(mode === "kids"
+            ? { snack: parsed.snack, drink: parsed.drink, activity: parsed.activity }
+            : { wine: parsed.wine, beer: parsed.beer, food: parsed.food }),
           replacesId: vetoedItem.id,
           replacesTitle: vetoedItem.title,
           generatedBy: "gemini",
           generatedAt: new Date().toISOString(),
           groundingSources,
           searchQueries
-        }, slotId);
+        }, slotId, mode);
 
         if (!newItem) {
           throw new Error("Gemini returned an incomplete recommendation.");
         }
 
-        pendingReplacements.delete(slotId);
+        store.pendingReplacements.delete(slotId);
 
         const saved = await commitSharedMutation((data) => {
           const list = Array.isArray(data.replacements[slotId]) ? [...data.replacements[slotId]] : [];
-          // Keep any seeded default replacement before appending if slot was previously seeded
-          if (list.length === 0 && DEFAULT_REPLACEMENTS[slotId] && data.vetoed.has(slotId)) {
-            for (const defItem of DEFAULT_REPLACEMENTS[slotId]) {
+          if (list.length === 0 && cfg.defaultReplacements[slotId] && data.vetoed.has(slotId)) {
+            for (const defItem of cfg.defaultReplacements[slotId]) {
               list.push({ ...defItem });
             }
           }
           list.push(newItem);
           data.replacements[slotId] = list.slice(-10);
-        });
+        }, { mode });
 
         if (saved) {
           showToast(`Replaced "${vetoedItem.title}" with "${newItem.title}" (${newItem.platform})`, {
-            actionLabel: "View",
-            onAction: () => openModal(newItem.id),
+            actionLabel: mode === state.mode ? "View" : null,
+            onAction: mode === state.mode ? () => openModal(newItem.id) : null,
             duration: 5000
           });
         }
       } catch (err) {
-        pendingReplacements.set(slotId, {
+        store.pendingReplacements.set(slotId, {
           status: "error",
           error: formatAIError(err),
           vetoedItem,
           vetoedBy: vetoedByName
         });
-        renderGrid();
+        if (mode === state.mode) renderGrid();
         showToast("Gemini replacement needs attention — see the card to retry", { duration: 4200 });
       }
     }
@@ -5158,6 +7155,7 @@
 
     function toggleSaved(id) {
       if (!requireEditorAccess()) return;
+      const cfg = getModeConfig();
       let msg = "";
       commitSharedMutation((data) => {
         if (data.saved.has(id)) {
@@ -5167,7 +7165,7 @@
           data.saved.add(id);
           data.vetoed.delete(id);
           delete data.vetoedBy[id];
-          msg = "Saved for an upcoming date night";
+          msg = cfg.saveToast;
         }
       }, { allowLegacyFallback: true });
       if (msg) showToast(msg);
@@ -5175,27 +7173,30 @@
 
     function undoVeto(id) {
       if (!requireEditorAccess()) return;
-      const item = findAnyItemById(id);
-      const slotId = getSlotIdForItem(id);
-      if (slotId) pendingReplacements.delete(slotId);
+      const mode = state.mode;
+      const item = findAnyItemById(id, mode);
+      const slotId = getSlotIdForItem(id, mode);
+      if (slotId) getStore(mode).pendingReplacements.delete(slotId);
 
       commitSharedMutation((data) => {
         data.vetoed.delete(id);
         delete data.vetoedBy[id];
-      }, { allowLegacyFallback: true });
+      }, { allowLegacyFallback: true, mode });
 
       showToast(item ? `Restored "${item.title}" to the watchlist` : "Restored vetoed pick");
     }
 
     async function toggleVetoed(id) {
       if (!requireEditorAccess()) return;
-      if (state.vetoed.has(id)) {
+      const mode = state.mode;
+      const data = getData(mode);
+      if (data.vetoed.has(id)) {
         undoVeto(id);
         return;
       }
 
-      const item = findAnyItemById(id);
-      const slotId = getSlotIdForItem(id);
+      const item = findAnyItemById(id, mode);
+      const slotId = getSlotIdForItem(id, mode);
       if (!item || !slotId) return;
 
       const editorName = getCurrentEditorName();
@@ -5205,57 +7206,60 @@
         closeModal();
       }
 
-      const commitPromise = commitSharedMutation((data) => {
-        data.vetoed.add(id);
-        data.saved.delete(id);
-        data.watched.delete(id);
-        data.vetoedBy[id] = {
+      const commitPromise = commitSharedMutation((draft) => {
+        draft.vetoed.add(id);
+        draft.saved.delete(id);
+        draft.watched.delete(id);
+        draft.vetoedBy[id] = {
           by: editorName,
           at: nowIso,
           title: item.title,
           year: item.year,
           collection: item.collection
         };
-      }, { allowLegacyFallback: true });
+      }, { allowLegacyFallback: true, mode });
 
-      // Check if an unvetoed replacement already exists in this slot; otherwise ask Gemini live
-      const chain = getSlotChain(slotId);
-      const hasUnvetoedReplacement = chain.some((candidate) => !state.vetoed.has(candidate.id));
+      const chain = getSlotChain(slotId, mode);
+      const hasUnvetoedReplacement = chain.some((candidate) => !getData(mode).vetoed.has(candidate.id));
       if (hasUnvetoedReplacement) {
-        const nextPick = chain.find((candidate) => !state.vetoed.has(candidate.id));
+        const nextPick = chain.find((candidate) => !getData(mode).vetoed.has(candidate.id));
         showToast(`Vetoed "${item.title}" (${editorName}) — showing "${nextPick.title}"`, { duration: 3600 });
         return;
       }
 
-      showToast(`Vetoed "${item.title}" (${editorName}) — asking Gemini for a replacement…`, { duration: 3200 });
+      showToast(`Vetoed "${item.title}" (${editorName}) — asking Gemini for a ${mode === "kids" ? "kid-safe " : ""}replacement…`, { duration: 3200 });
       await commitPromise;
-      if (state.vetoed.has(id)) {
-        generateReplacementForSlot(slotId, item, editorName);
+      if (getData(mode).vetoed.has(id)) {
+        generateReplacementForSlot(slotId, item, editorName, mode);
       }
     }
 
     function addTasteNote(rawText) {
       if (!requireEditorAccess()) return false;
+      const mode = state.mode;
+      const cfg = getModeConfig(mode);
       const cleaned = String(rawText || "").trim().slice(0, 400);
       if (!cleaned) return false;
       commitSharedMutation((data) => {
-        const current = Array.isArray(data.tasteNotes) ? [...data.tasteNotes] : [...DEFAULT_TASTE_NOTES];
+        const current = Array.isArray(data.tasteNotes) ? [...data.tasteNotes] : [...cfg.defaultTasteNotes];
         current.push(cleaned);
         data.tasteNotes = current.slice(-50);
-      });
-      showToast("Saved Taste Note for Gemini recommendations");
+      }, { mode });
+      showToast(mode === "kids" ? "Saved Kids Note for Gemini recommendations" : "Saved Taste Note for Gemini recommendations");
       return true;
     }
 
     function deleteTasteNote(idx) {
       if (!requireEditorAccess()) return;
+      const mode = state.mode;
+      const cfg = getModeConfig(mode);
       commitSharedMutation((data) => {
-        const current = Array.isArray(data.tasteNotes) ? [...data.tasteNotes] : [...DEFAULT_TASTE_NOTES];
+        const current = Array.isArray(data.tasteNotes) ? [...data.tasteNotes] : [...cfg.defaultTasteNotes];
         if (idx >= 0 && idx < current.length) {
           current.splice(idx, 1);
         }
         data.tasteNotes = current;
-      });
+      }, { mode });
       showToast("Removed Taste Note");
     }
 
@@ -5269,6 +7273,12 @@
       elInfoPanel.classList.toggle("open", isOpen);
       elInfoBtn.setAttribute("aria-expanded", String(isOpen));
     }
+
+    elModeToggle.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-mode]");
+      if (!btn) return;
+      setMode(btn.dataset.mode);
+    });
 
     elInfoBtn.addEventListener("click", () => {
       setInfoPanelOpen(!elInfoPanel.classList.contains("open"));
@@ -5327,10 +7337,12 @@
       if (action === "undo-veto") undoVeto(id);
       if (action === "retry-ai") {
         if (!requireEditorAccess()) return;
-        const vetoedItem = findAnyItemById(id) || BASE_BY_ID.get(slotId);
-        const meta = getVetoMeta(id);
+        const mode = state.mode;
+        const cfg = getModeConfig(mode);
+        const vetoedItem = findAnyItemById(id, mode) || cfg.baseById.get(slotId);
+        const meta = getVetoMeta(id, mode);
         if (vetoedItem && slotId) {
-          generateReplacementForSlot(slotId, vetoedItem, (meta && meta.by) || getCurrentEditorName());
+          generateReplacementForSlot(slotId, vetoedItem, (meta && meta.by) || getCurrentEditorName(), mode);
         }
       }
     });
@@ -5401,10 +7413,11 @@
     });
 
     document.getElementById("btn-surprise").addEventListener("click", () => {
+      const data = getData();
       const filtered = getFilteredItems();
-      const unwatchedFiltered = filtered.filter((i) => !state.watched.has(i.id));
+      const unwatchedFiltered = filtered.filter((i) => !data.watched.has(i.id));
       const allActive = getActiveItems();
-      const allUnwatchedActive = allActive.filter((i) => !state.watched.has(i.id));
+      const allUnwatchedActive = allActive.filter((i) => !data.watched.has(i.id));
       const pool =
         unwatchedFiltered.length > 0 ? unwatchedFiltered :
         filtered.length > 0 ? filtered :
@@ -5416,7 +7429,7 @@
       }
       const pick = pool[Math.floor(Math.random() * pool.length)];
       openModal(pick.id);
-      showToast(`Tonight's pick: ${pick.title}`);
+      showToast(isKidMode() ? `Emilia & Clara's pick: ${pick.title}` : `Tonight's pick: ${pick.title}`);
     });
 
     elModal.addEventListener("click", (e) => {
@@ -5436,23 +7449,29 @@
     });
 
     elModalCopyPlan.addEventListener("click", async () => {
+      const cfg = getModeConfig();
       const item = findAnyItemById(state.activeModalId);
       if (!item) return;
+      const [p1, p2, p3] = getPairingTriple(item);
+      const [l1, l2, l3] = cfg.pairingLabels;
+      const headerLine = isKidMode()
+        ? `Emilia & Clara's Pick: ${item.title} (${item.year})`
+        : `Tonight's Pick: ${item.title} (${item.year})`;
       const planText = [
-        `Tonight's Pick: ${item.title} (${item.year})`,
+        headerLine,
         ...(item.awards ? [`Major Awards: ${item.awards.badge}`] : []),
         `Watch Free on ${item.platform} (${item.runtimeFull}): ${item.url}`,
         ``,
-        `Wine: ${item.wine}`,
-        `Beer: ${item.beer}`,
-        `Food: ${item.food}`
+        `${l1}: ${p1}`,
+        `${l2}: ${p2}`,
+        `${l3}: ${p3}`
       ].join("\n");
 
       try {
         await navigator.clipboard.writeText(planText);
         elModalCopyLabel.textContent = "Copied!";
-        showToast("Date-night plan copied to clipboard");
-        setTimeout(() => { elModalCopyLabel.textContent = "Copy Date-Night Plan"; }, 2000);
+        showToast(cfg.copyToast);
+        setTimeout(() => { elModalCopyLabel.textContent = getModeConfig().copyLabel; }, 2000);
       } catch (err) {
         showToast("Unable to access clipboard here");
       }
@@ -5535,17 +7554,17 @@
         if (auth.currentUser && auth.currentUser.uid === user.uid) {
           authState.canEdit = false;
           if (err && err.code === "permission-denied") {
-            let rulesMissing = syncMode === "rules-needed";
+            let rulesMissing = stores.adult.syncMode === "rules-needed";
             if (!rulesMissing) {
               try {
                 await Promise.race([
-                  getDoc(sharedDocRef),
+                  getDoc(MODE_CONFIGS.adult.docRef),
                   new Promise((_, reject) => setTimeout(() => reject({ code: "unavailable" }), 5000))
                 ]);
               } catch (readErr) {
                 if (readErr && readErr.code === "permission-denied") {
                   rulesMissing = true;
-                  syncMode = "rules-needed";
+                  stores.adult.syncMode = "rules-needed";
                 }
               }
             }
@@ -5557,7 +7576,8 @@
               showToast("Signed in as view-only — only Joe & Lauren can edit", { duration: 3800 });
             }
           } else if (err && err.code === "unavailable") {
-            syncMode = "offline";
+            stores.adult.syncMode = "offline";
+            stores.kids.syncMode = "offline";
             if (authState.justSignedIn) {
               showToast("Signed in, but couldn't reach Firestore — check connection", { duration: 3800 });
             }
@@ -5574,27 +7594,35 @@
       }
     });
 
-    onSnapshot(
-      sharedDocRef,
-      (snap) => {
-        syncMode = "synced";
-        if (snap.exists()) {
-          const data = normalizeSharedData(snap.data());
-          lastServerData = cloneSharedData(data);
-          if (pendingWrites === 0) {
-            applySharedDataToState(data);
+    function subscribeModeDocument(mode) {
+      const cfg = getModeConfig(mode);
+      const store = getStore(mode);
+      onSnapshot(
+        cfg.docRef,
+        (snap) => {
+          store.syncMode = "synced";
+          if (snap.exists()) {
+            const data = normalizeSharedData(snap.data(), mode);
+            store.lastServerData = cloneSharedData(data);
+            if (store.pendingWrites === 0) {
+              applySharedDataToState(data, mode);
+            }
+          } else {
+            store.lastServerData = null;
           }
-        } else {
-          lastServerData = null;
+          if (mode === state.mode) updateSyncStatus();
+        },
+        (err) => {
+          store.syncMode = err && err.code === "permission-denied" ? "rules-needed" : "offline";
+          if (mode === state.mode) updateSyncStatus();
         }
-        updateSyncStatus();
-      },
-      (err) => {
-        syncMode = err && err.code === "permission-denied" ? "rules-needed" : "offline";
-        updateSyncStatus();
-      }
-    );
+      );
+    }
 
+    subscribeModeDocument("adult");
+    subscribeModeDocument("kids");
+
+    applyModeChrome();
     renderAll();
     updateAuthUI();
     updateSyncStatus();

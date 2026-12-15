@@ -2,6 +2,8 @@ rules_version = '2';
 
 // =============================================================================
 // Assumed Data Model — Joe & Lauren's Watchlist (Firebase project: watchlist-414c9)
+//   Includes Adult Mode (/watchlist/shared) and Kid Mode (/watchlist/kids —
+//   "Emilia & Clara's Watchlist")
 // =============================================================================
 //
 // Document: /access/editor
@@ -12,7 +14,8 @@ rules_version = '2';
 //            are unconditionally denied.
 //
 // Document: /watchlist/shared
-//   Purpose: Single shared state document for the watchlist app.
+//   Purpose: Single shared state document for Joe & Lauren's watchlist
+//            (30 base slots `c1-1`..`c6-5` across 6 collections).
 //   Access:  Public `get` so visitors and unsigned-in sessions can view the
 //            watchlist; `create` and `update` restricted to verified allowlisted
 //            editors with strict schema validation; `list` and `delete` denied.
@@ -30,6 +33,28 @@ rules_version = '2';
 //     - replacements: map (optional, max 30 entries) - Keyed by the 30 base slot IDs
 //                     (`c1-1`..`c6-5`), values are lists of replacement item objects
 //     - tasteNotes:   list (optional, max 50 items) - Curated preference / taste notes
+//
+// Document: /watchlist/kids
+//   Purpose: Sibling shared state document for Kid Mode ("Emilia & Clara's Watchlist" —
+//            25 base slots `k1-1`..`k5-5` across 5 kid collections).
+//   Access:  Public `get` so visitors and unsigned-in sessions can view the kid
+//            watchlist; `create` and `update` restricted to verified allowlisted
+//            editors with strict schema validation; `list` and `delete` denied.
+//   PII Invariant: Because this document is publicly readable (`allow get: if true`),
+//            NEVER store raw email addresses, UIDs, or other PII in any field.
+//            `vetoedBy` entries must store only parent editor first name
+//            (`"Joe"` or `"Lauren"`) alongside non-sensitive pick metadata
+//            (`at`, `title`, `year`, `collection`).
+//   Allowed Fields (7 total — same schema as /watchlist/shared; extraneous keys rejected):
+//     - watched:      list (required, max 150 items) - IDs of watched kid titles
+//     - saved:        list (required, max 150 items) - IDs of saved kid titles
+//     - vetoed:       list (required, max 150 items) - IDs of vetoed kid titles
+//     - updatedAt:    timestamp (required, must equal `request.time` / serverTimestamp())
+//     - vetoedBy:     map (optional, max 150 entries) - Non-PII veto metadata keyed by item ID
+//                     (e.g., `{ by: "Joe" | "Lauren", at, title, year, collection }`)
+//     - replacements: map (optional, max 25 entries) - Keyed by the 25 base kid slot IDs
+//                     (`k1-1`..`k5-5`), values are lists of replacement item objects
+//     - tasteNotes:   list (optional, max 50 items) - Curated kid-mode preference / taste notes
 //
 // All other documents, collections, and subcollections are denied by default.
 // =============================================================================
@@ -93,7 +118,7 @@ service cloud.firestore {
     // Domain Validators (invoked on both create and update)
     // -------------------------------------------------------------------------
 
-    function isValidWatchlistDoc(data) {
+    function isValidWatchlistDoc(data, maxReplacements) {
       return hasOnlyAllowedFields(data, [
           'watched',
           'saved',
@@ -114,7 +139,7 @@ service cloud.firestore {
         && isValidList(data.vetoed, 150)
         && isServerTimestamp(data.updatedAt)
         && isValidOptionalMap(data, 'vetoedBy', 150)
-        && isValidOptionalMap(data, 'replacements', 30)
+        && isValidOptionalMap(data, 'replacements', maxReplacements)
         && isValidOptionalList(data, 'tasteNotes', 50);
     }
 
@@ -128,11 +153,21 @@ service cloud.firestore {
       allow list, write: if false;
     }
 
-    // Shared watchlist state document (public read; editor-only validated writes)
+    // Shared watchlist state document — Joe & Lauren's Watchlist
+    // (public read; editor-only validated writes; 30 base slots c1-1..c6-5)
     match /watchlist/shared {
       allow get: if true;
       allow list: if false;
-      allow create, update: if isEditor() && isValidWatchlistDoc(request.resource.data);
+      allow create, update: if isEditor() && isValidWatchlistDoc(request.resource.data, 30);
+      allow delete: if false;
+    }
+
+    // Kid Mode watchlist state document — Emilia & Clara's Watchlist
+    // (public read; editor-only validated writes; 25 base slots k1-1..k5-5)
+    match /watchlist/kids {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isEditor() && isValidWatchlistDoc(request.resource.data, 25);
       allow delete: if false;
     }
 
