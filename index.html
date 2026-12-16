@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Joe &amp; Lauren's Watchlist — Curated Movies &amp; TV</title>
-  <meta name="description" content="Interactive movie and TV watchlist for Joe and Lauren with 30 verified free-with-subscription picks across 6 collections, runtime filters, spoiler-free notes, and themed wine, beer, and food pairings." />
+  <meta name="description" content="Interactive movie and TV watchlist for Joe and Lauren with 30 verified free-with-subscription picks across 6 collections, plus Kid Mode for Emilia &amp; Clara." />
+  <meta id="meta-theme-color" name="theme-color" content="#FAF8F5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Watchlist" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235F4B32'/%3E%3Cpath d='M16 6l2.4 7.4H26l-6.2 4.5 2.4 7.4L16 20.8 9.8 25.3l2.4-7.4L6 13.4h7.6z' fill='%23FFF8E1'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1184,6 +1191,19 @@
       padding: 8px 12px;
     }
 
+    .modal-actions .btn[hidden] {
+      display: none;
+    }
+
+    @keyframes spinIconOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    #modal-spin-again.is-spinning svg {
+      animation: spinIconOnce 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .btn-vetoed-active {
       background-color: #5A534C;
       border-color: #5A534C;
@@ -1867,6 +1887,32 @@
     }
 
     @media (max-width: 520px) {
+      .header-actions {
+        width: 100%;
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+      .header-actions .btn {
+        padding: 7px 9px;
+        font-size: 12px;
+        gap: 5px;
+        white-space: nowrap;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .header-actions .btn svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+      .header-actions .btn-info-icon {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+      }
+      .auth-signout-suffix {
+        display: none;
+      }
       .meta-col-sep {
         display: none;
       }
@@ -2926,6 +2972,10 @@
             <span id="modal-watch-text">Watch Free</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
           </a>
+          <button id="modal-spin-again" type="button" class="btn btn-claret" hidden title="Pick another random title">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></svg>
+            <span>Spin Again</span>
+          </button>
           <button id="modal-toggle-watched" type="button" class="btn btn-outline"></button>
           <button id="modal-toggle-saved" type="button" class="btn btn-outline"></button>
           <button id="modal-toggle-vetoed" type="button" class="btn btn-outline"></button>
@@ -5111,6 +5161,7 @@
         storageKey: "joe_lauren_watchlist_state_v2",
         legacyStorageKey: "joe_lauren_watchlist_state_v1",
         favicon: ADULT_FAVICON,
+        themeColor: "#FAF8F5",
         pageTitle: "Joe & Lauren's Watchlist — Curated Movies & TV",
         siteTitle: "Joe & Lauren's Watchlist",
         subtitleHtml: "<em>Curated Movies &amp; TV for Free-Time Viewing</em> &middot; 30&nbsp;Recommendations Across 6&nbsp;Collections &middot; Updated&nbsp;Dec&nbsp;15,&nbsp;2026",
@@ -5139,6 +5190,12 @@
           { value: "limited", label: "Limited Series (6–8 eps)", short: "Limited Series" },
           { value: "under2h", label: "Movies Under 2 Hours", short: "Under 2h" },
           { value: "2hplus", label: "Weekend Movies (2h+)", short: "2h+ Movies" }
+        ],
+        awardAriaLabel: "Filter by major awards",
+        awardOptions: [
+          { value: "all", label: "All Awards", short: "" },
+          { value: "winner", label: "Award Winners", short: "Winners" },
+          { value: "any", label: "Winners & Nominees", short: "Awarded" }
         ]
       },
       kids: {
@@ -5154,6 +5211,7 @@
         storageKey: "emilia_clara_watchlist_state_v1",
         legacyStorageKey: null,
         favicon: KID_FAVICON,
+        themeColor: "#FDF5FA",
         pageTitle: "Emilia & Clara's Watchlist — Kid Mode",
         siteTitle: "Emilia & Clara's Watchlist",
         subtitleHtml: "<em>Magical Movies &amp; Shows for Emilia (5) &amp; Clara (3)</em> &middot; 30&nbsp;Kid-Safe Picks Across 6&nbsp;Collections &middot; Updated&nbsp;Dec&nbsp;15,&nbsp;2026",
@@ -5182,9 +5240,62 @@
           { value: "under1h", label: "Specials & Shows (35–55m)", short: "Under 1h" },
           { value: "movie", label: "Family Movies (1h+)", short: "Movies" },
           { value: "educational", label: "Educational Shows", short: "Educational" }
+        ],
+        awardAriaLabel: "Filter by theme or energy",
+        awardOptions: [
+          { value: "all", label: "All Themes & Energy", short: "" },
+          { value: "princess", label: "Princesses & Royalty", short: "Princesses" },
+          { value: "magic", label: "Unicorns, Rainbows & Magic", short: "Unicorns & Magic" },
+          { value: "singalong", label: "Sing-Alongs & Musicals", short: "Sing-Alongs" },
+          { value: "calm", label: "Calm & Bedtime Wind-Down", short: "Calm" }
         ]
       }
     };
+
+    const KID_THEMES_BY_ID = {
+      "k1-1": ["magic", "singalong"],
+      "k1-2": ["princess", "magic", "singalong"],
+      "k1-3": ["calm"],
+      "k1-4": ["magic", "singalong"],
+      "k1-5": ["princess"],
+      "k2-1": ["princess", "singalong"],
+      "k2-2": ["princess", "singalong"],
+      "k2-3": ["singalong"],
+      "k2-4": ["princess", "magic", "singalong"],
+      "k2-5": ["magic", "singalong"],
+      "k3-1": ["princess", "magic", "singalong"],
+      "k3-2": ["princess", "magic", "singalong"],
+      "k3-3": ["calm"],
+      "k3-4": ["calm"],
+      "k3-5": ["singalong"],
+      "k4-1": ["calm"],
+      "k4-2": ["princess", "magic"],
+      "k4-3": ["magic", "singalong"],
+      "k4-4": ["magic"],
+      "k4-5": ["calm"],
+      "k5-1": ["calm"],
+      "k5-2": ["calm"],
+      "k5-3": ["calm"],
+      "k5-4": ["magic", "calm"],
+      "k5-5": ["singalong"],
+      "k6-1": ["magic", "calm"],
+      "k6-2": ["singalong"],
+      "k6-3": ["princess", "singalong"],
+      "k6-4": ["calm"],
+      "k6-5": ["calm"]
+    };
+
+    function matchesKidTheme(item, theme) {
+      if (!theme || theme === "all") return true;
+      const mapped = KID_THEMES_BY_ID[item.id];
+      if (mapped) return mapped.includes(theme);
+      const text = [item.title, item.tagLabel, item.tagValue, item.mood, item.synopsis, item.why].join(" ").toLowerCase();
+      if (theme === "princess") return /\b(princess|queen|royal|tiara|castle|crown|kingdom)\b/.test(text);
+      if (theme === "magic") return /\b(unicorn|rainbow|magic|magical|fairy|sparkl|wish|pegasus|enchant)\b/.test(text);
+      if (theme === "singalong") return /\b(sing-along|musical|song|songs|opera|choir|chorus|melod)\b/.test(text);
+      if (theme === "calm") return /\b(calm|gentle|low-stimulation|soothing|mindful|cozy|bedtime|quiet|peaceful|wind down)\b/.test(text);
+      return true;
+    }
 
     const editorProbeRef = doc(db, "access", "editor");
 
@@ -5461,7 +5572,8 @@
       sort: "collection",
       hideWatched: false,
       savedOnly: false,
-      activeModalId: null
+      activeModalId: null,
+      modalFromSurprise: false
     };
 
     function getStore(mode = state.mode) {
@@ -5480,6 +5592,7 @@
     };
 
     const elFavicon = document.getElementById("site-favicon");
+    const elThemeColor = document.getElementById("meta-theme-color");
     const elSiteTitle = document.getElementById("site-title");
     const elSiteSubtitle = document.getElementById("site-subtitle");
     const elModeToggle = document.getElementById("mode-toggle");
@@ -5538,6 +5651,7 @@
     const elModalAwardsDetail = document.getElementById("modal-awards-detail");
     const elModalWatchLink = document.getElementById("modal-watch-link");
     const elModalWatchText = document.getElementById("modal-watch-text");
+    const elModalSpinAgain = document.getElementById("modal-spin-again");
     const elModalToggleWatched = document.getElementById("modal-toggle-watched");
     const elModalToggleSaved = document.getElementById("modal-toggle-saved");
     const elModalToggleVetoed = document.getElementById("modal-toggle-vetoed");
@@ -5790,6 +5904,18 @@
       elRuntime.value = state.runtime;
     }
 
+    function renderAwardSelectOptions() {
+      const cfg = getModeConfig();
+      elAward.setAttribute("aria-label", cfg.awardAriaLabel || "Filter");
+      elAward.innerHTML = cfg.awardOptions
+        .map((opt) => `<option value="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</option>`)
+        .join("");
+      if (!cfg.awardOptions.some((opt) => opt.value === state.award)) {
+        state.award = "all";
+      }
+      elAward.value = state.award;
+    }
+
     function applyModeChrome() {
       const cfg = getModeConfig();
       const kid = isKidMode();
@@ -5797,6 +5923,7 @@
       document.body.classList.toggle("kid-mode", kid);
       document.title = cfg.pageTitle;
       if (elFavicon) elFavicon.setAttribute("href", cfg.favicon);
+      if (elThemeColor && cfg.themeColor) elThemeColor.setAttribute("content", cfg.themeColor);
 
       for (const btn of elModeBtns) {
         const active = btn.dataset.mode === state.mode;
@@ -5829,6 +5956,7 @@
       }
 
       renderRuntimeSelectOptions();
+      renderAwardSelectOptions();
       updateSyncStatus();
     }
 
@@ -5894,14 +6022,15 @@
           if (state.runtime === "under1h" && !((item.type === "special" || item.type === "tv") && item.runtimeMins >= 35 && item.runtimeMins <= 60)) return false;
           if (state.runtime === "movie" && item.type !== "movie") return false;
           if (state.runtime === "educational" && item.collection !== "k5") return false;
+          if (state.award !== "all" && !matchesKidTheme(item, state.award)) return false;
         } else {
           if (state.runtime === "tv" && item.type !== "tv") return false;
           if (state.runtime === "limited" && item.type !== "limited") return false;
           if (state.runtime === "under2h" && (item.type !== "movie" || item.runtimeMins >= 120)) return false;
           if (state.runtime === "2hplus" && (item.type !== "movie" || item.runtimeMins < 120)) return false;
+          if (state.award === "winner" && (!item.awards || item.awards.tier !== "winner")) return false;
+          if (state.award === "any" && !item.awards) return false;
         }
-        if (state.award === "winner" && (!item.awards || item.awards.tier !== "winner")) return false;
-        if (state.award === "any" && !item.awards) return false;
         if (state.hideWatched && data.watched.has(item.id)) return false;
         if (state.savedOnly && !data.saved.has(item.id)) return false;
         return true;
@@ -5965,8 +6094,9 @@
 
       const pLabel = state.platform === "all" ? "All Services" : state.platform;
       const runtimeOpt = cfg.runtimeOptions.find((o) => o.value === state.runtime) || cfg.runtimeOptions[0];
-      const aMap = { all: "", winner: " · Winners", any: " · Awarded" };
-      elMobileFilterLabel.textContent = `Filters: ${pLabel} · ${runtimeOpt.short}${aMap[state.award] || ""}`;
+      const awardOpt = cfg.awardOptions.find((o) => o.value === state.award);
+      const awardSuffix = awardOpt && awardOpt.short ? ` · ${awardOpt.short}` : "";
+      elMobileFilterLabel.textContent = `Filters: ${pLabel} · ${runtimeOpt.short}${awardSuffix}`;
     }
 
     function replacementBannerHtml(entry) {
@@ -6177,11 +6307,17 @@
       elModalNext.style.opacity = hasNav ? "1" : "0.4";
     }
 
-    function openModal(id) {
+    function openModal(id, opts = {}) {
       const cfg = getModeConfig();
       const item = findAnyItemById(id);
       if (!item) return;
       state.activeModalId = id;
+      if (typeof opts.fromSurprise === "boolean") {
+        state.modalFromSurprise = opts.fromSurprise;
+      } else if (!opts.preserveSurprise) {
+        state.modalFromSurprise = false;
+      }
+      elModalSpinAgain.hidden = !state.modalFromSurprise;
 
       const activeEntry = getActiveSlotEntries().find((e) => e.kind === "item" && e.item.id === id);
       if (activeEntry && activeEntry.isReplacement) {
@@ -6287,6 +6423,8 @@
 
     function closeModal() {
       state.activeModalId = null;
+      state.modalFromSurprise = false;
+      elModalSpinAgain.hidden = true;
       elModal.classList.remove("open");
       if (!elVetoedModal.classList.contains("open") && !elNotesModal.classList.contains("open")) {
         document.body.style.overflow = "";
@@ -6299,12 +6437,12 @@
       if (filtered.length === 0) return;
       const idx = filtered.findIndex((i) => i.id === state.activeModalId);
       if (idx === -1) {
-        openModal(delta >= 0 ? filtered[0].id : filtered[filtered.length - 1].id);
+        openModal(delta >= 0 ? filtered[0].id : filtered[filtered.length - 1].id, { preserveSurprise: true });
         return;
       }
       if (filtered.length < 2) return;
       const nextIdx = (idx + delta + filtered.length) % filtered.length;
-      openModal(filtered[nextIdx].id);
+      openModal(filtered[nextIdx].id, { preserveSurprise: true });
     }
 
     function formatShortDate(iso) {
@@ -6449,14 +6587,14 @@
         elAuthBtn.disabled = false;
         elAuthBtn.className = "btn btn-outline btn-auth is-editor";
         elAuthBtn.title = `Signed in as ${editorName} (editing enabled) — click to sign out`;
-        elAuthBtn.innerHTML = `<span class="auth-dot" aria-hidden="true"></span><span>${escapeHtml(editorName)} &middot; Sign out</span>`;
+        elAuthBtn.innerHTML = `<span class="auth-dot" aria-hidden="true"></span><span>${escapeHtml(editorName)}<span class="auth-signout-suffix"> &middot; Sign out</span></span>`;
         return;
       }
       if (authState.user) {
         elAuthBtn.disabled = false;
         elAuthBtn.className = "btn btn-outline btn-auth is-readonly";
         elAuthBtn.title = "Signed in as view-only — click to sign out";
-        elAuthBtn.innerHTML = `<span class="auth-dot" aria-hidden="true"></span><span>View-only &middot; Sign out</span>`;
+        elAuthBtn.innerHTML = `<span class="auth-dot" aria-hidden="true"></span><span>View-only<span class="auth-signout-suffix"> &middot; Sign out</span></span>`;
         return;
       }
       elAuthBtn.disabled = false;
@@ -7411,24 +7549,38 @@
       renderAll();
     });
 
-    document.getElementById("btn-surprise").addEventListener("click", () => {
+    function pickSurprise({ excludeId = null } = {}) {
       const data = getData();
       const filtered = getFilteredItems();
       const unwatchedFiltered = filtered.filter((i) => !data.watched.has(i.id));
       const allActive = getActiveItems();
       const allUnwatchedActive = allActive.filter((i) => !data.watched.has(i.id));
-      const pool =
+      const basePool =
         unwatchedFiltered.length > 0 ? unwatchedFiltered :
         filtered.length > 0 ? filtered :
         allUnwatchedActive.length > 0 ? allUnwatchedActive :
         allActive;
-      if (pool.length === 0) {
+      if (basePool.length === 0) {
         showToast("No active picks available right now");
         return;
       }
+      const pool = (excludeId && basePool.length > 1)
+        ? basePool.filter((i) => i.id !== excludeId)
+        : basePool;
       const pick = pool[Math.floor(Math.random() * pool.length)];
-      openModal(pick.id);
+      openModal(pick.id, { fromSurprise: true });
       showToast(isKidMode() ? `Emilia & Clara's pick: ${pick.title}` : `Tonight's pick: ${pick.title}`);
+    }
+
+    document.getElementById("btn-surprise").addEventListener("click", () => {
+      pickSurprise();
+    });
+
+    elModalSpinAgain.addEventListener("click", () => {
+      elModalSpinAgain.classList.remove("is-spinning");
+      void elModalSpinAgain.offsetWidth;
+      elModalSpinAgain.classList.add("is-spinning");
+      pickSurprise({ excludeId: state.activeModalId });
     });
 
     elModal.addEventListener("click", (e) => {
