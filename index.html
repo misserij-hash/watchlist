@@ -3195,7 +3195,7 @@
         vibe: "2010s–2020s",
         shortLabel: "6. Modern Date-Night Gems",
         title: "Collection 6: Modern Date-Night Gems (2010s–2020s)",
-        description: "Critically acclaimed recent crowd-pleasers — smart rom-coms, an Oscar Best Picture winner, a sleek rooftop thriller, and a stylish London fashion caper, with one pick on each of your five services."
+        description: "Critically acclaimed recent crowd-pleasers — smart rom-coms, an Oscar Best Picture winner, a sleek rooftop thriller, and a witty behind-the-scenes Hollywood dramedy, with one pick on each of your five services."
       }
     ];
 
@@ -6944,6 +6944,7 @@
         return `${t} (vetoed by ${who})`;
       });
       const notes = getEffectiveTasteNotes(mode);
+      const currentMonthYear = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
       if (mode === "kids") {
         const formatRule =
@@ -6955,7 +6956,7 @@
           "a festive, cozy, kid-safe Christmas movie or animated holiday special (type='movie' or 'special', zero scares)";
 
         return [
-          `You are curating a replacement KID-SAFE recommendation for Emilia (age 5) and Clara (age 3)'s private family watchlist (current date: December 2026).`,
+          `You are curating a replacement KID-SAFE recommendation for Emilia (age 5) and Clara (age 3)'s private family watchlist (current date: ${currentMonthYear}).`,
           ``,
           `TASK:`,
           `${vetoedByName || "Joe/Lauren"} just VETOED "${vetoedItem.title} (${vetoedItem.year})" from "${col ? col.title : base.collectionName}".`,
@@ -6964,7 +6965,7 @@
           `HARD CONSTRAINTS:`,
           `1. STRICTLY KID-APPROPRIATE for a 3-year-old and 5-year-old: rating MUST be G, TV-Y, TV-G, gentle PG, or gentle TV-Y7 ONLY. NEVER PG-13, R, TV-14, or TV-MA.`,
           `2. NOTHING TOO SCARY — avoid dark villains, peril-heavy action, spooky monsters, or intense heartbreak.`,
-          `3. MUST be included FREE with a US subscription on ONLY ONE of these 5 services as of December 2026: Disney+, Hulu, Apple TV+, Peacock, or Prime Video.`,
+          `3. MUST be included FREE with a US subscription on ONLY ONE of these 5 services as of ${currentMonthYear}: Disney+, Hulu, Apple TV+, Peacock, or Prime Video.`,
           `4. NEVER pick a title that is only on Netflix, HBO Max, Paramount+, PBS Kids paid add-on, or requires paid rent/buy.`,
           `5. Prefer permanent originals or long-standing catalog titles on those 5 services so availability is reliable.`,
           `6. NEVER recommend ANY title already on their Kid Mode list or previously vetoed:`,
@@ -6982,14 +6983,14 @@
       }
 
       return [
-        `You are curating a replacement recommendation for Joe & Lauren's private couple's watchlist (current date: December 2026).`,
+        `You are curating a replacement recommendation for Joe & Lauren's private couple's watchlist (current date: ${currentMonthYear}).`,
         ``,
         `TASK:`,
         `${vetoedByName || "Joe/Lauren"} just VETOED "${vetoedItem.title} (${vetoedItem.year})" from "${col ? col.title : base.collectionName}".`,
         `Recommend ONE brand-new replacement ${base.type === "movie" ? "movie" : (base.type === "tv" ? "TV series (25–55 min episodes)" : "self-contained limited series (6–10 episodes)")} that fits "${col ? col.title : base.collectionName}" (${col ? col.description : ""}).`,
         ``,
         `HARD CONSTRAINTS:`,
-        `1. MUST be included FREE with a US subscription on ONLY ONE of these 5 services as of December 2026: Disney+, Hulu, Apple TV+, Peacock, or Prime Video.`,
+        `1. MUST be included FREE with a US subscription on ONLY ONE of these 5 services as of ${currentMonthYear}: Disney+, Hulu, Apple TV+, Peacock, or Prime Video.`,
         `2. NEVER pick a title that is only on Netflix, HBO Max, Paramount+, Starz, MGM+ add-on, or requires paid rent/buy.`,
         `3. Prefer permanent originals or long-standing catalog titles on those 5 services so availability is reliable.`,
         `4. NEVER recommend ANY title already on their list or previously vetoed:`,
