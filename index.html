@@ -424,7 +424,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Search & Filter Bar */
+    /* Filter Bar */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -432,51 +432,17 @@
       gap: 10px;
     }
 
-    .search-wrap {
-      position: relative;
-      flex: 1 1 260px;
-      min-width: 0;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #7D766D;
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 9px 12px 9px 34px;
-      border-radius: 8px;
-      border: 1px solid #D8CFC2;
-      background-color: #FFFFFF;
-      color: #202124;
-      font-size: 13px;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 150ms ease, box-shadow 150ms ease;
-    }
-
-    .search-input::placeholder {
-      color: #8A837A;
-    }
-
-    .search-input:focus {
-      border-color: #5F4B32;
-      box-shadow: 0 0 0 2px rgba(95, 75, 50, 0.12);
-    }
-
     .filter-selects {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
       gap: 8px;
+      width: 100%;
     }
 
     .select-control {
+      width: 100%;
+      min-width: 0;
       padding: 9px 11px;
       border-radius: 8px;
       border: 1px solid #D8CFC2;
@@ -1869,10 +1835,8 @@
         width: 100%;
       }
       .filter-selects.open {
-        display: flex;
-      }
-      .select-control {
-        flex: 1 1 140px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .site-footer {
         flex-direction: column;
@@ -2286,23 +2250,13 @@
       color: rgba(255, 255, 255, 0.88);
     }
 
-    /* Search & Filter Controls */
-    body.kid-mode .search-icon {
-      color: #886FA0;
-    }
-
-    body.kid-mode .search-input,
+    /* Filter Controls */
     body.kid-mode .select-control,
     body.kid-mode .mobile-filter-toggle {
       border-color: #DFC9EE;
       color: #462661;
     }
 
-    body.kid-mode .search-input::placeholder {
-      color: #937FA6;
-    }
-
-    body.kid-mode .search-input:focus,
     body.kid-mode .select-control:focus {
       border-color: #9B54B8;
       box-shadow: 0 0 0 2px rgba(155, 84, 184, 0.14);
@@ -2825,19 +2779,6 @@
       </div>
 
       <div class="filter-row">
-        <div class="search-wrap">
-          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-          <input
-            id="search-input"
-            type="search"
-            class="search-input"
-            placeholder="Search titles, awards, actors, wines, moods... (press /)"
-          />
-        </div>
-
         <button
           id="btn-mobile-filters"
           type="button"
@@ -2900,7 +2841,7 @@
 
       <div id="empty-state" class="empty-state">
         <h3 class="font-editorial">No titles match these filters</h3>
-        <p>Try switching to another collection, clearing your search, or showing watched titles.</p>
+        <p>Try switching to another collection, resetting your filters, or showing watched titles.</p>
         <button id="btn-reset-filters" type="button" class="btn btn-walnut">Reset all filters</button>
       </div>
     </main>
@@ -5176,7 +5117,6 @@
         infoHtml: "<strong>Included Subscriptions Only (Zero Rentals or Add-Ons):</strong> Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video. Unsubscribed services (Netflix, Max, Paramount+) are excluded. Vetoing any pick automatically asks Gemini AI (via Firebase AI Logic) for a tailored replacement using your Taste Notes.",
         collectionsHeading: "6 Collections",
         notesBtnLabel: "Taste Notes",
-        searchPlaceholder: "Search titles, awards, actors, wines, moods... (press /)",
         footerSummary: "Joe & Lauren's Watchlist · 30 Picks Verified Free on Active US Subscriptions as of Dec 15, 2026",
         whyLabel: "Why It Works for Joe & Lauren",
         pairingTitle: "Themed Pairing Menu",
@@ -5220,7 +5160,6 @@
         infoHtml: "<strong>Kid-Safe Subscriptions Only (Ages 3 &amp; 5, Nothing Too Scary):</strong> Every title is verified included free with Disney+ Premium, Hulu (via Spotify), Apple TV+, Peacock Premium, and Amazon Prime Video — tailored for princess, unicorn, rainbow, and seasonal holiday fun with snack, drink, and activity ideas. Vetoing any pick automatically asks Gemini AI for a fresh kid-safe replacement using Emilia &amp; Clara's Notes.",
         collectionsHeading: "6 Kid Collections",
         notesBtnLabel: "Kids Notes",
-        searchPlaceholder: "Search princesses, unicorns, snacks… (press /)",
         footerSummary: "Emilia & Clara's Watchlist · 30 Kid-Safe Picks Verified Free on Active US Subscriptions as of Dec 15, 2026",
         whyLabel: "Why It Works for Emilia & Clara",
         pairingTitle: "Movie-Time Magic Menu",
@@ -5520,7 +5459,6 @@
       runtime: "all",
       award: "all",
       sort: "collection",
-      search: "",
       hideWatched: false,
       savedOnly: false,
       activeModalId: null
@@ -5569,7 +5507,6 @@
     const elResultsCount = document.getElementById("results-count");
     const elVetoedLogBtn = document.getElementById("btn-vetoed-log");
     const elVetoedSummary = document.getElementById("vetoed-summary");
-    const elSearch = document.getElementById("search-input");
     const elPlatform = document.getElementById("filter-platform");
     const elRuntime = document.getElementById("filter-runtime");
     const elAward = document.getElementById("filter-award");
@@ -5872,7 +5809,6 @@
       elNotesBtnLabel.textContent = cfg.notesBtnLabel;
       elInfoCopy.innerHTML = cfg.infoHtml;
       elCollectionsHeading.textContent = cfg.collectionsHeading;
-      elSearch.placeholder = cfg.searchPlaceholder;
       elFooterSummary.textContent = cfg.footerSummary;
 
       elModalWhyLabel.textContent = cfg.whyLabel;
@@ -5911,11 +5847,9 @@
       state.runtime = "all";
       state.award = "all";
       state.sort = "collection";
-      state.search = "";
       state.hideWatched = false;
       state.savedOnly = false;
 
-      elSearch.value = "";
       elPlatform.value = "all";
       elAward.value = "all";
       elSort.value = "collection";
@@ -5932,7 +5866,7 @@
       if (announce) {
         showToast(
           normalized === "kids"
-            ? "Switched to Emilia & Clara's Kid Mode (25 kid-safe picks)"
+            ? "Switched to Emilia & Clara's Kid Mode (30 kid-safe picks)"
             : "Switched to Joe & Lauren's Watchlist",
           { duration: 2600 }
         );
@@ -5942,13 +5876,11 @@
     function getFilteredEntries() {
       const data = getData();
       const kid = isKidMode();
-      const q = state.search.trim().toLowerCase();
       const hasNarrowFilters =
         state.platform !== "all" ||
         state.runtime !== "all" ||
         state.award !== "all" ||
-        state.savedOnly ||
-        Boolean(q);
+        state.savedOnly;
 
       let entries = getActiveSlotEntries().filter((entry) => {
         if (state.collection !== "all" && entry.collection !== state.collection) return false;
@@ -5972,16 +5904,6 @@
         if (state.award === "any" && !item.awards) return false;
         if (state.hideWatched && data.watched.has(item.id)) return false;
         if (state.savedOnly && !data.saved.has(item.id)) return false;
-        if (q) {
-          const [p1, p2, p3] = getPairingTriple(item);
-          const haystack = [
-            item.title, item.year, item.platform, item.tagValue, item.mood,
-            item.credits, item.synopsis, item.why, item.pairingPreview, p1, p2, p3,
-            entry.replacedTitle || "", entry.replacedBy || "",
-            item.awards ? `${item.awards.tier} ${item.awards.badge} ${item.awards.detail}` : ""
-          ].join(" ").toLowerCase();
-          if (!haystack.includes(q)) return false;
-        }
         return true;
       });
 
@@ -7434,11 +7356,6 @@
     elGrid.addEventListener("error", (e) => replaceBrokenPoster(e.target), true);
     elModalPosterWrap.addEventListener("error", (e) => replaceBrokenPoster(e.target), true);
 
-    elSearch.addEventListener("input", (e) => {
-      state.search = e.target.value;
-      renderGrid();
-    });
-
     elPlatform.addEventListener("change", (e) => {
       state.platform = e.target.value;
       updateProgress();
@@ -7483,10 +7400,8 @@
       state.runtime = "all";
       state.award = "all";
       state.sort = "collection";
-      state.search = "";
       state.hideWatched = false;
       state.savedOnly = false;
-      elSearch.value = "";
       elPlatform.value = "all";
       elRuntime.value = "all";
       elAward.value = "all";
@@ -7562,9 +7477,6 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      const activeTag = document.activeElement && document.activeElement.tagName;
-      const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT";
-
       if (elNotesModal.classList.contains("open")) {
         if (e.key === "Escape") closeNotesModal();
         return;
@@ -7582,10 +7494,6 @@
       if (e.key === "Escape" && elInfoPanel.classList.contains("open")) {
         setInfoPanelOpen(false);
         return;
-      }
-      if (e.key === "/" && !isTyping) {
-        e.preventDefault();
-        elSearch.focus();
       }
     });
 
