@@ -495,6 +495,10 @@
       margin-bottom: 18px;
     }
 
+    .collection-banner[hidden] {
+      display: none;
+    }
+
     .collection-banner > div:first-child {
       flex: 1 1 320px;
       min-width: 0;
@@ -2873,7 +2877,7 @@
     </nav>
 
     <!-- Active Collection Banner -->
-    <section id="collection-banner" class="collection-banner">
+    <section id="collection-banner" class="collection-banner" hidden>
       <div>
         <h2 id="banner-title" class="font-editorial banner-title"></h2>
         <p id="banner-desc" class="banner-desc"></p>
@@ -5615,6 +5619,7 @@
     const elInfoClose = document.getElementById("btn-close-subscriptions-info");
     const elGrid = document.getElementById("cards-grid");
     const elEmpty = document.getElementById("empty-state");
+    const elBanner = document.getElementById("collection-banner");
     const elBannerTitle = document.getElementById("banner-title");
     const elBannerDesc = document.getElementById("banner-desc");
     const elResultsCount = document.getElementById("results-count");
@@ -6170,16 +6175,21 @@
     function renderGrid() {
       const cfg = getModeConfig();
       const data = getData();
-      const col = cfg.collections.find((c) => c.id === state.collection) || cfg.collections[0];
-      elBannerTitle.textContent = col.title;
-      elBannerDesc.textContent = col.description;
-
       const entries = getFilteredEntries();
-      const itemCount = entries.filter((e) => e.kind === "item").length;
-      const pendingCount = entries.length - itemCount;
-      elResultsCount.textContent = pendingCount > 0
-        ? `${itemCount} ${itemCount === 1 ? "title" : "titles"} (+${pendingCount} replacing)`
-        : `${itemCount} ${itemCount === 1 ? "title" : "titles"} shown`;
+      const showCollectionBanner = state.collection !== "all";
+      elBanner.hidden = !showCollectionBanner;
+
+      if (showCollectionBanner) {
+        const col = cfg.collections.find((c) => c.id === state.collection) || cfg.collections[0];
+        elBannerTitle.textContent = col.title;
+        elBannerDesc.textContent = col.description;
+
+        const itemCount = entries.filter((e) => e.kind === "item").length;
+        const pendingCount = entries.length - itemCount;
+        elResultsCount.textContent = pendingCount > 0
+          ? `${itemCount} ${itemCount === 1 ? "title" : "titles"} (+${pendingCount} replacing)`
+          : `${itemCount} ${itemCount === 1 ? "title" : "titles"} shown`;
+      }
 
       if (entries.length === 0) {
         elGrid.innerHTML = "";
